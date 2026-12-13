@@ -1,0 +1,18 @@
+.gradle/
+build/
+**/build/
+local.properties
+*.keystore
+*.jks
+keystore.properties
+.idea/
+*.iml
+.kotlin/
+# dictionary pipeline: raw downloads, intermediates, the built DB (rebuild with tools/build-dict)
+tools/build-dict/cache/
+tools/build-dict/out/
+tools/build-dict/.venv/
+data/src/main/assets/dict.db
+__pycache__/
+node_modules/
+.DS_Store
