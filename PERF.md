@@ -1,53 +1,68 @@
 # Performance
 
-**Status: the §3 budgets are not verified.** They are defined on a physical device with a release
-build, and this build environment had no device and could not run an emulator (no hardware
-virtualisation). Nothing below is an on-device number. By the brief's own rule the task does not
-pass until the three device commands at the bottom have been run and meet the budgets.
+**Status: cold start meets its budget. Search does not.** On a Pixel 9a, results for 1 to 3 letters are drawn 19 to 20 ms after the keystroke at p95, and the budget is 16 ms.
 
 ## Budgets
 
-| budget | target | measured on device |
-|---|---|---|
-| query → rendered results, 1–3 character prefixes | < 16 ms p95 | not measured |
-| cold start to usable search field (TTFD) | < 400 ms | not measured |
-| transitions | 150–220 ms | set to 150–220 ms in the motion tokens; frame timing not measured |
+| budget | target | measured on device | met |
+|---|---|---|---|
+| query to rendered results, 1 to 3 character prefixes | < 16 ms p95 | 19.4 to 20.1 ms p95, 13.8 to 15.0 ms p50 | no |
+| cold start to usable search field (TTFD) | < 400 ms | 182 ms median, 205 ms max | yes |
+| transitions | 150 to 220 ms | 150 to 220 ms in the motion tokens, duration on screen not measured | not verified |
 
-## What was measured (host JVM, not a device)
+Pixel 9a, Android 17 (API 37), 60 Hz, release code with R8 and the Baseline Profile, measured on 2026-12-13.
 
-The real Kotlin search code against the final `dict.db` (476,198 entries, 1,539,326 search keys,
-188.9 MB), under Robolectric with native SQLite on the build machine's x86 CPU.
+## Benchmarks
 
-| measurement | result |
+Cold start, 15 starts each:
+
+| | first frame (TTID) median | usable search field (TTFD) median | TTFD min to max |
+|---|---|---|---|
+| with Baseline Profile | 168 ms | 182 ms | 169 to 205 ms |
+| without | 185 ms | 204 ms | 189 to 241 ms |
+
+Frames, 10 runs each:
+
+| | frame CPU time p50 | p95 | p99 | frame overrun p95 |
+|---|---|---|---|---|
+| type "verstehen" | 7.4 ms | 14.7 ms | 16.2 ms | -0.3 ms |
+| open an entry and go back | 5.6 ms | 10.7 ms | 20.1 ms | 7.1 ms |
+
+A positive overrun means that the frame missed its deadline. Typing stays inside the deadline at p95. Opening an entry and going back misses it on more than 5% of frames.
+
+Search query without drawing:
+
+| | median |
 |---|---|
-| search over every distinct 1–3 character prefix, per query | p50 0.11 ms, p95 0.56 ms, max 21 ms (first query, cold cache) |
-| Python reference ranking over the same 6,926 prefixes | p50 0.02 ms, p95 0.16 ms, max 2.0 ms |
+| 1 letter | 0.22 ms |
+| 2 letters | 0.21 ms |
+| 3 letters | 0.16 ms |
+| long prefix | 0.19 ms |
+| exact word | 0.18 ms |
+| all prefixes of 1 to 3 letters | p50 0.12 ms, p95 0.48 ms, max 1.74 ms |
 
-This covers the database query and row decoding only — no Compose frame, no device storage, no ART.
-It shows the query plan is sound (every hot prefix is a precomputed lookup, the rest are short index
-range scans), and leaves most of a 16 ms frame for a phone that is several times slower; it does not
-prove the budget.
+## Where the search time goes
+
+The 16 ms budget is compared with the app's own work, from the keystroke to the end of the frame that draws the results. These times come from the performance log on the phone, over typed words. A 60 Hz screen can add up to 16.7 ms before that frame is visible, and this wait is not included.
+
+- The query takes about 2 ms in the running app, including the thread switches. In the benchmark loop above it takes 0.2 ms.
+- Drawing the rows takes about 10 ms at p50 and 14 to 15 ms at p95. The remaining work to meet the budget is here.
+
+The first start after an install also copies the dictionary to app storage, which takes about 2.3 s. This happens once per dictionary version.
 
 ## What is in place
 
-- R8 full mode and resource shrinking on the release build. `classes.dex` is 2.6 MB.
-- The dictionary is stored uncompressed in the APK and copied once to app storage on first run
-  (188.9 MB sequential copy; this first-run cost is unmeasured). Later starts only open the file.
-- Dictionary is opened and warmed on a background dispatcher from `Application.onCreate`; the first
-  frame does not wait for it. The splash screen exits immediately. `reportFullyDrawn` fires when the
-  dictionary is ready and the search field is usable.
-- Search runs on a single dedicated thread; each keystroke cancels the previous query (`collectLatest`).
-- Compose compiler report: 50 composables, 45 restartable, all 45 skippable. List rows have stable
-  keys and content types.
-- `:baselineprofile` has the profile generator (launch, typing, open entry, grammar hub; the launch
-  journey also feeds the Startup Profile), a cold-start benchmark and a typing frame-timing benchmark.
-  **The profile has not been generated**, so the APK carries only the libraries' own profiles.
-- `:data` has an on-device microbenchmark of the search path with a p95 assertion.
+- R8 full mode and resource shrinking on the release build.
+- A Baseline Profile and a Startup Profile, recorded on the Pixel 9a and committed in `app/src/release/generated/baselineProfiles/`. An APK installed with `adb` does not apply the profile by itself: `docs/DEVELOPMENT.md` has the commands.
+- The finished result lists for all prefixes of 1 to 3 characters are precomputed (`short_prefix`) and held in memory.
+- The dictionary is stored uncompressed in the APK and copied once to app storage. Later starts open the file and read it once in the background, so that longer queries find their pages in the file cache.
+- The dictionary opens on a background dispatcher from `Application.onCreate`, and the first frame does not wait for it. `reportFullyDrawn` fires when the dictionary is ready and the search field is usable.
+- Search runs on a single dedicated thread. Each keystroke cancels the previous query (`collectLatest`).
+- List rows have stable keys and content types.
 
 ## Monitoring during normal use
 
-The app keeps a performance log on the device. Nothing is sent anywhere; there is still no network
-permission. The log has not yet been produced on a real device (see Status).
+The app keeps a performance log on the device. Nothing is sent anywhere, and the app has no network permission. The search times and the app-side start times above come from this log.
 
 - **Where:** `/sdcard/Android/data/app.wortlaut/files/perf/perf-<date>.jsonl`, one JSON object per line,
   one file per day, 30 days kept. The same lines go to logcat under the tag `WortlautPerf`.
@@ -90,30 +105,12 @@ The platform's own counters work too: `adb shell dumpsys gfxinfo app.wortlaut`.
 
 | artefact | size |
 |---|---|
-| `dict.db` | 188.9 MB (search keys 60.6, entries 47.6, key index 40.6, senses 39.2, hot prefixes 0.9) |
-| release APK | 192.2 MB |
-| installed, after first run | about 380 MB (APK plus the copied database) |
+| `dict.db` | 198.6 MB (search keys 60.6, entries 47.6, key index 40.6, senses 39.2, short prefixes 9.7, hot prefixes 0.9) |
+| release APK | 202.1 MB |
+| installed, after first run | about 400 MB (APK plus the copied database) |
 
-The database is above the ~150 MB the pipeline aimed for; `DECISIONS.md` lists what could be cut.
+The database is above the ~150 MB the pipeline aimed for. `DECISIONS.md` lists what could be cut.
 
-## To finish on a device
+## Run the benchmarks
 
-Search microbenchmark (asserts p95 < 16 ms for 1–3 character prefixes):
-
-```bash
-./gradlew :data:connectedReleaseAndroidTest
-```
-
-Generate the Baseline and Startup Profiles into `app/src/release/generated/baselineProfiles/`, then rebuild:
-
-```bash
-./gradlew :app:generateReleaseBaselineProfile
-```
-
-Cold start (TTID/TTFD) and typing frame timing:
-
-```bash
-./gradlew :baselineprofile:connectedBenchmarkReleaseAndroidTest
-```
-
-Record the results in the table at the top.
+`docs/DEVELOPMENT.md` has the commands. The Gradle tasks uninstall the app when they finish, and that deletes favourites and recents. To keep them, install the APKs with `adb install -r -t` and start the tests with `adb shell am instrument`. The test APK of `:data` then needs `adb shell cmd package compile -m speed -f app.wortlaut.data.test` first, or the benchmarks stop with `NOT-AOT-COMPILED`.

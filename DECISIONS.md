@@ -5,19 +5,15 @@ data are in `tools/build-dict/REPORT.md`; measurements are in `PERF.md`; design 
 
 ## Environment this was built in
 
-- Built in a cloud container with **no Android device attached and no hardware virtualisation** (the
-  emulator refuses to start without KVM). Everything that needs Android itself to run (Macrobenchmark,
-  the on-device microbenchmark, Baseline Profile generation, `adb install`) is written and compiles but
-  **has not been executed**. `PERF.md` says exactly what was and was not measured.
-- JVM-side verification stands in where it can: Robolectric with native SQLite runs the real search code
-  against the real dictionary; Roborazzi renders every screen.
+- The first version was built in a cloud container without an Android device. It was then installed, tested and measured on a Pixel 9a (Android 17, API 37, 60 Hz). `PERF.md` has the results.
+- JVM tests cover the rest: Robolectric with native SQLite runs the real search code against the real dictionary, and Roborazzi renders every screen.
 
 ## Versions (checked against Maven metadata and the SDK repository on 2026-12-13)
 
 | Component | Version | Note |
 |---|---|---|
 | Android SDK platform | 37.2 (`compileSdk` 37 minor 2), `targetSdk` 37 | newest stable platform in the SDK repository |
-| `minSdk` | 37 | no device was connected to query, so "current stable" per the brief. One line to change: `wortlaut.minSdk` in `gradle.properties` |
+| `minSdk` | 37 | the API level of the Pixel 9a and the current stable release. One line to change: `wortlaut.minSdk` in `gradle.properties` |
 | Build tools | 37.0.0 | |
 | Android Gradle Plugin | 9.5.3 | built-in Kotlin (no `kotlin-android` plugin) |
 | Gradle | 9.9.4 (wrapper) | AGP 9.5 needs ≥ 9.6.0 |
@@ -77,11 +73,13 @@ data are in `tools/build-dict/REPORT.md`; measurements are in `PERF.md`; design 
 - **`weight = kind × 10 000 000 + frequency rank`**, with `entry.freq` a unique total order (words missing
   from the frequency list follow the known ones, shorter first). Exact-vs-prefix is decided by which query
   found the row, so the four-tier ranking in the brief falls out of two index-ordered queries.
+- **`short_prefix` table, loaded into memory.** It holds the finished result list for all 6,926 prefixes of 1 to 3 characters (9.7 MB), and the app reads it in slices after the dictionary opens. On a Pixel 9a a keystroke otherwise touched 40 to 70 scattered pages, and reading them from storage took most of the frame. The lists come from the same ranking code, and a test checks that they equal the answer from the tables.
+- **The dictionary file is read once on every start**, in the background, so that longer queries find their pages in the system's file cache. Android drops that cache when memory is short.
 - **The top hit's entry is loaded with the results when it is an exact match**, so the "best" row can show
   plural/genitive or principal parts. One extra primary-key read per keystroke at most.
 - **Recents and favourites are stored by (language, lemma, part of speech, gender)**, not entry id, because
   ids change when the dictionary is rebuilt. They also store the summary line so the widget never has to
-  open the 190 MB dictionary.
+  open the 200 MB dictionary.
 
 ## Shipping the dictionary
 
@@ -92,8 +90,8 @@ data are in `tools/build-dict/REPORT.md`; measurements are in `PERF.md`; design 
   framework `SQLiteDatabase` can only open a path, and a DB stored inside the APK lives at an offset in
   the zip, which needs a custom SQLite VFS (i.e. a bundled SQLite build). That would add a native library
   to load at startup to save a one-off copy. The brief asked for both to be benchmarked; only the copy
-  path exists, and its first-run cost is unmeasured here (no device).
-- **`dict.db` is not committed** (about 190 MB, over GitHub's file limit). `tools/build-dict` rebuilds it
+  path exists. It takes about 2.3 s on a Pixel 9a, once per dictionary version.
+- **`dict.db` is not committed** (about 200 MB, over GitHub's file limit). `tools/build-dict` rebuilds it
   byte-identically from the pinned sources in `sources.lock.json`.
 
 ## Widget and permissions
@@ -104,7 +102,7 @@ data are in `tools/build-dict/REPORT.md`; measurements are in `PERF.md`; design 
   `Configuration.Provider`, so WorkManager starts only when the widget needs a session; the permissions
   are stripped with `tools:node="remove"`. I checked WorkManager 2.12.0's bytecode: wake locks are only
   taken for foreground work, jobs are scheduled non-persisted, and the network tracker catches the
-  `SecurityException`; Glance uses none of those paths. **This has not been exercised on a device.**
+  `SecurityException`; Glance uses none of those paths. **The widget has not been tested on a device.**
 - The resulting APK declares no permissions except androidx.core's internal signature permission.
 - The widget's book icon opens the grammar hub; rows open their entry; the bar opens focused search.
 
@@ -133,6 +131,7 @@ data are in `tools/build-dict/REPORT.md`; measurements are in `PERF.md`; design 
 - **Grammar tile icons** follow the design's icon set (`person`, `view_column`, `text_format`, `explore`,
   `autorenew`, `reorder`, `stacks`, `replay`) and hints were shortened to fit one line.
 - **Launcher icon:** a lowercase d with an umlaut, ink `#1A1D21` on yellow `#FFCB2E`. The d is for dctnry, the umlaut is for German, and yellow is the familiar colour of German dictionaries. It replaces the `translate` symbol, which contains a CJK character. The yellow is used only on the launcher, so gender stays the only hue inside the app. The same one-colour drawable is the themed icon.
+- **About screen:** name, version and licence are stacked, because the real source names are too long for columns.
 - **Window-level colours** (`res/values/colors.xml`: splash and window background) are copied from the
   tokens by hand; they are the only two colour values not generated.
 
@@ -143,7 +142,7 @@ data are in `tools/build-dict/REPORT.md`; measurements are in `PERF.md`; design 
   (subtitle counts) for ranking. Pinned by checksum in `tools/build-dict/sources.lock.json`.
   Licences: CC BY-SA 4.0 / GFDL, GPL-3.0+ / AGPL-3.0+, CC BY-SA 4.0. Because FreeDict is GPL, the
   app is GPL-3.0-or-later.
-- **Result:** 476,198 entries (345,981 German, 130,217 English), 1,539,326 search keys, 188.9 MB.
+- **Result:** 476,198 entries (345,981 German, 130,217 English), 1,539,326 search keys, 198.6 MB.
   The build is byte-reproducible (`uv run build-dict verify-determinism`).
 - **Size is over the ~150 MB aim.** About 217k English multi-word FreeDict headwords were already
   dropped. Getting lower means losing content: dropping FreeDict-only German compounds with no corpus
@@ -182,5 +181,7 @@ data are in `tools/build-dict/REPORT.md`; measurements are in `PERF.md`; design 
 
 ## Not done
 
-- Anything requiring a device (see top). In particular the app has **never been launched on Android**.
+- The widget has not been tested on a device.
+- Search does not meet the 16 ms budget yet, see `PERF.md`. The remaining cost is drawing the rows.
+- Some entry and search screenshot tests fail at random on macOS because the capture is blank. The cause is not known.
 - No pronunciation, audio, settings, analytics, localisation or accessibility work, per the brief.

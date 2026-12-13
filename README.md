@@ -1,122 +1,65 @@
+<img src="app/src/test/screenshots/launcher-icon.png" width="96" alt="dctnry icon: a lowercase d with an umlaut on yellow">
+
 # dctnry
 
-A personal, fully offline German ⇄ English dictionary for Android. Type a word, see the answer.
-No network permission, no accounts, no settings.
+A German and English dictionary for Android. It works offline and shows no ads.
 
-- `app/` — the app (Compose, own design system, Glance widget)
-- `data/` — dictionary access, search, normaliser, user data (recents, favourites)
-- `baselineprofile/` — Baseline/Startup Profile generator and Macrobenchmarks
-- `tools/build-dict/` — Python pipeline that builds `dict.db` from Wiktionary and FreeDict
-- `shared/` — test vectors used by both the Python pipeline and the Kotlin code
-- `design/` — information architecture, tokens, HTML mock-ups, renders, critiques, `DESIGN.md`
-- `docs/CONTRACTS.md` — normalisation, database schema, ranking and grammar-data contracts
-- `DECISIONS.md` — every choice the brief left open; `PERF.md` — measurements and what is still unmeasured
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="app/src/test/screenshots/entry-noun-dark.png"><img src="app/src/test/screenshots/entry-noun-light.png" width="24%" alt="The entry for das Haus, with its plural, genitive and English translations"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="app/src/test/screenshots/reference-noun-dark.png"><img src="app/src/test/screenshots/reference-noun-light.png" width="24%" alt="Declension table and example sentences for das Haus"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="app/src/test/screenshots/reference-verb-dark.png"><img src="app/src/test/screenshots/reference-verb-light.png" width="24%" alt="Conjugation table for aufstehen"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="app/src/test/screenshots/grammar-topic-dark.png"><img src="app/src/test/screenshots/grammar-topic-light.png" width="24%" alt="Grammar tables for German articles"></picture>
+</p>
 
-## Build and install
+## How it is different
 
-Needs JDK 21+, the Android SDK (platform 37.2, build-tools 37.0.0) and a `local.properties` with `sdk.dir=…`.
+Many dictionary apps are built around ads, accounts and extra features. dctnry is for the moment when you meet a word in a book or a conversation and want to know what it means.
 
-1. Build the dictionary (see below) or copy an existing `dict.db` to `data/src/main/assets/dict.db`.
-   The file is git-ignored; without it the app builds but has nothing to search.
-2. Create the local signing key once. It writes `wortlaut.keystore` and `keystore.properties`, both git-ignored.
+### Answers at a glance
 
-```bash
-tools/make-keystore.sh
-```
+<picture><source media="(prefers-color-scheme: dark)" srcset="app/src/test/screenshots/search-typing-dark.png"><img src="app/src/test/screenshots/search-typing-light.png" width="300" align="right" alt="Search results for the letters ha, with German words on the left and English words on the right"></picture>
 
-3. Build the signed release APK.
+German is always on the left and English is always on the right. Colour shows the gender of a noun: blue for *der*, red for *die*, green for *das*. Plurals are ochre. The app uses no other colours.
 
-```bash
-./gradlew :app:assembleRelease
-```
+The search box is at the bottom of the screen, near your fingers as you type. The closest matches appear at the bottom of the list, next to the search box.
 
-4. Install it.
+Each search result shows the translation, so for most words you do not need to open the entry. If you open it, the main translations are at the top in large type, with the other meanings below.
 
-```bash
-adb install -r app/build/outputs/apk/release/app-release.apk
-```
+### Speed
 
-`minSdk` defaults to 37. For a device on an older release, set it to that device's API level
-(`adb shell getprop ro.build.version.sdk`):
+On a Pixel 9a, the app opens in about a fifth of a second with the keyboard ready. The results change with each letter you type. One search covers both languages, so you do not have to choose a direction first.
 
-```bash
-./gradlew :app:assembleRelease -Pwortlaut.minSdk=35
-```
+### Offline, with no ads
 
-## Rebuild the dictionary
+All 476,000 entries are on your phone. A search does not wait for a server or a signal, so it is as fast on a plane as it is at home.
 
-Needs [uv](https://docs.astral.sh/uv/), a 1 GB download and a few minutes of processing.
+The app does not have permission to use the internet. It cannot load ads or send your searches anywhere. You do not need an account, and there are no settings to change.
 
-```bash
-cd tools/build-dict && uv run build-dict all
-```
+### German grammar
 
-That downloads the sources (pinned by checksum in `sources.lock.json`), parses, merges, writes
-`out/dict.db` plus `REPORT.md`, and the result is copied to `data/src/main/assets/dict.db`.
-`uv run build-dict download --update` moves the pins to the newest dumps. Details, stages and
-licences are in `tools/build-dict/README.md`.
+Type a word as you see it on the page: *ging* finds *gehen*. If you cannot type an umlaut, *schon* also finds *schön*. You can leave out the article.
 
-The build is deterministic: the same pinned inputs give the same `dict.db`. Between machines, only the SQLite version number in the file header (bytes 96–99) can differ, and the file's hash with it.
+Nouns show their plural and genitive. Verbs show their main forms. Tap once to see the full declension or conjugation table, and example sentences if the dictionary has them. The grammar section covers pronouns, articles, adjectives, prepositions, verbs, word order, nouns and reflexive verbs.
 
-## Tests
+<br clear="right">
 
-```bash
-./gradlew :data:testReleaseUnitTest
-```
+## Also included
 
-Normaliser against `shared/normalize_vectors.json`, ranking against `shared/golden_queries.json`,
-and a host-side timing run of every 1–3 character prefix. These need the real `dict.db`.
+- Favourites, and your last 30 words
+- A home screen widget with a search bar and your last three words
+- Light and dark themes that follow your phone
 
-```bash
-./gradlew :app:verifyRoborazziDebug
-```
+<img src="app/src/test/screenshots/widget-large-light.png" width="400" alt="The home screen widget with three recent words and a search bar">
 
-Screenshot tests for every screen in light and dark. Use `recordRoborazziDebug` to re-record;
-`python3 tools/compare-screens.py` then lays each one beside its HTML render in `design/compare/`.
+## What you need
 
-```bash
-cd tools/build-dict && uv run pytest
-```
+- A phone with Android 17 or later
+- About 400 MB of free space
 
-Pipeline unit tests, including the same normaliser vectors.
+dctnry is not in an app store. To build and install it yourself, follow [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). The app has no audio and no pronunciation guide.
 
-## On-device performance
+## Sources and licences
 
-These need a connected device and have not been run yet — see `PERF.md`.
+The dictionary data comes from [Wiktionary](https://www.wiktionary.org/) through [kaikki.org](https://kaikki.org/) (CC BY-SA 4.0 and GFDL) and from [FreeDict](https://freedict.org/) (GPL). Word frequencies come from [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (CC BY-SA 4.0). The font is Atkinson Hyperlegible Next (OFL) and the icons are Material Symbols (Apache 2.0).
 
-```bash
-./gradlew :data:connectedReleaseAndroidTest
-```
-
-```bash
-./gradlew :app:generateReleaseBaselineProfile
-```
-
-```bash
-./gradlew :baselineprofile:connectedBenchmarkReleaseAndroidTest
-```
-
-## Performance log
-
-The app logs frame timing, search latency, action latency and start-up times to a file on the device
-(never off it). With the phone plugged in, this pulls the log into `perf-logs/` and prints a summary
-against the budgets; `PERF.md` describes the events.
-
-```bash
-tools/perf.py
-```
-
-## Design tokens
-
-`design/tokens.json` is the single source. Regenerate `design/tokens.css` and
-`app/src/main/kotlin/app/wortlaut/ui/theme/Theme.kt` with:
-
-```bash
-python3 design/build_tokens.py
-```
-
-## Licences
-
-App code: GPL-3.0-or-later (`LICENSE`). Dictionary data: Wiktionary (CC BY-SA 4.0 / GFDL) via
-kaikki.org, FreeDict deu-eng and eng-deu (GPL), plus a word-frequency list; all credited on the
-in-app About screen. Font: Atkinson Hyperlegible Next (OFL). Icons: Material Symbols (Apache 2.0).
+The app code is GPL-3.0-or-later: see [LICENSE](LICENSE).
