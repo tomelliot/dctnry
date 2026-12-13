@@ -49,6 +49,11 @@ class MainActivity : ComponentActivity() {
         Perf.log("fully_drawn") { num("since_process_start_ms", sinceStart) }
     }
 
+    override fun onStart() {
+        super.onStart()
+        (application as WortlautApp).cachePages()
+    }
+
     override fun onResume() {
         super.onResume()
         jankStats?.isTrackingEnabled = true

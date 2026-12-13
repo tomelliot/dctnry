@@ -20,6 +20,7 @@ import kotlinx.coroutines.Deferred
 class TestApp : WortlautApp() {
     override fun openDictionary(): Deferred<Dictionary> = CompletableDeferred()
     override val perfLog: Boolean get() = false
+    override fun cachePages() = Unit
 }
 
 object Fixtures {

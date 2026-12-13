@@ -754,6 +754,7 @@ CREATE TABLE sense(
 CREATE TABLE search_key(
   key TEXT NOT NULL, weight INTEGER NOT NULL, entry_id INTEGER NOT NULL, kind INTEGER NOT NULL, form TEXT);
 CREATE TABLE prefix_top(prefix TEXT PRIMARY KEY, rows BLOB NOT NULL) WITHOUT ROWID;
+CREATE TABLE short_prefix(id INTEGER PRIMARY KEY, prefix TEXT NOT NULL, hits TEXT NOT NULL);
 CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT NOT NULL) WITHOUT ROWID;
 """
 
@@ -861,6 +862,26 @@ def prefix_tops(rows: list[tuple]) -> list[tuple[str, bytes]]:
     return out
 
 
+def short_prefixes(con: sqlite3.Connection) -> list[tuple[int, str, str]]:
+    """Complete, display-ready answer for every prefix of 1-3 characters, from the reference ranking.
+
+    The app holds these in memory, so the most frequent searches need no random reads at all."""
+    from .rank import search
+    prefixes = sorted({k[:n] for (k,) in con.execute("SELECT DISTINCT substr(key, 1, 3) FROM search_key")
+                       for n in range(1, len(k) + 1)})
+    out = []
+    for i, p in enumerate(prefixes, 1):
+        lines = []
+        for _rowid, key, _weight, entry_id, _kind, form in search(con, p):
+            lang, lemma, pos, gender, summary = con.execute(
+                "SELECT lang, lemma, pos, gender, summary FROM entry WHERE id = ?", (entry_id,)).fetchone()
+            fields = [str(entry_id), "1" if key == p else "0", lang, lemma, pos, gender or "", form or "", summary]
+            assert not any("\t" in f or "\n" in f for f in fields), fields
+            lines.append("\t".join(fields))
+        out.append((i, p, "\n".join(lines)))
+    return out
+
+
 def emit(b: Builder, path: Path, lock: dict) -> dict:
     entries = b.entries
     lemma_index: dict[tuple, list[Entry]] = defaultdict(list)
@@ -948,6 +969,9 @@ def emit(b: Builder, path: Path, lock: dict) -> dict:
     tops = prefix_tops(rows)
     con.executemany("INSERT INTO prefix_top VALUES(?,?)", tops)
     log(f"wrote {len(tops):,} hot prefixes")
+    short = short_prefixes(con)
+    con.executemany("INSERT INTO short_prefix VALUES(?,?,?)", short)
+    log(f"wrote {len(short):,} short prefixes")
 
     dates = sorted(re.findall(r"\d{4}-\d{2}-\d{2}", " ".join(v["version"] for v in lock.values())))
     h = hashlib.sha256()

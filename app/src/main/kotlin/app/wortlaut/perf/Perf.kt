@@ -126,6 +126,17 @@ object Perf {
         Choreographer.getInstance().postFrameCallback { main.postAtFrontOfQueue { block(System.nanoTime()) } }
     }
 
+    /**
+     * As [afterNextFrame], but also passes when that frame started. Time before it is spent waiting for
+     * the display's next refresh (0–16.7 ms at 60 Hz), which no amount of app work can shorten.
+     */
+    fun measureNextFrame(block: (frameStart: Long, done: Long) -> Unit) {
+        if (handler == null) return
+        Choreographer.getInstance().postFrameCallback { vsync ->
+            main.postAtFrontOfQueue { block(vsync, System.nanoTime()) }
+        }
+    }
+
     /** A user action (button, row tap, back). Logs how long until the frame that answers it is done. */
     fun action(name: String, from: String? = null, to: String? = null) {
         if (handler == null) return

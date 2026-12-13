@@ -123,12 +123,14 @@ class AppModel(private val app: WortlautApp, autoLoad: Boolean = true) {
                         }
                     }
                     results = r
-                    // Keystroke → queued → query → UI thread finished the frame that shows the rows.
-                    Perf.afterNextFrame { drawn ->
+                    val ready = System.nanoTime()
+                    // Keystroke → queued → query → wait for the display → UI thread finished the frame with the rows.
+                    Perf.measureNextFrame { vsync, drawn ->
                         val n = r.hits.size
                         Perf.log("search") {
                             str("q", text); num("len", text.length.toLong()); num("hits", n.toLong())
-                            ms("wait_ms", started - typed); ms("db_ms", done - started); ms("total_ms", drawn - typed)
+                            ms("wait_ms", started - typed); ms("db_ms", done - started)
+                            ms("vsync_ms", (vsync - ready).coerceAtLeast(0)); ms("frame_ms", drawn - maxOf(vsync, ready)); ms("total_ms", drawn - typed)
                         }
                     }
                 }

@@ -12,6 +12,12 @@ fun MacrobenchmarkScope.waitForSearch() {
     device.wait(Until.hasObject(By.res("search_field")), TIMEOUT)
 }
 
+/** The query outlives Back and a warm start, so start each journey from an empty field. */
+fun MacrobenchmarkScope.clearSearch() {
+    device.findObject(By.res("search_field")).clear()
+    device.wait(Until.gone(By.res("result_row")), TIMEOUT)
+}
+
 fun MacrobenchmarkScope.type(text: String) {
     val field = device.findObject(By.res("search_field"))
     field.click()

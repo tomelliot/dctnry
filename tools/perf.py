@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pull Wortlaut's on-device performance log over adb and summarise it.
+"""Pull dctnry's on-device performance log over adb and summarise it.
 
     tools/perf.py                 pull from the connected device into ./perf-logs/, then summarise
     tools/perf.py --no-pull       summarise what is already in ./perf-logs/
@@ -73,13 +73,21 @@ def main():
     row("first frame, cold", [e["since_process_start_ms"] for e in by["first_frame"] if e.get("cold")])
     row("fully drawn", [e["since_process_start_ms"] for e in by["fully_drawn"]], budget=400)
     row("dictionary open", [e["open_ms"] for e in by["dict_open"]])
+    row("short prefixes into memory", [e["load_ms"] for e in by["short_prefixes"]])
+    row("dictionary into file cache", [e["read_ms"] for e in by["page_cache"]])
     row("first-run copy", [e["install_ms"] for e in by["dict_open"] if e.get("copied")])
 
-    print("\nSearch, keystroke to frame done (budget: p95 < 16 ms for 1-3 characters)")
-    row("1-3 characters", [e["total_ms"] for e in by["search"] if e["len"] <= 3], budget=16)
-    row("4+ characters", [e["total_ms"] for e in by["search"] if e["len"] > 3])
+    # Work = everything the app does; the rest of the total is waiting for the display's next refresh.
+    work = lambda e: e["total_ms"] - e.get("vsync_ms", 0)
+    print("\nSearch, app work from keystroke to frame done (budget: p95 < 16 ms for 1-3 characters)")
+    row("1-3 characters", [work(e) for e in by["search"] if e["len"] <= 3], budget=16)
+    row("4+ characters", [work(e) for e in by["search"] if e["len"] > 3])
     row("  of which query", [e["db_ms"] for e in by["search"]])
+    row("  of which frame", [e["frame_ms"] for e in by["search"] if "frame_ms" in e])
     row("  of which queue wait", [e["wait_ms"] for e in by["search"]])
+    print("\nSearch, as seen (the same, plus waiting for the display)")
+    row("1-3 characters", [e["total_ms"] for e in by["search"] if e["len"] <= 3])
+    row("4+ characters", [e["total_ms"] for e in by["search"] if e["len"] > 3])
 
     print("\nActions, tap to frame done")
     names = defaultdict(list)

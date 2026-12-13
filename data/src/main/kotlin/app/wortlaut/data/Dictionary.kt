@@ -25,7 +25,57 @@ class Dictionary(file: File, private val fallbacks: List<FallbackStage> = emptyL
     fun search(query: String, limit: Int = LIMIT): List<Hit> {
         val q = Normalizer.normalize(query)
         if (q.isEmpty()) return emptyList()
+        val short = if (limit == LIMIT) shortPrefix[q] else null
+        val out = if (short != null) parseHits(short) else searchTables(q, limit)
+        if (out.isEmpty()) {
+            for (stage in fallbacks) {
+                val r = stage.search(this, q, limit)
+                if (r.isNotEmpty()) return r
+            }
+        }
+        return typedFirst(query, out)
+    }
 
+    /**
+     * Folding makes "schön" and "schon" the same key; what was literally typed goes first. Only when an
+     * umlaut was typed: plain ASCII input usually means "no umlaut keyboard". Exact hits lead the list.
+     */
+    private fun typedFirst(query: String, hits: List<Hit>): List<Hit> {
+        val typed = query.trim().lowercase()
+        if (typed.none { it == 'ä' || it == 'ö' || it == 'ü' }) return hits
+        val (literal, rest) = hits.partition { it.exact && (it.form ?: it.lemma).lowercase() == typed }
+        return literal + rest
+    }
+
+    // ── 1–3 characters: finished lists held in memory ─────────────────────────────────────────
+
+    private val shortPrefix = HashMap<String, String>()
+    private var shortLoaded = 0L
+
+    /** Loads the next slice of short-prefix lists; false when done. Sliced so a search never waits for all of it. */
+    fun loadShortPrefixes(): Boolean {
+        val before = shortLoaded
+        db.rawQuery("SELECT id, prefix, hits FROM short_prefix WHERE id > $before ORDER BY id LIMIT 400", null).use { c ->
+            while (c.moveToNext()) {
+                shortLoaded = c.getLong(0)
+                shortPrefix[c.getString(1)] = c.getString(2)
+            }
+        }
+        return shortLoaded != before
+    }
+
+    private fun parseHits(lines: String): List<Hit> = lines.split('\n').map { line ->
+        val f = line.split('\t')
+        val lemma = f[3]
+        Hit(
+            entryId = f[0].toLong(), exact = f[1] == "1", lang = Lang.of(f[2]), lemma = lemma, pos = f[4],
+            gender = Gender.of(f[5].ifEmpty { null }), form = f[6].takeIf { it.isNotEmpty() && it != lemma }, summary = f[7],
+        )
+    }
+
+    // ── Everything else: the tables ───────────────────────────────────────────────────────────
+
+    internal fun searchTables(q: String, limit: Int = LIMIT): List<Hit> {
         val out = ArrayList<Hit>(limit)
         val seen = HashSet<Long>(limit * 2)
 
@@ -33,59 +83,50 @@ class Dictionary(file: File, private val fallbacks: List<FallbackStage> = emptyL
         db.rawQuery("$HIT_SELECT WHERE s.key = ? ORDER BY s.weight LIMIT $limit", arrayOf(q)).use { c ->
             while (c.moveToNext() && out.size < limit) addHit(c, out, seen, exact = true)
         }
-        // Folding makes "schön" and "schon" the same key; what was literally typed goes first.
-        // Only when an umlaut was typed: plain ASCII input usually means "no umlaut keyboard".
-        val typed = query.trim().lowercase()
-        if (out.size > 1 && typed.any { it == 'ä' || it == 'ö' || it == 'ü' }) {
-            val literal = out.filter { (it.form ?: it.lemma).lowercase() == typed }
-            if (literal.isNotEmpty() && literal.size < out.size) {
-                val rest = out.filter { (it.form ?: it.lemma).lowercase() != typed }
-                out.clear(); out.addAll(literal); out.addAll(rest)
-            }
-        }
         if (out.size >= limit) return out
 
-        // B: prefix. Hot prefixes are precomputed; everything else is a small range scan.
-        val top = prefixTop(q)
-        if (top != null) {
-            if (top.isNotEmpty()) {
-                val order = HashMap<Long, Int>(top.size * 2)
-                val sql = StringBuilder(HIT_SELECT).append(" WHERE s.rowid IN (")
-                top.forEachIndexed { i, id ->
-                    order[id] = i
-                    if (i > 0) sql.append(',')
-                    sql.append(id)
-                }
-                sql.append(')')
-                val slots = arrayOfNulls<Hit>(top.size)
-                db.rawQuery(sql.toString(), null).use { c ->
-                    while (c.moveToNext()) {
-                        val slot = order[c.getLong(0)] ?: continue
-                        slots[slot] = readHit(c)
-                    }
-                }
-                for (h in slots) {
-                    if (h == null) continue
-                    if (out.size >= limit) break
-                    if (seen.add(h.entryId)) out.add(h)
-                }
-            }
-        } else {
-            db.rawQuery(
-                "$HIT_SELECT WHERE s.key > ?1 AND s.key < ?1 || char(1114111) ORDER BY s.weight LIMIT 200",
-                arrayOf(q),
-            ).use { c ->
-                while (c.moveToNext() && out.size < limit) addHit(c, out, seen, exact = false)
-            }
+        // B: prefix. First only row ids in rank order (a precomputed blob for hot prefixes, else a scan of
+        // the covering index), then full rows in batches until the list is full. Duplicates of an entry
+        // cost a few extra rows, so the first batch is usually the only one.
+        val ids = prefixTop(q) ?: prefixScan(q)
+        var from = 0
+        while (from < ids.size && out.size < limit) {
+            val to = minOf(ids.size, from + (limit - out.size) + BATCH_SLACK)
+            readRows(ids, from, to, out, seen, limit)
+            from = to
         }
 
-        if (out.isEmpty()) {
-            for (stage in fallbacks) {
-                val r = stage.search(this, q, limit)
-                if (r.isNotEmpty()) return r
+        return out
+    }
+
+    /** Row ids matching the prefix, best first. Touches only the (key, weight) index. */
+    private fun prefixScan(q: String): LongArray =
+        db.rawQuery("SELECT rowid FROM search_key WHERE key > ?1 AND key < ?1 || char(1114111) ORDER BY weight LIMIT 200", arrayOf(q)).use { c ->
+            LongArray(c.count) { c.moveToPosition(it); c.getLong(0) }
+        }
+
+    /** Appends rows [from, to) of [ids] to [out], keeping their order and skipping entries already listed. */
+    private fun readRows(ids: LongArray, from: Int, to: Int, out: MutableList<Hit>, seen: MutableSet<Long>, limit: Int) {
+        val slots = arrayOfNulls<Hit>(to - from)
+        val order = HashMap<Long, Int>((to - from) * 2)
+        val sql = StringBuilder(HIT_SELECT).append(" WHERE s.rowid IN (")
+        for (i in from until to) {
+            order[ids[i]] = i - from
+            if (i > from) sql.append(',')
+            sql.append(ids[i])
+        }
+        sql.append(')')
+        db.rawQuery(sql.toString(), null).use { c ->
+            while (c.moveToNext()) {
+                val slot = order[c.getLong(0)] ?: continue
+                slots[slot] = readHit(c)
             }
         }
-        return out
+        for (h in slots) {
+            if (h == null) continue
+            if (out.size >= limit) return
+            if (seen.add(h.entryId)) out.add(h)
+        }
     }
 
     private fun prefixTop(q: String): LongArray? {
@@ -197,6 +238,7 @@ class Dictionary(file: File, private val fallbacks: List<FallbackStage> = emptyL
     companion object {
         const val LIMIT = 50
         private const val MAX_HOT_PREFIX = 24
+        private const val BATCH_SLACK = 14
         private const val HIT_SELECT =
             "SELECT s.rowid, s.entry_id, s.kind, s.form, e.lang, e.lemma, e.pos, e.gender, e.summary " +
                 "FROM search_key s JOIN entry e ON e.id = s.entry_id"

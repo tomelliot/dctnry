@@ -30,6 +30,7 @@ class TypingBenchmark {
             pressHome()
             startActivityAndWait()
             waitForSearch()
+            clearSearch()
         },
     ) {
         type("verstehen")
@@ -46,6 +47,7 @@ class TypingBenchmark {
             pressHome()
             startActivityAndWait()
             waitForSearch()
+            clearSearch()
             type("haus")
         },
     ) {

@@ -159,3 +159,14 @@ def test_meta(con):
     assert "GNU GENERAL PUBLIC LICENSE" in meta["license_gpl"]
     assert "Attribution-ShareAlike 4.0" in meta["license_cc_by_sa"]
     assert json.loads(meta["stats"])["entries"] == one(con, "SELECT count(*) FROM entry")
+
+
+def test_short_prefixes_hold_the_reference_answer(con):
+    """Every 1-3 character prefix is present, and its stored hits are what the ranking returns."""
+    want = {k[:n] for (k,) in con.execute("SELECT DISTINCT substr(key, 1, 3) FROM search_key") for n in (1, 2, 3)}
+    stored = dict(con.execute("SELECT prefix, hits FROM short_prefix"))
+    assert set(stored) == want
+    for p, hits in stored.items():
+        lines = [line.split("\t") for line in hits.split("\n")]
+        assert [int(f[0]) for f in lines] == [r[3] for r in search(con, p)], p
+        assert all(len(f) == 8 for f in lines), p

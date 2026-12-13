@@ -74,6 +74,25 @@ class GoldenQueryTest {
         if (linked != null) assertEquals(Lang.EN, dict.entry(linked.targetId)!!.lang)
     }
 
+    /** The in-memory lists must be indistinguishable from searching the tables, for every one of them. */
+    @Test
+    fun shortPrefixListsEqualTheTables() {
+        Dictionary(File(System.getProperty("wortlaut.dict"))).use { d ->
+            fun List<Hit>.text() = joinToString("\n") { "${it.entryId}|${it.lang}|${it.lemma}|${it.pos}|${it.gender}|${it.summary}|${it.form}|${it.exact}" }
+            val prefixes = HashSet<String>()
+            val chars = ('a'..'z') + ('0'..'9')
+            for (a in chars) { prefixes += "$a"; for (b in chars) { prefixes += "$a$b"; for (c in chars) prefixes += "$a$b$c" } }
+            val fromTables = prefixes.associateWith { d.searchTables(it).text() }
+            while (d.loadShortPrefixes()) Unit
+            var nonEmpty = 0
+            for ((q, want) in fromTables) {
+                if (want.isNotEmpty()) nonEmpty++
+                assertEquals("'$q'", want, d.search(q).text())
+            }
+            assertTrue("only $nonEmpty prefixes had results", nonEmpty > 6_000)
+        }
+    }
+
     /** Host-side sanity number only; the real budget is measured on device by SearchBenchmark. */
     @Test
     fun shortPrefixTimingOnHost() {

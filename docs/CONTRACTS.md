@@ -1,6 +1,6 @@
 # Contracts shared by the pipeline, the app and the design work
 
-Fixed names: app name **Wortlaut**, applicationId / root package `app.wortlaut`.
+Fixed names: app name **dctnry**, applicationId / root package `app.wortlaut`.
 Modules: `:app` (UI, widget), `:data` (Android library: normaliser, DB access, search), `:baselineprofile`.
 
 ## 1. Search normalisation
@@ -88,6 +88,15 @@ CREATE TABLE prefix_top(
                                  -- all rows with key LIKE prefix||'%', de-duplicated per entry_id
                                  -- (best weight wins), ordered by weight
 ) WITHOUT ROWID;
+
+-- The finished result list of EVERY prefix of 1-3 characters, so the app can hold them in memory and
+-- answer the commonest searches without random reads. Derived from the tables above, nothing new.
+CREATE TABLE short_prefix(
+  id     INTEGER PRIMARY KEY,    -- dense from 1, ordered by prefix: the app loads it in id ranges
+  prefix TEXT NOT NULL,
+  hits   TEXT NOT NULL           -- one line per result, best first; tab-separated:
+                                 -- entry_id, exact (1|0), lang, lemma, pos, gender, form, summary
+);
 
 CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT NOT NULL) WITHOUT ROWID;
 -- keys: schema_version ('1'), build_id (hash of inputs, deterministic), build_date (derived from the

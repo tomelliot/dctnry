@@ -124,7 +124,10 @@ def download(update: bool = False) -> dict:
             sys.exit(f"{name}: upstream no longer serves the pinned file "
                      f"(sha256 {digest[:12]}… != lock {pinned['sha256'][:12]}…). "
                      f"Run `build-dict download --update` to move the pin.")
-        version = src.get("version") or last_modified or (pinned or {}).get("version") or "unknown"
+        if pinned and digest == pinned["sha256"]:
+            version = pinned["version"]  # same bytes: keep the recorded version, it ends up in the database
+        else:
+            version = src.get("version") or last_modified or (pinned or {}).get("version") or "unknown"
         entry = {"url": src["url"], "size": dest.stat().st_size, "sha256": digest, "version": version}
         if lock.get(name) != entry:
             lock[name] = entry
