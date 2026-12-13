@@ -96,6 +96,16 @@ These need a connected device and have not been run yet — see `PERF.md`.
 ./gradlew :baselineprofile:connectedBenchmarkReleaseAndroidTest
 ```
 
+## Performance log
+
+The app logs frame timing, search latency, action latency and start-up times to a file on the device
+(never off it). With the phone plugged in, this pulls the log into `perf-logs/` and prints a summary
+against the budgets; `PERF.md` describes the events.
+
+```bash
+tools/perf.py
+```
+
 ## Design tokens
 
 `design/tokens.json` is the single source. Regenerate `design/tokens.css` and

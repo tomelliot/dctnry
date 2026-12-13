@@ -20,6 +20,7 @@ import app.wortlaut.data.Hit
 import app.wortlaut.data.Lang
 import app.wortlaut.data.Saved
 import app.wortlaut.data.Translation
+import app.wortlaut.perf.Perf
 import app.wortlaut.widget.SearchWidget
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -38,6 +39,17 @@ sealed interface Screen {
     data class Topic(val id: String) : Screen
     data object About : Screen
 }
+
+/** Screen name used in the performance log. */
+val Screen.perfName: String
+    get() = when (this) {
+        Screen.Search -> "search"
+        is Screen.Entry -> "entry"
+        is Screen.Reference -> "reference"
+        Screen.Grammar -> "grammar"
+        is Screen.Topic -> "topic"
+        Screen.About -> "about"
+    }
 
 /** What a row knows about a word before its entry is loaded. */
 @Immutable
@@ -95,14 +107,28 @@ class AppModel(private val app: WortlautApp, autoLoad: Boolean = true) {
                 if (text.isBlank()) {
                     results = null
                 } else {
-                    results = withContext(io) {
+                    val typed = System.nanoTime()
+                    var started = 0L
+                    var done = 0L
+                    val r = withContext(io) {
                         Trace.beginSection("wortlaut.search")
                         try {
                             val d = app.dictionary.await()
+                            started = System.nanoTime()
                             val hits = d.search(text)
                             Results(text, hits, hits.firstOrNull()?.takeIf { it.exact }?.let { d.entry(it.entryId) })
+                                .also { done = System.nanoTime() }
                         } finally {
                             Trace.endSection()
+                        }
+                    }
+                    results = r
+                    // Keystroke → queued → query → UI thread finished the frame that shows the rows.
+                    Perf.afterNextFrame { drawn ->
+                        val n = r.hits.size
+                        Perf.log("search") {
+                            str("q", text); num("len", text.length.toLong()); num("hits", n.toLong())
+                            ms("wait_ms", started - typed); ms("db_ms", done - started); ms("total_ms", drawn - typed)
                         }
                     }
                 }
@@ -124,7 +150,9 @@ class AppModel(private val app: WortlautApp, autoLoad: Boolean = true) {
 
     fun back(): Boolean {
         if (stack.size <= 1) return false
+        val from = current.perfName
         stack.removeAt(stack.lastIndex)
+        Perf.action("back", from, current.perfName)
         if (stack.size == 1) focusRequests++
         return true
     }
@@ -132,12 +160,18 @@ class AppModel(private val app: WortlautApp, autoLoad: Boolean = true) {
     /** The dock's search pill: from any depth, straight to an empty focused field. */
     fun newSearch(text: String = "") {
         if (text.isEmpty()) query.clearText() else query.setTextAndPlaceCursorAtEnd(text)
+        val from = current.perfName
         while (stack.size > 1) stack.removeAt(stack.lastIndex)
+        Perf.action("new_search", from, current.perfName)
         focusRequests++
     }
 
     fun push(screen: Screen) {
-        if (stack.last() != screen) stack.add(screen)
+        if (stack.last() != screen) {
+            val from = current.perfName
+            stack.add(screen)
+            Perf.action("open_" + screen.perfName, from, screen.perfName)
+        }
     }
 
     fun open(hit: Hit) = openEntry(hit.entryId, hit.seed(), sharedKey(hit))
@@ -158,9 +192,15 @@ class AppModel(private val app: WortlautApp, autoLoad: Boolean = true) {
     private fun openEntry(id: Long, seed: Seed, sharedKey: String) {
         push(Screen.Entry(id, seed, sharedKey))
         scope.launch {
-            val e = entries[id] ?: withContext(io) { app.dictionary.await().entry(id) }?.also {
+            val t0 = System.nanoTime()
+            val cached = entries[id]
+            val e = cached ?: withContext(io) { app.dictionary.await().entry(id) }?.also {
                 if (entries.size > 64) entries.clear()
                 entries[id] = it
+            }
+            // Tap → entry body on screen (the header shows earlier, from the row's own data).
+            if (e != null) Perf.afterNextFrame { t1 ->
+                Perf.log("entry_load") { str("lemma", e.lemma); bool("cached", cached != null); ms("total_ms", t1 - t0) }
             }
             if (e != null) recordRecent(e)   // on screen = looked up
         }
@@ -183,6 +223,7 @@ class AppModel(private val app: WortlautApp, autoLoad: Boolean = true) {
     }
 
     fun removeRecent(s: Saved) {
+        Perf.action("remove_recent")
         recents = recents.filter { it.key != s.key }
         scope.launch {
             withContext(io) { app.userStore.removeRecent(s) }
@@ -192,6 +233,7 @@ class AppModel(private val app: WortlautApp, autoLoad: Boolean = true) {
 
     fun toggleFavourite(s: Saved) {
         val on = s.key !in favouriteKeys
+        Perf.action(if (on) "favourite_on" else "favourite_off")
         applyFavourites(if (on) listOf(s) + favourites else favourites.filter { it.key != s.key })
         scope.launch { withContext(io) { app.userStore.setFavourite(s, on) } }
     }

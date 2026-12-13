@@ -14,6 +14,9 @@ object DictInstaller {
 
     fun dbFile(context: Context): File = File(context.noBackupFilesDir, "dict-${DictStamp.HASH}.db")
 
+    /** True when this build's dictionary is already in place (no first-run copy needed). */
+    fun isInstalled(context: Context): Boolean = dbFile(context).length() == DictStamp.SIZE
+
     /** Returns the installed DB file, copying it out of the APK if this build's copy is missing. */
     fun ensureInstalled(context: Context): File {
         val target = dbFile(context)

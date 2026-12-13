@@ -5,6 +5,7 @@ import androidx.work.Configuration
 import app.wortlaut.data.DictInstaller
 import app.wortlaut.data.Dictionary
 import app.wortlaut.data.UserStore
+import app.wortlaut.perf.Perf
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.ExecutorCoroutineDispatcher
@@ -35,13 +36,25 @@ open class WortlautApp : Application(), Configuration.Provider {
 
     override fun onCreate() {
         super.onCreate()
+        if (perfLog) Perf.init(this)
         dictionary = openDictionary()
     }
 
     /** Opened lazily but early: starts before the first frame, never on the main thread. */
     protected open fun openDictionary(): Deferred<Dictionary> = appScope.async(dictDispatcher) {
-        Dictionary(DictInstaller.ensureInstalled(this@WortlautApp)).also { it.warmUp() }
+        val t0 = System.nanoTime()
+        val copied = !DictInstaller.isInstalled(this@WortlautApp)
+        val file = DictInstaller.ensureInstalled(this@WortlautApp)
+        val t1 = System.nanoTime()
+        Dictionary(file).also {
+            it.warmUp()
+            val t2 = System.nanoTime()
+            Perf.log("dict_open") { bool("copied", copied); ms("install_ms", t1 - t0); ms("open_ms", t2 - t1) }
+        }
     }
+
+    /** On-device performance log; off under test. */
+    protected open val perfLog: Boolean get() = true
 
     // WorkManager exists only because Glance depends on it; initialise on demand, never at startup.
     override val workManagerConfiguration: Configuration

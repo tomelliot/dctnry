@@ -158,6 +158,19 @@ data are in `tools/build-dict/REPORT.md`; measurements are in `PERF.md`; design 
   reversed list adds some odd supplementary senses (shown after the Wiktionary ones); about 4,000
   German entries have only a trimmed English definition as translation; "wurde" lists Würde before werden.
 
+## Performance log (added on request)
+
+- Frame data comes from AndroidX JankStats 1.0.0 rather than a home-made frame callback: it is the
+  standard wrapper over FrameMetrics and reports the same numbers as `dumpsys gfxinfo`.
+- Events are JSON Lines in the app's external files directory, mirrored to logcat. External rather
+  than internal storage because a release build is not debuggable, so `adb` cannot read internal files.
+  Plain files rather than SQLite: appends are cheap, and `jq`/`grep` work without a schema.
+- Always on, no switch: there are no settings, and the cost per event is a posted lambda on a
+  background-priority thread. Thirty daily files are kept.
+- Search events include the typed text, because a slow query is only reproducible with it.
+- Screens are attributed by a simple "current screen" marker plus a 240 ms transition window, not by
+  JankStats' per-view state API; good enough to separate transitions from settled screens.
+
 ## Testing
 
 - Screenshot tests feed the screens the same content as the HTML mock-ups (fixtures, no dictionary file),

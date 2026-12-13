@@ -9,12 +9,18 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import app.wortlaut.data.Gender
 import app.wortlaut.data.Lang
 import app.wortlaut.data.Saved
+import app.wortlaut.perf.Frames
+import app.wortlaut.perf.Perf
+import android.os.Process
+import android.os.SystemClock
+import androidx.metrics.performance.JankStats
 import app.wortlaut.ui.AppRoot
 import app.wortlaut.ui.theme.WortlautTheme
 import app.wortlaut.widget.SearchWidget
 
 
 class MainActivity : ComponentActivity() {
+    private var jankStats: JankStats? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // No keep-on-screen condition: the splash leaves with the first frame.
@@ -25,9 +31,37 @@ class MainActivity : ComponentActivity() {
         handle(intent, model, fresh = savedInstanceState == null)
         setContent {
             WortlautTheme {
-                AppRoot(model = model, onFullyDrawn = ::reportFullyDrawn, onExit = ::finish)
+                AppRoot(model = model, onFullyDrawn = ::fullyDrawn, onExit = ::finish)
             }
         }
+        jankStats = Frames.track(window)
+        val cold = savedInstanceState == null && !launched
+        launched = true
+        Perf.afterNextFrame {
+            val sinceStart = SystemClock.elapsedRealtime() - Process.getStartElapsedRealtime()
+            Perf.log("first_frame") { bool("cold", cold); num("since_process_start_ms", sinceStart) }
+        }
+    }
+
+    private fun fullyDrawn() {
+        reportFullyDrawn()
+        val sinceStart = SystemClock.elapsedRealtime() - Process.getStartElapsedRealtime()
+        Perf.log("fully_drawn") { num("since_process_start_ms", sinceStart) }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        jankStats?.isTrackingEnabled = true
+    }
+
+    override fun onPause() {
+        super.onPause()
+        jankStats?.isTrackingEnabled = false
+    }
+
+    override fun onStop() {
+        super.onStop()
+        Perf.flush()
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -50,5 +84,10 @@ class MainActivity : ComponentActivity() {
             // Widget tap or launcher tap on a process that is already alive: back to an empty, focused field.
             intent.getBooleanExtra(SearchWidget.EXTRA_FOCUS, false) || !fresh -> model.newSearch()
         }
+    }
+
+    private companion object {
+        /** False until the first activity of this process: tells a cold start from a re-created activity. */
+        var launched = false
     }
 }

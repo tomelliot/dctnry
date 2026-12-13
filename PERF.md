@@ -44,6 +44,48 @@ prove the budget.
   **The profile has not been generated**, so the APK carries only the libraries' own profiles.
 - `:data` has an on-device microbenchmark of the search path with a p95 assertion.
 
+## Monitoring during normal use
+
+The app keeps a performance log on the device. Nothing is sent anywhere; there is still no network
+permission. The log has not yet been produced on a real device (see Status).
+
+- **Where:** `/sdcard/Android/data/app.wortlaut/files/perf/perf-<date>.jsonl`, one JSON object per line,
+  one file per day, 30 days kept. The same lines go to logcat under the tag `WortlautPerf`.
+- **Frames:** AndroidX JankStats (the platform's FrameMetrics). Every frame is counted per screen and
+  per transition (`search>entry`); each segment is written as a `frames` event with count, jank count
+  and p50/p95/p99/max. Each janky frame is also written as a `jank` event with UI, CPU and total time.
+- **Search:** one `search` event per completed query: text, hit count, time queued, query time, and
+  keystroke to end of the UI thread's frame. Cancelled queries are not logged.
+- **Actions:** `action` events for back, new search, opening a screen, favourite on/off and removing a
+  recent, each with the time to the answering frame; `entry_load` for tap to entry body.
+- **Start:** `session`, `first_frame` (cold or not), `fully_drawn`, and `dict_open` with the first-run
+  copy time.
+- **Tracing:** searches remain a `wortlaut.search` section for Perfetto / Android Studio.
+
+"Frame done" in search and action timings means the UI thread finished that frame; rasterisation
+follows and is covered by the frame events. Search events contain the words typed, so the log is a
+lookup history: it sits in the app's own external folder and is removed with the app.
+
+Pull and summarise with the phone plugged in:
+
+```bash
+tools/perf.py
+```
+
+Raw events, for example every search slower than one frame:
+
+```bash
+tools/perf.py --no-pull --events search --min-ms 16
+```
+
+Live:
+
+```bash
+adb logcat -s WortlautPerf
+```
+
+The platform's own counters work too: `adb shell dumpsys gfxinfo app.wortlaut`.
+
 ## Sizes
 
 | artefact | size |

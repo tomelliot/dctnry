@@ -19,6 +19,7 @@ import kotlinx.coroutines.Deferred
 /** No dictionary file under test: screens are fed the same content as the HTML mock-ups. */
 class TestApp : WortlautApp() {
     override fun openDictionary(): Deferred<Dictionary> = CompletableDeferred()
+    override val perfLog: Boolean get() = false
 }
 
 object Fixtures {

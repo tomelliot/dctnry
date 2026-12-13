@@ -99,6 +99,7 @@ dependencies {
     implementation(libs.glance.appwidget)
     implementation(libs.work.runtime)
     implementation(libs.profileinstaller)
+    implementation(libs.metrics.performance)
     implementation(libs.coroutines.android)
     baselineProfile(project(":baselineprofile"))
 
