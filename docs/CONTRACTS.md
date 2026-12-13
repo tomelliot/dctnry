@@ -177,3 +177,11 @@ generates `design/tokens.css` and `app/src/main/kotlin/app/wortlaut/ui/theme/The
 sizes, plus a `WortlautTheme` composable wrapping `MaterialTheme`). Both outputs are committed and carry a
 "generated, do not edit" header. Fonts live in `app/src/main/res/font/`, Material Symbols vector drawables
 in `app/src/main/res/drawable/ic_<symbol_name>.xml`.
+
+### Runtime tie-break on the typed text (Kotlin only)
+
+If the query contains ä, ö or ü, exact hits whose matched text (the form for kind 1, else the lemma)
+equals the trimmed, lower-cased query are moved ahead of the other exact hits, order otherwise
+unchanged. So "schön" lists schön before schon. ASCII input is left alone, because "schon", "gruen"
+or "strasse" may well be typed by someone without the umlaut at hand. The Python reference ranking
+does not do this; the golden file only asserts `contains` for such queries.

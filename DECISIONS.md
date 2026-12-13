@@ -136,6 +136,28 @@ data are in `tools/build-dict/REPORT.md`; measurements are in `PERF.md`; design 
 - **Window-level colours** (`res/values/colors.xml`: splash and window background) are copied from the
   tokens by hand; they are the only two colour values not generated.
 
+## Dictionary data
+
+- **Sources:** kaikki.org extracts of English Wiktionary (German and English entries) and German
+  Wiktionary, dump 2026-10-01; FreeDict deu-eng and eng-deu 1.9-fd1; hermitdave/FrequencyWords 2018
+  (subtitle counts) for ranking. Pinned by checksum in `tools/build-dict/sources.lock.json`.
+  Licences: CC BY-SA 4.0 / GFDL, GPL-3.0+ / AGPL-3.0+, CC BY-SA 4.0. Because FreeDict is GPL, the
+  app is GPL-3.0-or-later.
+- **Result:** 476,198 entries (345,981 German, 130,217 English), 1,539,326 search keys, 188.9 MB.
+  The build is byte-reproducible (`uv run build-dict verify-determinism`).
+- **Size is over the ~150 MB aim.** About 217k English multi-word FreeDict headwords were already
+  dropped. Getting lower means losing content: dropping FreeDict-only German compounds with no corpus
+  frequency (~160k entries, ~40 MB) or dropping inflected-form keys of zero-frequency words (~25 MB).
+  Kept both: for a personal tool with storage to spare, finding a rare compound is worth more than 40 MB.
+- **Weight bands:** lemma of a common word, then form of a common word, then everything else. This is
+  what makes "ging" return gehen ahead of the obscure English noun "ging". See `docs/CONTRACTS.md` §2.
+- **Typed umlauts win ties:** "schön" and "schon" fold to the same key. If the query contains ä, ö or ü,
+  exact hits spelled as typed go first. ASCII input is left to frequency, since it may be typed
+  without the umlaut at hand.
+- **Known weak spots:** subtitle frequencies are lower-cased, so homographs share a count; FreeDict's
+  reversed list adds some odd supplementary senses (shown after the Wiktionary ones); about 4,000
+  German entries have only a trimmed English definition as translation; "wurde" lists Würde before werden.
+
 ## Testing
 
 - Screenshot tests feed the screens the same content as the HTML mock-ups (fixtures, no dictionary file),

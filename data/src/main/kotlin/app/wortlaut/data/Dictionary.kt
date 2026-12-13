@@ -33,6 +33,16 @@ class Dictionary(file: File, private val fallbacks: List<FallbackStage> = emptyL
         db.rawQuery("$HIT_SELECT WHERE s.key = ? ORDER BY s.weight LIMIT $limit", arrayOf(q)).use { c ->
             while (c.moveToNext() && out.size < limit) addHit(c, out, seen, exact = true)
         }
+        // Folding makes "schön" and "schon" the same key; what was literally typed goes first.
+        // Only when an umlaut was typed: plain ASCII input usually means "no umlaut keyboard".
+        val typed = query.trim().lowercase()
+        if (out.size > 1 && typed.any { it == 'ä' || it == 'ö' || it == 'ü' }) {
+            val literal = out.filter { (it.form ?: it.lemma).lowercase() == typed }
+            if (literal.isNotEmpty() && literal.size < out.size) {
+                val rest = out.filter { (it.form ?: it.lemma).lowercase() != typed }
+                out.clear(); out.addAll(literal); out.addAll(rest)
+            }
+        }
         if (out.size >= limit) return out
 
         // B: prefix. Hot prefixes are precomputed; everything else is a small range scan.
