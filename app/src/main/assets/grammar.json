@@ -1,0 +1,779 @@
+{
+  "version": 1,
+  "topics": [
+    {
+      "id": "pronouns",
+      "icon": "person",
+      "title": "Pronomen",
+      "hint": "ich · mich · mir",
+      "sections": [
+        {
+          "title": "Personalpronomen",
+          "blocks": [
+            {
+              "type": "table",
+              "cols": [{"label": "Nom"}, {"label": "Akk"}, {"label": "Dat"}, {"label": "Gen"}],
+              "rows": [
+                {"label": "1 sg", "cells": ["ich", "mich", "mir", "meiner"]},
+                {"label": "2 sg", "cells": ["du", "dich", "dir", "deiner"]},
+                {"label": "3 m", "gender": "m", "cells": ["er", "ihn", "ihm", "seiner"]},
+                {"label": "3 f", "gender": "f", "cells": ["sie", "sie", "ihr", "ihrer"]},
+                {"label": "3 n", "gender": "n", "cells": ["es", "es", "ihm", "seiner"]},
+                {"label": "1 pl", "cells": ["wir", "uns", "uns", "unser"]},
+                {"label": "2 pl", "cells": ["ihr", "euch", "euch", "euer"]},
+                {"label": "3 pl", "gender": "pl", "cells": ["sie", "sie", "ihnen", "ihrer"]},
+                {"label": "formal", "cells": ["Sie", "Sie", "Ihnen", "Ihrer"]}
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Possessiv · Stamm",
+          "blocks": [
+            {
+              "type": "pairs",
+              "items": [
+                ["ich → mein", "my"],
+                ["du → dein", "your"],
+                ["er, es → sein", "his, its"],
+                ["sie → ihr", "her"],
+                ["wir → unser", "our"],
+                ["ihr → euer", "your (pl)"],
+                ["sie → ihr", "their"],
+                ["Sie → Ihr", "your (formal)"]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Possessiv · Endungen",
+          "blocks": [
+            {
+              "type": "table",
+              "cols": [
+                {"label": "m", "gender": "m"},
+                {"label": "f", "gender": "f"},
+                {"label": "n", "gender": "n"},
+                {"label": "pl", "gender": "pl"}
+              ],
+              "rows": [
+                {"label": "Nom", "cells": ["mein", "mein[e]", "mein", "mein[e]"]},
+                {"label": "Akk", "cells": ["mein[en]", "mein[e]", "mein", "mein[e]"]},
+                {"label": "Dat", "cells": ["mein[em]", "mein[er]", "mein[em]", "mein[en]"]},
+                {"label": "Gen", "cells": ["mein[es]", "mein[er]", "mein[es]", "mein[er]"]}
+              ]
+            },
+            {"type": "note", "text": "Endungen wie ein/kein. euer + Endung → eu[r]-: eure, eurem, euren."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "articles",
+      "icon": "view_column",
+      "title": "Artikel",
+      "hint": "der · die · das",
+      "sections": [
+        {
+          "title": "Bestimmt",
+          "blocks": [
+            {
+              "type": "table",
+              "cols": [
+                {"label": "m", "gender": "m"},
+                {"label": "f", "gender": "f"},
+                {"label": "n", "gender": "n"},
+                {"label": "pl", "gender": "pl"}
+              ],
+              "rows": [
+                {"label": "Nom", "cells": ["der", "die", "das", "die"]},
+                {"label": "Akk", "cells": ["den", "die", "das", "die"]},
+                {"label": "Dat", "cells": ["dem", "der", "dem", "den"]},
+                {"label": "Gen", "cells": ["des", "der", "des", "der"]}
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Unbestimmt",
+          "blocks": [
+            {
+              "type": "table",
+              "cols": [
+                {"label": "m", "gender": "m"},
+                {"label": "f", "gender": "f"},
+                {"label": "n", "gender": "n"},
+                {"label": "pl", "gender": "pl"}
+              ],
+              "rows": [
+                {"label": "Nom", "cells": ["ein", "ein[e]", "ein", "–"]},
+                {"label": "Akk", "cells": ["ein[en]", "ein[e]", "ein", "–"]},
+                {"label": "Dat", "cells": ["ein[em]", "ein[er]", "ein[em]", "–"]},
+                {"label": "Gen", "cells": ["ein[es]", "ein[er]", "ein[es]", "–"]}
+              ]
+            }
+          ]
+        },
+        {
+          "title": "kein",
+          "blocks": [
+            {
+              "type": "table",
+              "cols": [
+                {"label": "m", "gender": "m"},
+                {"label": "f", "gender": "f"},
+                {"label": "n", "gender": "n"},
+                {"label": "pl", "gender": "pl"}
+              ],
+              "rows": [
+                {"label": "Nom", "cells": ["kein", "kein[e]", "kein", "kein[e]"]},
+                {"label": "Akk", "cells": ["kein[en]", "kein[e]", "kein", "kein[e]"]},
+                {"label": "Dat", "cells": ["kein[em]", "kein[er]", "kein[em]", "kein[en]"]},
+                {"label": "Gen", "cells": ["kein[es]", "kein[er]", "kein[es]", "kein[er]"]}
+              ]
+            },
+            {"type": "note", "text": "Nomen: Dat pl + [n] (den Kinder[n]) · Gen m/n + [(e)s] (des Kind[es])."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adjectives",
+      "icon": "text_format",
+      "title": "Adjektive",
+      "hint": "guter · gute · gutes",
+      "sections": [
+        {
+          "title": "Stark · ohne Artikel",
+          "blocks": [
+            {
+              "type": "table",
+              "cols": [
+                {"label": "m", "gender": "m"},
+                {"label": "f", "gender": "f"},
+                {"label": "n", "gender": "n"},
+                {"label": "pl", "gender": "pl"}
+              ],
+              "rows": [
+                {"label": "Nom", "cells": ["gut[er]", "gut[e]", "gut[es]", "gut[e]"]},
+                {"label": "Akk", "cells": ["gut[en]", "gut[e]", "gut[es]", "gut[e]"]},
+                {"label": "Dat", "cells": ["gut[em]", "gut[er]", "gut[em]", "gut[en]"]},
+                {"label": "Gen", "cells": ["gut[en]", "gut[er]", "gut[en]", "gut[er]"]}
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Schwach · nach der, dieser, jeder",
+          "blocks": [
+            {
+              "type": "table",
+              "cols": [
+                {"label": "m", "gender": "m"},
+                {"label": "f", "gender": "f"},
+                {"label": "n", "gender": "n"},
+                {"label": "pl", "gender": "pl"}
+              ],
+              "rows": [
+                {"label": "Nom", "cells": ["gut[e]", "gut[e]", "gut[e]", "gut[en]"]},
+                {"label": "Akk", "cells": ["gut[en]", "gut[e]", "gut[e]", "gut[en]"]},
+                {"label": "Dat", "cells": ["gut[en]", "gut[en]", "gut[en]", "gut[en]"]},
+                {"label": "Gen", "cells": ["gut[en]", "gut[en]", "gut[en]", "gut[en]"]}
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Gemischt · nach ein, kein, mein",
+          "blocks": [
+            {
+              "type": "table",
+              "cols": [
+                {"label": "m", "gender": "m"},
+                {"label": "f", "gender": "f"},
+                {"label": "n", "gender": "n"},
+                {"label": "pl", "gender": "pl"}
+              ],
+              "rows": [
+                {"label": "Nom", "cells": ["gut[er]", "gut[e]", "gut[es]", "gut[en]"]},
+                {"label": "Akk", "cells": ["gut[en]", "gut[e]", "gut[es]", "gut[en]"]},
+                {"label": "Dat", "cells": ["gut[en]", "gut[en]", "gut[en]", "gut[en]"]},
+                {"label": "Gen", "cells": ["gut[en]", "gut[en]", "gut[en]", "gut[en]"]}
+              ]
+            },
+            {"type": "note", "text": "Plural nur nach kein/mein: keine gut[en] Ideen. Ohne Artikel im Plural → stark: gut[e] Ideen."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prepositions",
+      "icon": "explore",
+      "title": "Präpositionen",
+      "hint": "mit + Dat · für + Akk",
+      "sections": [
+        {
+          "title": "Akkusativ",
+          "blocks": [
+            {
+              "type": "pairs",
+              "items": [
+                ["bis", "until, as far as"],
+                ["durch", "through"],
+                ["für", "for"],
+                ["gegen", "against, around (time)"],
+                ["ohne", "without"],
+                ["um", "around, at (clock time)"],
+                ["entlang", "along (after the noun)"]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Dativ",
+          "blocks": [
+            {
+              "type": "pairs",
+              "items": [
+                ["aus", "out of, from"],
+                ["außer", "except"],
+                ["bei", "at, near, with"],
+                ["gegenüber", "opposite"],
+                ["mit", "with"],
+                ["nach", "after, to"],
+                ["seit", "since, for (time)"],
+                ["von", "from, of, by"],
+                ["zu", "to"]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Wechsel · Akk oder Dat",
+          "blocks": [
+            {"type": "note", "text": "Wohin? → [Akk] (ich gehe in [den] Park) · Wo? → [Dat] (ich bin in [dem] Park)."},
+            {
+              "type": "pairs",
+              "items": [
+                ["an", "at, on (vertical)"],
+                ["auf", "on (top of)"],
+                ["hinter", "behind"],
+                ["in", "in, into"],
+                ["neben", "next to"],
+                ["über", "over, above, about"],
+                ["unter", "under, among"],
+                ["vor", "in front of, before, ago"],
+                ["zwischen", "between"]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Genitiv",
+          "blocks": [
+            {
+              "type": "pairs",
+              "items": [
+                ["während", "during"],
+                ["wegen", "because of"],
+                ["trotz", "despite"],
+                ["statt, anstatt", "instead of"],
+                ["innerhalb", "inside, within"],
+                ["außerhalb", "outside"],
+                ["aufgrund", "on account of"]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Kurzformen",
+          "blocks": [
+            {
+              "type": "pairs",
+              "items": [
+                ["am · ans", "an dem · an das"],
+                ["im · ins", "in dem · in das"],
+                ["zum · zur", "zu dem · zu der"],
+                ["vom · beim", "von dem · bei dem"]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verbs",
+      "icon": "autorenew",
+      "title": "Verben",
+      "hint": "mache · machte",
+      "sections": [
+        {
+          "title": "Regelmäßig · machen",
+          "blocks": [
+            {
+              "type": "table",
+              "cols": [{"label": "Präsens"}, {"label": "Präteritum"}],
+              "rows": [
+                {"label": "ich", "cells": ["mach[e]", "mach[te]"]},
+                {"label": "du", "cells": ["mach[st]", "mach[test]"]},
+                {"label": "er/sie/es", "cells": ["mach[t]", "mach[te]"]},
+                {"label": "wir", "cells": ["mach[en]", "mach[ten]"]},
+                {"label": "ihr", "cells": ["mach[t]", "mach[tet]"]},
+                {"label": "sie/Sie", "cells": ["mach[en]", "mach[ten]"]}
+              ]
+            },
+            {"type": "note", "text": "Partizip II: [ge]mach[t] · Perfekt: hat gemacht. Stamm auf -t/-d: arbeit[e]st, arbeit[e]t, arbeit[e]te, gearbeit[e]t."}
+          ]
+        },
+        {
+          "title": "Unregelmäßig · fahren",
+          "blocks": [
+            {
+              "type": "table",
+              "cols": [{"label": "Präsens"}, {"label": "Präteritum"}],
+              "rows": [
+                {"label": "ich", "cells": ["fahr[e]", "f[u]hr"]},
+                {"label": "du", "cells": ["f[ä]hr[st]", "f[u]hr[st]"]},
+                {"label": "er/sie/es", "cells": ["f[ä]hr[t]", "f[u]hr"]},
+                {"label": "wir", "cells": ["fahr[en]", "f[u]hr[en]"]},
+                {"label": "ihr", "cells": ["fahr[t]", "f[u]hr[t]"]},
+                {"label": "sie/Sie", "cells": ["fahr[en]", "f[u]hr[en]"]}
+              ]
+            },
+            {"type": "note", "text": "Partizip II: [ge]fahr[en] · Perfekt: ist gefahren. Präteritum: ich = er/sie/es, ohne Endung."},
+            {
+              "type": "table",
+              "cols": [{"label": "Infinitiv"}, {"label": "du"}, {"label": "er/sie/es"}],
+              "rows": [
+                {"label": "a → ä", "cells": ["fahren", "f[ä]hrst", "f[ä]hrt"]},
+                {"label": "au → äu", "cells": ["laufen", "l[äu]fst", "l[äu]ft"]},
+                {"label": "e → i", "cells": ["geben", "g[i]bst", "g[i]bt"]},
+                {"label": "e → ie", "cells": ["sehen", "s[ie]hst", "s[ie]ht"]}
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Gemischt · Vokalwechsel + -te",
+          "blocks": [
+            {
+              "type": "table",
+              "cols": [{"label": "Präteritum"}, {"label": "Partizip II"}],
+              "rows": [
+                {"label": "bringen", "cells": ["br[a]ch[te]", "gebr[a]ch[t]"]},
+                {"label": "denken", "cells": ["d[a]ch[te]", "ged[a]ch[t]"]},
+                {"label": "kennen", "cells": ["k[a]nn[te]", "gek[a]nn[t]"]},
+                {"label": "nennen", "cells": ["n[a]nn[te]", "gen[a]nn[t]"]},
+                {"label": "rennen", "cells": ["r[a]nn[te]", "ger[a]nn[t]"]},
+                {"label": "wissen", "cells": ["w[u]ss[te]", "gew[u]ss[t]"]}
+              ]
+            },
+            {"type": "note", "text": "wissen im Präsens: ich weiß, du weißt, er weiß · wir wissen, ihr wisst, sie wissen."}
+          ]
+        },
+        {
+          "title": "sein · haben · werden",
+          "blocks": [
+            {
+              "type": "table",
+              "title": "Präsens",
+              "cols": [{"label": "sein"}, {"label": "haben"}, {"label": "werden"}],
+              "rows": [
+                {"label": "ich", "cells": ["bin", "habe", "werde"]},
+                {"label": "du", "cells": ["bist", "hast", "wirst"]},
+                {"label": "er/sie/es", "cells": ["ist", "hat", "wird"]},
+                {"label": "wir", "cells": ["sind", "haben", "werden"]},
+                {"label": "ihr", "cells": ["seid", "habt", "werdet"]},
+                {"label": "sie/Sie", "cells": ["sind", "haben", "werden"]}
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Präteritum",
+              "cols": [{"label": "sein"}, {"label": "haben"}, {"label": "werden"}],
+              "rows": [
+                {"label": "ich", "cells": ["war", "hatte", "wurde"]},
+                {"label": "du", "cells": ["warst", "hattest", "wurdest"]},
+                {"label": "er/sie/es", "cells": ["war", "hatte", "wurde"]},
+                {"label": "wir", "cells": ["waren", "hatten", "wurden"]},
+                {"label": "ihr", "cells": ["wart", "hattet", "wurdet"]},
+                {"label": "sie/Sie", "cells": ["waren", "hatten", "wurden"]}
+              ]
+            },
+            {
+              "type": "table",
+              "title": "Perfekt",
+              "cols": [{"label": "sein"}, {"label": "haben"}, {"label": "werden"}],
+              "rows": [
+                {"label": "er/sie/es", "cells": ["ist gewesen", "hat gehabt", "ist geworden"]}
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Modalverben",
+          "blocks": [
+            {
+              "type": "table",
+              "cols": [{"label": "können"}, {"label": "müssen"}, {"label": "dürfen"}],
+              "rows": [
+                {"label": "ich", "cells": ["kann", "muss", "darf"]},
+                {"label": "du", "cells": ["kannst", "musst", "darfst"]},
+                {"label": "er/sie/es", "cells": ["kann", "muss", "darf"]},
+                {"label": "wir", "cells": ["können", "müssen", "dürfen"]},
+                {"label": "ihr", "cells": ["könnt", "müsst", "dürft"]},
+                {"label": "sie/Sie", "cells": ["können", "müssen", "dürfen"]},
+                {"label": "Prät.", "cells": ["konnte", "musste", "durfte"]},
+                {"label": "Part. II", "cells": ["gekonnt", "gemusst", "gedurft"]}
+              ]
+            },
+            {
+              "type": "table",
+              "cols": [{"label": "sollen"}, {"label": "wollen"}, {"label": "mögen"}],
+              "rows": [
+                {"label": "ich", "cells": ["soll", "will", "mag"]},
+                {"label": "du", "cells": ["sollst", "willst", "magst"]},
+                {"label": "er/sie/es", "cells": ["soll", "will", "mag"]},
+                {"label": "wir", "cells": ["sollen", "wollen", "mögen"]},
+                {"label": "ihr", "cells": ["sollt", "wollt", "mögt"]},
+                {"label": "sie/Sie", "cells": ["sollen", "wollen", "mögen"]},
+                {"label": "Prät.", "cells": ["sollte", "wollte", "mochte"]},
+                {"label": "Part. II", "cells": ["gesollt", "gewollt", "gemocht"]}
+              ]
+            },
+            {"type": "note", "text": "Präteritum ohne Umlaut. möchte (Konjunktiv II von mögen): ich möchte, du möchtest, er möchte, wir möchten, ihr möchtet, sie möchten."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "word-order",
+      "icon": "reorder",
+      "title": "Satzbau",
+      "hint": "Verb auf Position 2",
+      "sections": [
+        {
+          "title": "Hauptsatz · Verb auf 2",
+          "blocks": [
+            {
+              "type": "slots",
+              "items": [
+                {"role": "1", "text": "Ich"},
+                {"role": "V", "text": "gehe"},
+                {"role": "…", "text": "heute ins Kino"}
+              ],
+              "en": "I'm going to the cinema today"
+            },
+            {
+              "type": "slots",
+              "items": [
+                {"role": "1", "text": "Heute"},
+                {"role": "V", "text": "gehe"},
+                {"role": "S", "text": "ich"},
+                {"role": "…", "text": "ins Kino"}
+              ],
+              "en": "Today I'm going to the cinema"
+            },
+            {"type": "note", "text": "Steht etwas anderes auf Position 1, folgt das Subjekt direkt nach dem Verb. und, aber, oder, denn, sondern zählen nicht (Position 0)."}
+          ]
+        },
+        {
+          "title": "Fragen",
+          "blocks": [
+            {
+              "type": "slots",
+              "items": [
+                {"role": "1", "text": "Wohin"},
+                {"role": "V", "text": "gehst"},
+                {"role": "S", "text": "du"},
+                {"role": "…", "text": "heute?"}
+              ],
+              "en": "Where are you going today?"
+            },
+            {
+              "type": "slots",
+              "items": [
+                {"role": "V", "text": "Gehst"},
+                {"role": "S", "text": "du"},
+                {"role": "…", "text": "heute ins Kino?"}
+              ],
+              "en": "Are you going to the cinema today?"
+            }
+          ]
+        },
+        {
+          "title": "Satzklammer · Rest ans Ende",
+          "blocks": [
+            {
+              "type": "slots",
+              "items": [
+                {"role": "1", "text": "Ich"},
+                {"role": "V", "text": "kann"},
+                {"role": "…", "text": "heute nicht"},
+                {"role": "E", "text": "kommen"}
+              ],
+              "en": "I can't come today"
+            },
+            {
+              "type": "slots",
+              "items": [
+                {"role": "1", "text": "Ich"},
+                {"role": "V", "text": "habe"},
+                {"role": "…", "text": "den Film schon"},
+                {"role": "E", "text": "gesehen"}
+              ],
+              "en": "I have already seen the film"
+            },
+            {"type": "note", "text": "Infinitiv, Partizip II und trennbares Präfix stehen am Satzende."}
+          ]
+        },
+        {
+          "title": "Nebensatz · Verb am Ende",
+          "blocks": [
+            {
+              "type": "slots",
+              "items": [
+                {"role": "K", "text": "…, weil"},
+                {"role": "S", "text": "ich"},
+                {"role": "…", "text": "heute keine Zeit"},
+                {"role": "V", "text": "habe"}
+              ],
+              "en": "… because I have no time today"
+            },
+            {
+              "type": "slots",
+              "items": [
+                {"role": "K", "text": "…, dass"},
+                {"role": "S", "text": "er"},
+                {"role": "…", "text": "den Film"},
+                {"role": "E", "text": "gesehen"},
+                {"role": "V", "text": "hat"}
+              ],
+              "en": "… that he has seen the film"
+            },
+            {
+              "type": "slots",
+              "items": [
+                {"role": "1", "text": "Weil ich krank bin,"},
+                {"role": "V", "text": "bleibe"},
+                {"role": "S", "text": "ich"},
+                {"role": "…", "text": "zu Hause"}
+              ],
+              "en": "Because I'm ill, I'm staying at home"
+            },
+            {
+              "type": "pairs",
+              "items": [
+                ["weil, da", "because"],
+                ["dass", "that"],
+                ["ob", "whether"],
+                ["wenn", "if, when(ever)"],
+                ["als", "when (once, past)"],
+                ["obwohl", "although"],
+                ["bevor · nachdem", "before · after"],
+                ["während", "while"],
+                ["damit", "so that"]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Trennbare Verben · aufstehen",
+          "blocks": [
+            {
+              "type": "slots",
+              "items": [
+                {"role": "1", "text": "Ich"},
+                {"role": "V", "text": "stehe"},
+                {"role": "…", "text": "um sieben"},
+                {"role": "E", "text": "[auf]"}
+              ],
+              "en": "I get up at seven"
+            },
+            {
+              "type": "slots",
+              "items": [
+                {"role": "1", "text": "Ich"},
+                {"role": "V", "text": "bin"},
+                {"role": "…", "text": "um sieben"},
+                {"role": "E", "text": "[auf]gestanden"}
+              ],
+              "en": "I got up at seven"
+            },
+            {
+              "type": "slots",
+              "items": [
+                {"role": "K", "text": "…, weil"},
+                {"role": "S", "text": "ich"},
+                {"role": "…", "text": "um sieben"},
+                {"role": "V", "text": "[auf]stehe"}
+              ],
+              "en": "… because I get up at seven"
+            },
+            {"type": "note", "text": "Mit zu: [auf]zustehen. Trennbar (betont): ab-, an-, auf-, aus-, ein-, mit-, nach-, vor-, zu-, zurück-, weg-. Nie trennbar: be-, emp-, ent-, er-, ge-, miss-, ver-, zer-."}
+          ]
+        },
+        {
+          "title": "Mittelfeld · Zeit, Art, Ort",
+          "blocks": [
+            {
+              "type": "slots",
+              "items": [
+                {"role": "1", "text": "Ich"},
+                {"role": "V", "text": "fahre"},
+                {"role": "wann", "text": "morgen"},
+                {"role": "wie", "text": "mit dem Zug"},
+                {"role": "wo", "text": "nach Berlin"}
+              ],
+              "en": "I'm going to Berlin by train tomorrow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nouns",
+      "icon": "stacks",
+      "title": "Nomen",
+      "hint": "Plural · n-Deklination",
+      "sections": [
+        {
+          "title": "Pluralmuster",
+          "blocks": [
+            {
+              "type": "table",
+              "cols": [{"label": "Singular"}, {"label": "Plural"}, {"label": "typisch"}],
+              "rows": [
+                {"label": "-e", "gender": "m", "cells": ["der Tag", "Tag[e]", "viele m"]},
+                {"label": "¨e", "gender": "f", "cells": ["die Stadt", "St[ä]dt[e]", "m, f einsilbig"]},
+                {"label": "-er", "gender": "n", "cells": ["das Kind", "Kind[er]", "n einsilbig"]},
+                {"label": "¨er", "gender": "n", "cells": ["das Haus", "H[äu]s[er]", "n, einige m"]},
+                {"label": "-n", "gender": "f", "cells": ["die Lampe", "Lampe[n]", "fast alle f auf -e"]},
+                {"label": "-en", "gender": "f", "cells": ["die Frau", "Frau[en]", "f: -ung, -heit, -keit, -ion"]},
+                {"label": "-nen", "gender": "f", "cells": ["die Lehrerin", "Lehrerin[nen]", "f auf -in"]},
+                {"label": "–", "gender": "m", "cells": ["der Lehrer", "Lehrer", "m, n: -er, -el, -en, -chen"]},
+                {"label": "¨", "gender": "m", "cells": ["der Vater", "V[ä]ter", "einige m"]},
+                {"label": "-s", "gender": "n", "cells": ["das Auto", "Auto[s]", "Fremdwörter, Kurzwörter"]}
+              ]
+            },
+            {"type": "note", "text": "¨ = mit Umlaut. Dativ Plural + [n]: mit den Kinder[n], außer nach -n und -s (den Frauen, den Autos)."}
+          ]
+        },
+        {
+          "title": "n-Deklination",
+          "blocks": [
+            {
+              "type": "table",
+              "cols": [{"label": "Singular", "gender": "m"}, {"label": "Plural", "gender": "pl"}],
+              "rows": [
+                {"label": "Nom", "cells": ["der Student", "die Student[en]"]},
+                {"label": "Akk", "cells": ["den Student[en]", "die Student[en]"]},
+                {"label": "Dat", "cells": ["dem Student[en]", "den Student[en]"]},
+                {"label": "Gen", "cells": ["des Student[en]", "der Student[en]"]}
+              ]
+            },
+            {"type": "note", "text": "Nur Maskulina: überall -(e)n außer im Nominativ Singular."},
+            {
+              "type": "pairs",
+              "items": [
+                ["-e: Junge, Kollege, Kunde, Löwe", "boy, colleague, customer, lion"],
+                ["-ent, -ant: Student, Präsident, Elefant", "student, president, elephant"],
+                ["-ist, -at: Tourist, Polizist, Soldat", "tourist, policeman, soldier"],
+                ["-oge: Biologe, Psychologe", "biologist, psychologist"],
+                ["Mensch, Nachbar, Bauer, Held", "human, neighbour, farmer, hero"],
+                ["Herr → Herr[n], Plural Herr[en]", "gentleman, Mr"]
+              ]
+            },
+            {"type": "note", "text": "Genitiv auf [-ns]: der Name → des Namens (ebenso Gedanke, Glaube, Buchstabe, Wille). das Herz: des Herzens, dem Herzen, aber Akk das Herz."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reflexive",
+      "icon": "replay",
+      "title": "Reflexiv",
+      "hint": "sich freuen",
+      "sections": [
+        {
+          "title": "Reflexivpronomen",
+          "blocks": [
+            {
+              "type": "table",
+              "cols": [{"label": "Akk"}, {"label": "Dat"}],
+              "rows": [
+                {"label": "ich", "cells": ["[mich]", "[mir]"]},
+                {"label": "du", "cells": ["[dich]", "[dir]"]},
+                {"label": "er/sie/es", "cells": ["sich", "sich"]},
+                {"label": "wir", "cells": ["uns", "uns"]},
+                {"label": "ihr", "cells": ["euch", "euch"]},
+                {"label": "sie/Sie", "cells": ["sich", "sich"]}
+              ]
+            },
+            {"type": "note", "text": "Dativ, wenn es schon ein Akkusativobjekt gibt: Ich wasche [mich]. → Ich wasche [mir] die Hände."},
+            {
+              "type": "slots",
+              "items": [
+                {"role": "1", "text": "Ich"},
+                {"role": "V", "text": "freue"},
+                {"role": "…", "text": "[mich] auf das Wochenende"}
+              ],
+              "en": "I'm looking forward to the weekend"
+            }
+          ]
+        },
+        {
+          "title": "Mit Akkusativ",
+          "blocks": [
+            {
+              "type": "pairs",
+              "items": [
+                ["sich freuen auf + Akk", "to look forward to"],
+                ["sich freuen über + Akk", "to be pleased about"],
+                ["sich erinnern an + Akk", "to remember"],
+                ["sich interessieren für", "to be interested in"],
+                ["sich kümmern um", "to take care of"],
+                ["sich ärgern über + Akk", "to be annoyed about"],
+                ["sich bewerben um", "to apply for"],
+                ["sich verlieben in + Akk", "to fall in love with"],
+                ["sich treffen mit", "to meet (up with)"],
+                ["sich unterhalten mit", "to chat with"],
+                ["sich entscheiden für", "to decide on"],
+                ["sich entschuldigen", "to apologise"],
+                ["sich beeilen", "to hurry"],
+                ["sich fühlen", "to feel"],
+                ["sich setzen", "to sit down"],
+                ["sich ausruhen", "to rest"],
+                ["sich erkälten", "to catch a cold"],
+                ["sich anziehen", "to get dressed"],
+                ["sich vorstellen", "to introduce oneself"],
+                ["sich befinden", "to be located"]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Mit Dativ",
+          "blocks": [
+            {
+              "type": "pairs",
+              "items": [
+                ["sich etwas vorstellen", "to imagine sth"],
+                ["sich etwas merken", "to make a note of sth, remember"],
+                ["sich etwas ansehen", "to have a look at sth"],
+                ["sich etwas überlegen", "to think sth over"],
+                ["sich etwas wünschen", "to wish for sth"],
+                ["sich etwas leisten", "to afford sth"],
+                ["sich etwas kaufen", "to buy oneself sth"],
+                ["sich Sorgen machen um", "to worry about"],
+                ["sich die Hände waschen", "to wash one's hands"],
+                ["sich die Zähne putzen", "to brush one's teeth"],
+                ["sich wehtun", "to hurt oneself"]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

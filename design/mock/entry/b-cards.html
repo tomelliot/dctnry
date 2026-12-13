@@ -1,0 +1,72 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><title>Entry B: cards</title>
+<link rel="stylesheet" href="../base.css">
+<!-- Direction B, "Card stack": each layer of the hierarchy is a card (glance, senses, forms), so the layers are
+     visibly separate objects and the reference layer expands in place instead of leaving the screen. -->
+<style>
+.bar { flex: none; height: 56px; display: flex; align-items: center; padding: 0 var(--space-s1); }
+.bar .fill { flex: 1; }
+.stack { padding: 0 var(--space-s3); display: flex; flex-direction: column; gap: var(--space-s3); }
+.card { background: var(--color-surface); border-radius: var(--radius-md); box-shadow: 0 0 0 1px var(--color-line); padding: var(--space-s4); }
+.glance { display: flex; gap: var(--space-s3); }
+.glance .b { flex: 1; }
+.lemma { font: var(--type-display); letter-spacing: var(--type-display-tracking); }
+.meta { font: var(--type-label); color: var(--color-text-secondary); margin-top: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-s2); margin-top: var(--space-s4); justify-content: flex-end; }
+.glance.rev .chips { justify-content: flex-start; }
+.chip { height: 40px; padding: 0 14px; border-radius: var(--radius-full); background: var(--color-sunken); display: inline-flex; align-items: center; font-weight: 600; gap: 6px; }
+.chip i { width: 8px; height: 8px; border-radius: 4px; background: var(--g); }
+h5 { font: var(--type-micro); letter-spacing: var(--type-micro-tracking); text-transform: uppercase; color: var(--color-text-tertiary); margin-bottom: var(--space-s2); }
+.s { display: flex; gap: var(--space-s3); padding: 6px 0; }
+.s .n { font: var(--type-label); color: var(--color-text-tertiary); width: 14px; padding-top: 2px; }
+.s .l { font: var(--type-label); color: var(--color-text-tertiary); }
+.acc { display: flex; align-items: center; justify-content: space-between; height: 24px; }
+.acc b { font-weight: 600; }
+</style>
+<body>
+<section class="screen" id="noun">
+  <div class="status"></div>
+  <div class="bar"><span class="ib ms">arrow_back</span><span class="fill"></span><span class="ib ms">star</span></div>
+  <div class="stack fill">
+    <div class="card glance de g-n"><span class="edge"></span><div class="b"><div class="lemma"><span class="art">das</span> Haus</div><div class="meta">Nomen · Plural die Häuser</div>
+      <div class="chips"><span class="chip">house</span><span class="chip">home</span><span class="chip">building</span></div></div></div>
+    <div class="card"><h5>Bedeutungen</h5>
+      <div class="s"><span class="n">1</span><div><div>house, building</div><div class="l">building</div></div></div>
+      <div class="s"><span class="n">2</span><div><div>home</div><div class="l">where one lives</div></div></div>
+      <div class="s"><span class="n">3</span><div><div>house, dynasty</div><div class="l">family, dynasty</div></div></div>
+      <div class="s"><span class="n">4</span><div><div>household</div><div class="l">people living together</div></div></div></div>
+    <div class="card"><div class="acc"><b>Deklination</b><span class="ms">expand_more</span></div></div>
+    <div class="card"><div class="acc"><b>Beispiele</b><span class="ms">expand_more</span></div></div>
+  </div>
+  <div class="navpill"></div>
+</section>
+<section class="screen" id="verb">
+  <div class="status"></div>
+  <div class="bar"><span class="ib ms">arrow_back</span><span class="fill"></span><span class="ib ms fill">star</span></div>
+  <div class="stack fill">
+    <div class="card glance de"><span class="edge"></span><div class="b"><div class="lemma">aufstehen</div><div class="meta">Verb · trennbar · sein</div>
+      <div class="chips"><span class="chip">to get up</span><span class="chip">to stand up</span><span class="chip">to rise</span></div></div></div>
+    <div class="card"><h5>Stammformen</h5><div>steht auf · stand auf · ist aufgestanden</div></div>
+    <div class="card"><h5>Bedeutungen</h5>
+      <div class="s"><span class="n">1</span><div><div>to get up</div><div class="l">from bed</div></div></div>
+      <div class="s"><span class="n">2</span><div><div>to stand up, to rise</div><div class="l">from sitting</div></div></div>
+      <div class="s"><span class="n">3</span><div><div>to rise up, to revolt</div><div class="l">rebel</div></div></div></div>
+    <div class="card"><div class="acc"><b>Konjugation</b><span class="ms">expand_more</span></div></div>
+  </div>
+  <div class="navpill"></div>
+</section>
+<section class="screen" id="en">
+  <div class="status"></div>
+  <div class="bar"><span class="ib ms">arrow_back</span><span class="fill"></span><span class="ib ms">star</span></div>
+  <div class="stack fill">
+    <div class="card glance rev en" style="flex-direction:row-reverse"><span class="edge"></span><div class="b"><div class="lemma">house</div><div class="meta">noun · plural houses</div>
+      <div class="chips"><span class="chip g-n"><i></i>Haus</span><span class="chip g-n"><i></i>Gebäude</span><span class="chip g-f"><i></i>Wohnung</span></div></div></div>
+    <div class="card"><h5>Senses</h5>
+      <div class="s"><span class="n">1</span><div><div>das Haus, das Gebäude</div><div class="l">building</div></div></div>
+      <div class="s"><span class="n">2</span><div><div>das Zuhause, die Wohnung</div><div class="l">home</div></div></div>
+      <div class="s"><span class="n">3</span><div><div>das Haus, das Geschlecht</div><div class="l">dynasty</div></div></div></div>
+    <div class="card"><div class="acc"><b>Beispiele</b><span class="ms">expand_more</span></div></div>
+  </div>
+  <div class="navpill"></div>
+</section>
+<script src="../mock.js"></script>
+</body></html>

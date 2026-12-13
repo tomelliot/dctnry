@@ -1,0 +1,23 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><title>Widget B: block</title>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="_home.css">
+<!-- Direction B, "App tile": a labelled block that announces itself as the dictionary, with recents as tappable
+     chips; recognisable at a glance among other widgets. -->
+<style>
+.blk { border-radius: var(--radius-lg); background: var(--color-accent); color: var(--color-on-accent); padding: 14px 16px; display: flex; align-items: center; gap: 12px; height: 72px; }
+.blk b { font-size: 17px; font-weight: 600; flex: 1; }
+.big { border-radius: var(--radius-lg); background: var(--color-surface); padding: 14px 16px; }
+.big .t { display: flex; align-items: center; gap: 10px; font-weight: 600; margin-bottom: 12px; }
+.big .t span:last-child { margin-left: auto; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { height: 40px; border-radius: 20px; background: var(--color-sunken); padding: 0 14px; display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 15px; }
+.chip i { width: 8px; height: 8px; border-radius: 4px; background: var(--g, var(--color-edge)); }
+</style><body>
+<section class="screen" id="widget"><div class="status"></div><div class="home fill">
+  <div class="cap">4 × 1</div>
+  <div class="w blk"><span class="ms">translate</span><b>Wortlaut</b><span class="ms">search</span></div>
+  <div class="cap">4 × 2</div>
+  <div class="w big"><div class="t"><span class="ms">translate</span>Wortlaut<span class="ms">search</span></div>
+    <div class="chips"><span class="chip g-n"><i></i>Fernweh</span><span class="chip"><i></i>anfangen</span><span class="chip">thorough<i></i></span></div></div>
+  <div class="icons"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div><div class="navpill" style="background:none"></div></section>
+<script src="../mock.js"></script></body></html>

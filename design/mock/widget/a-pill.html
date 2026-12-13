@@ -1,0 +1,27 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><title>Widget A: pill</title>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="_home.css">
+<!-- Direction A, "Dock on the home screen": the widget is the app's search dock lifted onto the launcher; the
+     large size stacks the last three ledger rows on top of it, exactly as the app does. -->
+<style>
+.pillw { height: 56px; border-radius: 28px; background: var(--color-surface); display: flex; align-items: center; padding: 0 4px 0 18px; gap: 12px; color: var(--color-text-secondary); }
+.pillw .sp { flex: 1; }
+.big { border-radius: var(--radius-lg); background: var(--color-bg); padding: 8px; display: flex; flex-direction: column; gap: 0; }
+.row { height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 10px; font-size: 15px; }
+.row .edge { height: 20px; align-self: center; }
+.row b { font-weight: 600; white-space: nowrap; } .row .tr { flex: 1; text-align: right; color: var(--color-text-secondary); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row.en .tr { text-align: left; }
+.big .pillw { height: 48px; margin-top: 4px; background: var(--color-surface); }
+</style><body>
+<section class="screen" id="widget"><div class="status"></div><div class="home fill">
+  <div class="cap">4 × 1</div>
+  <div class="w pillw"><span class="ms">search</span><span class="sp"></span><span class="ib ms">menu_book</span></div>
+  <div class="cap">4 × 2</div>
+  <div class="w big">
+    <div class="row de g-n"><span class="edge"></span><b><span class="art">das</span> Fernweh</b><span class="tr">wanderlust</span></div>
+    <div class="row de"><span class="edge"></span><b>anfangen</b><span class="tr">to begin, to start</span></div>
+    <div class="row en"><span class="tr">gründlich, sorgfältig</span><b>thorough</b><span class="edge"></span></div>
+    <div class="pillw"><span class="ms">search</span><span class="sp"></span><span class="ib ms">menu_book</span></div>
+  </div>
+  <div class="icons"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div><div class="navpill" style="background:none"></div></section>
+<script src="../mock.js"></script></body></html>

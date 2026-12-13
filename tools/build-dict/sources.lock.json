@@ -1,0 +1,44 @@
+{
+  "freedict-deu-eng-1.9-fd1.src.tar.xz": {
+    "sha256": "8ea17f210e15f2f999792d9560c686a3d7df43c5b1506db2e0a1a6eac01ac6cf",
+    "size": 18183480,
+    "url": "https://download.freedict.org/dictionaries/deu-eng/1.9-fd1/freedict-deu-eng-1.9-fd1.src.tar.xz",
+    "version": "1.9-fd1 (2022-04-15)"
+  },
+  "freedict-eng-deu-1.9-fd1.src.tar.xz": {
+    "sha256": "83a02d8eace3fbb460fa96c32c2d964a9bc1e1a63ea754021ac33042ee2d1d5f",
+    "size": 16742600,
+    "url": "https://download.freedict.org/dictionaries/eng-deu/1.9-fd1/freedict-eng-deu-1.9-fd1.src.tar.xz",
+    "version": "1.9-fd1 (2022-04-15)"
+  },
+  "freq-de_full.txt": {
+    "sha256": "a5fc13f4efaaf70fd9226d11295fd3cd4c2264852ee1fad22c0abaf64acec8dc",
+    "size": 17479451,
+    "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/de/de_full.txt",
+    "version": "2018"
+  },
+  "freq-en_full.txt": {
+    "sha256": "7fea67ab954e2c01df6c608c9826e594cf36f8823b3243554f88245fb75dc506",
+    "size": 19977552,
+    "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/en/en_full.txt",
+    "version": "2018"
+  },
+  "kaikki-dewikt.jsonl.gz": {
+    "sha256": "39ea559834e4cbcd2f1cc686037fc6ddc4590f29af94fd143292146ad9bf24c5",
+    "size": 310139416,
+    "url": "https://kaikki.org/dictionary/downloads/de/de-extract.jsonl.gz",
+    "version": "2026-10-30"
+  },
+  "kaikki-enwikt-English.jsonl.gz": {
+    "sha256": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+    "size": 534186395,
+    "url": "https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz",
+    "version": "2026-10-30 (enwiktionary dump 2026-10-01)"
+  },
+  "kaikki-enwikt-German.jsonl.gz": {
+    "sha256": "e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520",
+    "size": 99294210,
+    "url": "https://kaikki.org/dictionary/German/kaikki.org-dictionary-German.jsonl.gz",
+    "version": "2026-10-30 (enwiktionary dump 2026-10-01)"
+  }
+}

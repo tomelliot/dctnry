@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Window chrome only; everything visible is drawn by Compose from the design tokens. -->
+    <style name="Theme.Wortlaut" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/wort_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">@bool/wort_light_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/wort_light_bars</item>
+    </style>
+
+    <style name="Theme.Wortlaut.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/wort_bg</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_blank</item>
+        <item name="windowSplashScreenAnimationDuration">0</item>
+        <item name="postSplashScreenTheme">@style/Theme.Wortlaut</item>
+    </style>
+</resources>

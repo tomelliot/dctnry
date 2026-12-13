@@ -1,0 +1,60 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><title>Search C: answer first</title>
+<link rel="stylesheet" href="../base.css">
+<!-- Direction C, "Answer first": the best hit is almost always the word you meant, so render it as a full
+     glance entry at the top of the screen and demote everything else to a quiet list of alternatives. -->
+<style>
+.hero { flex: none; padding: var(--space-s4) var(--space-s3) var(--space-s3); display: flex; gap: var(--space-s3); }
+.hero .b { flex: 1; }
+.hero .lemma { font: var(--type-display); letter-spacing: var(--type-display-tracking); }
+.hero .meta { font: var(--type-label); color: var(--color-text-secondary); margin-top: 2px; }
+.ans { flex: none; display: flex; gap: var(--space-s3); padding: 0 var(--space-s3) var(--space-s4); border-bottom: 1px solid var(--color-line); }
+.ans .b { flex: 1; text-align: right; font: var(--type-title); }
+.ans .b span { display: block; }
+.ans .b span + span { font-weight: 400; color: var(--color-text-secondary); }
+.list { padding: var(--space-s2) var(--space-s3) 0; overflow: hidden; }
+.row { height: 44px; display: flex; align-items: center; gap: var(--space-s3); padding: 10px 0; }
+.row .hw { font-weight: 600; white-space: nowrap; }
+.row .tr { flex: 1; min-width: 0; font: var(--type-label); color: var(--color-text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row.de .tr { text-align: right; } .row.en .tr { text-align: left; }
+.dock { flex: none; display: flex; align-items: center; gap: var(--space-s2); padding: var(--space-s2) var(--space-s3); }
+.field { flex: 1; height: var(--size-field); border-radius: var(--radius-full); background: var(--color-surface); box-shadow: var(--elevation-e1);
+  display: flex; align-items: center; padding: 0 4px 0 var(--space-s4); gap: var(--space-s3); }
+.field .q { flex: 1; } .field .ms { color: var(--color-text-secondary); }
+.cols { display: flex; gap: var(--space-s5); padding: var(--space-s4) var(--space-s3); }
+.cols > div { flex: 1; min-width: 0; }
+.cols h6 { color: var(--color-text-tertiary); height: 32px; display: flex; align-items: center; }
+.w { display: flex; align-items: center; gap: var(--space-s2); height: 44px; font-weight: 600; white-space: nowrap; }
+.w.en { flex-direction: row-reverse; }
+.w .edge { height: 20px; align-self: center; }
+</style>
+<body>
+<section class="screen" id="typing">
+  <div class="status"></div>
+  <div class="hero de"><span class="edge"></span><div class="b"><div class="lemma">haben</div><div class="meta">hat · hatte · hat gehabt</div></div><span class="ib ms">chevron_right</span></div>
+  <div class="ans en"><div class="b"><span>to have</span><span>to possess, to own</span></div><span class="edge"></span></div>
+  <div class="list fill">
+    <div class="row de g-n"><span class="edge"></span><span class="hw"><span class="art">das</span> Haus</span><span class="tr">house, home, building</span></div>
+    <div class="row de g-f"><span class="edge"></span><span class="hw"><span class="art">die</span> Hand</span><span class="tr">hand</span></div>
+    <div class="row en"><span class="tr">Hand</span><span class="hw">hand</span><span class="edge"></span></div>
+    <div class="row de"><span class="edge"></span><span class="hw">halten</span><span class="tr">to hold, to stop, to keep</span></div>
+    <div class="row en"><span class="tr">halb, Hälfte</span><span class="hw">half</span><span class="edge"></span></div>
+    <div class="row de"><span class="edge"></span><span class="hw">helfen <span class="label">‹ half</span></span><span class="tr">to help</span></div>
+  </div>
+  <div class="dock"><div class="field"><span class="ms">search</span><span class="q">ha<span class="caret"></span></span><span class="ib ms">close</span></div><span class="ib ms">menu_book</span></div>
+  <div class="kbd"></div><div class="navpill"></div>
+</section>
+<section class="screen" id="empty">
+  <div class="status"></div>
+  <div class="cols fill">
+    <div><h6><span class="ms sm">history</span></h6>
+      <div class="w de g-n"><span class="edge"></span>Fernweh</div><div class="w de"><span class="edge"></span>anfangen</div>
+      <div class="w de g-f"><span class="edge"></span>Gelegenheit</div><div class="w de"><span class="edge"></span>schließlich</div>
+      <div class="w de g-m"><span class="edge"></span>Feierabend</div><div class="w de g-f"><span class="edge"></span>Sehnsucht</div></div>
+    <div><h6 style="justify-content:flex-end"><span class="ms sm">history</span></h6>
+      <div class="w en"><span class="edge"></span>thorough</div><div class="w en"><span class="edge"></span>to cope</div><div class="w en"><span class="edge"></span>nevertheless</div></div>
+  </div>
+  <div class="dock"><div class="field"><span class="ms">search</span><span class="q"><span class="caret"></span></span></div><span class="ib ms">menu_book</span><span class="ib ms">info</span></div>
+  <div class="kbd" data-sug="Ich|Das|Wir"></div><div class="navpill"></div>
+</section>
+<script src="../mock.js"></script>
+</body></html>

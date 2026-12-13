@@ -1,0 +1,28 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><title>dctnry · Widget</title>
+<link rel="stylesheet" href="final.css"><link rel="stylesheet" href="../mock/widget/_home.css">
+<style>
+/* Widget: Glance only. System font, solid fills, one corner radius per container, edges are 3dp boxes. */
+.wbar { height: 56px; border-radius: 28px; background: var(--color-surface); display: flex; align-items: center; padding: 0 4px 0 18px; gap: 12px; color: var(--color-text-secondary); }
+.wbar .sp { flex: 1; }
+.wbig { border-radius: var(--radius-lg); background: var(--color-bg); padding: 8px; display: flex; flex-direction: column; }
+.wrow { height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 10px; font-size: 16px; line-height: 22px; }
+.wrow .edge { height: 20px; align-self: center; } .wrow .slot { width: 3px; flex: none; }
+.wrow b { font-weight: 600; white-space: nowrap; } .wrow .tr { flex: 1; min-width: 0; text-align: right; color: var(--color-text-secondary); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wrow.en .tr { text-align: left; }
+.wbig .wbar { height: 48px; border-radius: 16px; margin-top: 4px; }
+</style>
+<body>
+<section class="screen" id="widget"><div class="status"></div><div class="home fill">
+  <div class="cap">4 × 1</div>
+  <div class="w wbar"><span class="ms">search</span><span class="sp"></span><span class="ib ms" style="color:var(--color-text)">menu_book</span></div>
+  <div class="cap">4 × 2</div>
+  <div class="w wbig">
+    <div class="wrow en"><span class="slot"></span><span class="tr">gründlich, sorgfältig</span><b>thorough</b><span class="edge"></span></div>
+    <div class="wrow de"><span class="edge"></span><b>anfangen</b><span class="tr">to begin, to start</span><span class="slot"></span></div>
+    <div class="wrow de g-n"><span class="edge"></span><b><span class="art">das</span> Fernweh</b><span class="tr">wanderlust</span><span class="slot"></span></div>
+    <div class="wbar"><span class="ms">search</span><span class="sp"></span><span class="ib ms" style="color:var(--color-text)">menu_book</span></div>
+  </div>
+  <div class="icons"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div><div class="navpill" style="background:none"></div></section>
+<script src="../mock/mock.js"></script>
+</body></html>

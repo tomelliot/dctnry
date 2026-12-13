@@ -1,0 +1,74 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><title>Entry C: facing pages</title>
+<link rel="stylesheet" href="../base.css">
+<!-- Direction C, "Facing pages": the screen is a bilingual spread. German lives in the left half, English in the
+     right half, every sense is one line across the fold; the reference layer is a tab strip in the thumb zone. -->
+<style>
+.spread { display: grid; grid-template-columns: 1fr 1fr; padding: var(--space-s5) var(--space-s3) 0; position: relative; }
+.spread::before { content: ""; position: absolute; left: 50%; top: var(--space-s5); bottom: 0; width: 1px; background: var(--color-line); }
+.L { display: flex; gap: var(--space-s3); padding-right: var(--space-s3); min-width: 0; }
+.R { display: flex; gap: var(--space-s3); padding-left: var(--space-s3); min-width: 0; justify-content: flex-end; text-align: right; }
+.L .b, .R .b { min-width: 0; }
+.lemma { font: var(--type-display); letter-spacing: var(--type-display-tracking); overflow-wrap: anywhere; }
+.meta { font: var(--type-label); color: var(--color-text-secondary); margin-top: 2px; }
+.big { font: var(--type-display); font-weight: 600; letter-spacing: var(--type-display-tracking); overflow-wrap: anywhere; }
+.rows { display: grid; grid-template-columns: 1fr 1fr; padding: var(--space-s4) var(--space-s3); position: relative; }
+.rows::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--color-line); }
+.rows > div { min-height: var(--size-touch); display: flex; align-items: center; }
+.rows .l { padding: 0 var(--space-s3) 0 calc(var(--space-s3) + var(--size-edge-width)); font: var(--type-label); color: var(--color-text-secondary); }
+.rows .r { padding: 0 calc(var(--space-s3) + var(--size-edge-width)) 0 var(--space-s3); justify-content: flex-end; text-align: right; }
+.tabs { flex: none; display: flex; align-items: center; padding: var(--space-s2) var(--space-s2); gap: var(--space-s1); }
+.seg { flex: 1; display: flex; height: var(--size-field); background: var(--color-sunken); border-radius: var(--radius-md); padding: 4px; margin: 0 var(--space-s1); }
+.seg span { flex: 1; display: flex; align-items: center; justify-content: center; border-radius: 10px; color: var(--color-text-secondary); }
+.seg span.on { background: var(--color-accent); color: var(--color-on-accent); }
+</style>
+<body>
+<section class="screen" id="noun">
+  <div class="status"></div>
+  <div class="spread">
+    <div class="L g-n"><span class="edge"></span><div class="b"><div class="lemma"><span class="art">das</span> Haus</div><div class="meta"><span class="art g-pl">die</span> Häuser<br>des Hauses</div></div></div>
+    <div class="R"><div class="b"><div class="big">house</div><div class="meta">home, building</div></div><span class="edge"></span></div>
+  </div>
+  <div class="rows">
+    <div class="l">Gebäude</div><div class="r">house, building</div>
+    <div class="l">Zuhause</div><div class="r">home</div>
+    <div class="l">Familie, Dynastie</div><div class="r">house, dynasty</div>
+    <div class="l">Haushalt</div><div class="r">household</div>
+    <div class="l">Theater, Firma</div><div class="r">house, firm</div>
+  </div>
+  <div class="fill"></div>
+  <div class="tabs"><span class="ib ms">arrow_back</span><div class="seg"><span class="ms on">translate</span><span class="ms">table_rows</span><span class="ms">format_quote</span></div><span class="ib ms">star</span></div>
+  <div class="navpill"></div>
+</section>
+<section class="screen" id="verb">
+  <div class="status"></div>
+  <div class="spread">
+    <div class="L"><span class="edge"></span><div class="b"><div class="lemma">aufstehen</div><div class="meta">steht auf<br>stand auf<br>ist aufgestanden</div></div></div>
+    <div class="R"><div class="b"><div class="big">to get up</div><div class="meta">to stand up, to rise</div></div><span class="edge"></span></div>
+  </div>
+  <div class="rows">
+    <div class="l">aus dem Bett</div><div class="r">to get up</div>
+    <div class="l">vom Sitzen</div><div class="r">to stand up, to rise</div>
+    <div class="l">rebellieren</div><div class="r">to rise up, to revolt</div>
+    <div class="l">Tür, Fenster</div><div class="r">to be open</div>
+  </div>
+  <div class="fill"></div>
+  <div class="tabs"><span class="ib ms">arrow_back</span><div class="seg"><span class="ms on">translate</span><span class="ms">table_rows</span><span class="ms">format_quote</span></div><span class="ib ms fill">star</span></div>
+  <div class="navpill"></div>
+</section>
+<section class="screen" id="en">
+  <div class="status"></div>
+  <div class="spread">
+    <div class="L g-n"><span class="edge"></span><div class="b"><div class="big"><span class="art">das</span> Haus</div><div class="meta">das Gebäude, die Wohnung</div></div></div>
+    <div class="R"><div class="b"><div class="lemma">house</div><div class="meta">noun<br>houses</div></div><span class="edge"></span></div>
+  </div>
+  <div class="rows">
+    <div class="r" style="justify-content:flex-start;text-align:left;padding:0 var(--space-s3) 0 calc(var(--space-s3) + var(--size-edge-width))"><span><span class="art g-n">das</span> Haus, <span class="art g-n">das</span> Gebäude</span></div><div class="l" style="justify-content:flex-end;padding:0 calc(var(--space-s3) + var(--size-edge-width)) 0 var(--space-s3)">building</div>
+    <div class="r" style="justify-content:flex-start;text-align:left;padding:0 var(--space-s3) 0 calc(var(--space-s3) + var(--size-edge-width))"><span><span class="art g-n">das</span> Zuhause, <span class="art g-f">die</span> Wohnung</span></div><div class="l" style="justify-content:flex-end;padding:0 calc(var(--space-s3) + var(--size-edge-width)) 0 var(--space-s3)">home</div>
+    <div class="r" style="justify-content:flex-start;text-align:left;padding:0 var(--space-s3) 0 calc(var(--space-s3) + var(--size-edge-width))"><span><span class="art g-n">das</span> Geschlecht</span></div><div class="l" style="justify-content:flex-end;padding:0 calc(var(--space-s3) + var(--size-edge-width)) 0 var(--space-s3)">dynasty</div>
+  </div>
+  <div class="fill"></div>
+  <div class="tabs"><span class="ib ms">arrow_back</span><div class="seg"><span class="ms on">translate</span><span class="ms">table_rows</span><span class="ms">format_quote</span></div><span class="ib ms">star</span></div>
+  <div class="navpill"></div>
+</section>
+<script src="../mock.js"></script>
+</body></html>

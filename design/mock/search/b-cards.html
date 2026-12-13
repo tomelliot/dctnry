@@ -1,0 +1,52 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><title>Search B: cards</title>
+<link rel="stylesheet" href="../base.css">
+<!-- Direction B, "Cards": the familiar pattern. Search bar on top, each word a roomy two-line card that sits on
+     its language's side; nothing to learn, room for a badge and part of speech. -->
+<style>
+.bar { flex: none; display: flex; align-items: center; gap: var(--space-s2); padding: var(--space-s2) var(--space-s3); }
+.field { flex: 1; height: var(--size-field); border-radius: var(--radius-full); background: var(--color-sunken); box-shadow: inset 0 0 0 2px var(--color-accent);
+  display: flex; align-items: center; padding: 0 4px 0 var(--space-s4); gap: var(--space-s3); }
+.field .q { flex: 1; } .field .ms { color: var(--color-text-secondary); }
+.list { padding: var(--space-s1) var(--space-s3); display: flex; flex-direction: column; gap: var(--space-s2); overflow: hidden; }
+.card { display: flex; gap: var(--space-s3); background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-s3); width: 86%; box-shadow: 0 0 0 1px var(--color-line); }
+.card.en { align-self: flex-end; flex-direction: row-reverse; }
+.card .b { flex: 1; min-width: 0; }
+.card .hw { font-weight: 600; display: flex; gap: 6px; align-items: baseline; }
+.card.en .hw { flex-direction: row-reverse; }
+.card .tr { font: var(--type-label); color: var(--color-text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.h { display: flex; align-items: center; gap: var(--space-s2); padding: var(--space-s2) 0 0; color: var(--color-text-tertiary); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-s2); }
+.chip { height: 40px; border-radius: var(--radius-full); background: var(--color-surface); box-shadow: 0 0 0 1px var(--color-line); display: flex; align-items: center; gap: 6px; padding: 0 14px; font-weight: 600; }
+.chip i { width: 8px; height: 8px; border-radius: 4px; background: var(--g, var(--color-edge)); }
+</style>
+<body>
+<section class="screen" id="typing">
+  <div class="status"></div>
+  <div class="bar"><div class="field"><span class="ms">search</span><span class="q">ha<span class="caret"></span></span><span class="ib ms">close</span></div><span class="ib ms">menu_book</span></div>
+  <div class="list fill">
+    <div class="card de"><span class="edge"></span><div class="b"><div class="hw">haben <span class="micro">Verb</span></div><div class="tr">to have</div></div></div>
+    <div class="card de g-n"><span class="edge"></span><div class="b"><div class="hw"><span class="art">das</span> Haus <span class="micro">Nomen</span></div><div class="tr">house, home, building</div></div></div>
+    <div class="card de g-f"><span class="edge"></span><div class="b"><div class="hw"><span class="art">die</span> Hand <span class="micro">Nomen</span></div><div class="tr">hand</div></div></div>
+    <div class="card en"><span class="edge"></span><div class="b"><div class="hw">hand <span class="micro">noun</span></div><div class="tr">Hand</div></div></div>
+    <div class="card de"><span class="edge"></span><div class="b"><div class="hw">halten <span class="micro">Verb</span></div><div class="tr">to hold, to stop, to keep</div></div></div>
+    <div class="card en"><span class="edge"></span><div class="b"><div class="hw">half <span class="micro">adj</span></div><div class="tr">halb, Hälfte</div></div></div>
+    <div class="card de"><span class="edge"></span><div class="b"><div class="hw">helfen <span class="micro">half · Verb</span></div><div class="tr">to help</div></div></div>
+  </div>
+  <div class="kbd"></div><div class="navpill"></div>
+</section>
+<section class="screen" id="empty">
+  <div class="status"></div>
+  <div class="bar"><div class="field"><span class="ms">search</span><span class="q"><span class="caret"></span></span></div><span class="ib ms">menu_book</span><span class="ib ms">info</span></div>
+  <div class="list fill">
+    <div class="h"><span class="ms sm fill">star</span></div>
+    <div class="chips"><span class="chip g-m"><i></i>Feierabend</span><span class="chip g-f"><i></i>Sehnsucht</span><span class="chip">nevertheless<i></i></span></div>
+    <div class="h"><span class="ms sm">history</span></div>
+    <div class="card de g-n"><span class="edge"></span><div class="b"><div class="hw"><span class="art">das</span> Fernweh <span class="micro">Nomen</span></div><div class="tr">wanderlust</div></div></div>
+    <div class="card de"><span class="edge"></span><div class="b"><div class="hw">anfangen <span class="micro">Verb</span></div><div class="tr">to begin, to start</div></div></div>
+    <div class="card de g-f"><span class="edge"></span><div class="b"><div class="hw"><span class="art">die</span> Gelegenheit <span class="micro">Nomen</span></div><div class="tr">opportunity, occasion</div></div></div>
+    <div class="card en"><span class="edge"></span><div class="b"><div class="hw">thorough <span class="micro">adj</span></div><div class="tr">gründlich, sorgfältig</div></div></div>
+  </div>
+  <div class="kbd" data-sug="Ich|Das|Wir"></div><div class="navpill"></div>
+</section>
+<script src="../mock.js"></script>
+</body></html>
