@@ -1,0 +1,87 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><title>Entry A: editorial</title>
+<link rel="stylesheet" href="../base.css">
+<!-- Direction A, "Editorial": one flat typographic column. Headword on its side, the answer on the other side
+     at nearly the same size, then every sense as a line; depth comes from type size, not from boxes. -->
+<style>
+.blk { display: flex; gap: var(--space-s3); padding: 0 var(--space-s3); }
+.blk .b { flex: 1; min-width: 0; }
+.head { padding-top: var(--space-s5); }
+.lemma { font: var(--type-display); letter-spacing: var(--type-display-tracking); }
+.lemma .art { font-weight: 600; }
+.sep { color: var(--color-text-tertiary); font-weight: 400; }
+.meta { font: var(--type-label); color: var(--color-text-secondary); margin-top: var(--space-s1); }
+.ans { margin-top: var(--space-s5); padding-bottom: var(--space-s5); }
+.ans .t1 { font: var(--type-title); }
+.ans .t2 { font: var(--type-title); font-weight: 400; color: var(--color-text-secondary); }
+.ans.de .t { display: flex; gap: var(--space-s3); font: var(--type-title); height: 36px; align-items: center; margin-left: calc(-1 * var(--space-s3) - var(--size-edge-width)); }
+.ans.de .t .edge { height: 24px; align-self: center; }
+.rule { height: 1px; background: var(--color-line); margin: 0 var(--space-s3); flex: none; }
+.senses { padding: var(--space-s2) var(--space-s3); }
+.s { min-height: var(--size-touch); display: flex; align-items: center; gap: var(--space-s3); }
+.s .n { width: 16px; font: var(--type-label); color: var(--color-text-tertiary); }
+.s .l { font: var(--type-label); color: var(--color-text-tertiary); flex: none; }
+.s .t { flex: 1; text-align: right; }
+.s.rev .t { text-align: left; } .s.rev { flex-direction: row-reverse; } .s.rev .l { text-align: right; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: var(--space-s2) var(--space-s4); padding: var(--space-s3) calc(var(--space-s3) * 2 + var(--size-edge-width)); align-items: baseline; }
+.facts dt { font: var(--type-label); color: var(--color-text-tertiary); }
+.dock { flex: none; display: flex; align-items: center; gap: var(--space-s1); padding: var(--space-s2) var(--space-s2); }
+.pill { flex: 1; height: var(--size-field); border-radius: var(--radius-md); background: var(--color-sunken); display: flex; align-items: center; padding: 0 var(--space-s4); color: var(--color-text-secondary); margin: 0 var(--space-s1); }
+</style>
+<body>
+<section class="screen" id="noun">
+  <div class="status"></div>
+  <div class="blk head de g-n"><span class="edge"></span><div class="b"><div class="lemma"><span class="art">das</span> Haus</div>
+    <div class="meta"><span class="art g-pl">die</span> Häuser · des Hauses</div></div></div>
+  <div class="blk ans en"><div class="b"><div class="t1">house</div><div class="t2">home, building</div></div><span class="edge"></span></div>
+  <div class="rule"></div>
+  <div class="senses">
+    <div class="s"><span class="n">1</span><span class="l">building</span><span class="t">house, building</span></div>
+    <div class="s"><span class="n">2</span><span class="l">where one lives</span><span class="t">home</span></div>
+    <div class="s"><span class="n">3</span><span class="l">family, dynasty</span><span class="t">house, dynasty</span></div>
+    <div class="s"><span class="n">4</span><span class="l">people living together</span><span class="t">household</span></div>
+    <div class="s"><span class="n">5</span><span class="l">theatre, company</span><span class="t">house, firm</span></div>
+  </div>
+  <div class="rule"></div>
+  <dl class="facts"><dt>Genitiv</dt><dd>des Hauses</dd><dt>Plural</dt><dd><span class="art g-pl">die</span> Häuser</dd></dl>
+  <div class="fill"></div>
+  <div class="dock"><span class="ib ms">arrow_back</span><div class="pill"><span class="ms">search</span></div><span class="ib ms">table_rows</span><span class="ib ms">star</span></div>
+  <div class="navpill"></div>
+</section>
+<section class="screen" id="verb">
+  <div class="status"></div>
+  <div class="blk head de"><span class="edge"></span><div class="b"><div class="lemma">auf<span class="sep">·</span>stehen</div>
+    <div class="meta">steht auf · stand auf · ist aufgestanden</div></div></div>
+  <div class="blk ans en"><div class="b"><div class="t1">to get up</div><div class="t2">to stand up, to rise</div></div><span class="edge"></span></div>
+  <div class="rule"></div>
+  <div class="senses">
+    <div class="s"><span class="n">1</span><span class="l">from bed</span><span class="t">to get up</span></div>
+    <div class="s"><span class="n">2</span><span class="l">from sitting</span><span class="t">to stand up, to rise</span></div>
+    <div class="s"><span class="n">3</span><span class="l">rebel</span><span class="t">to rise up, to revolt</span></div>
+    <div class="s"><span class="n">4</span><span class="l">door, window</span><span class="t">to be open</span></div>
+  </div>
+  <div class="rule"></div>
+  <dl class="facts"><dt>Präsens</dt><dd>er steht auf</dd><dt>Präteritum</dt><dd>er stand auf</dd><dt>Perfekt</dt><dd>er ist aufgestanden</dd><dt>Hilfsverb</dt><dd>sein</dd><dt>trennbar</dt><dd>auf · stehen</dd></dl>
+  <div class="fill"></div>
+  <div class="dock"><span class="ib ms">arrow_back</span><div class="pill"><span class="ms">search</span></div><span class="ib ms">table_rows</span><span class="ib ms fill">star</span></div>
+  <div class="navpill"></div>
+</section>
+<section class="screen" id="en">
+  <div class="status"></div>
+  <div class="blk head en"><div class="b"><div class="lemma">house</div><div class="meta">noun · houses</div></div><span class="edge"></span></div>
+  <div class="blk ans de" style="padding-left:calc(var(--space-s3)*2 + var(--size-edge-width))"><div class="b">
+    <div class="t g-n"><span class="edge"></span><span><span class="art">das</span> <b>Haus</b></span></div>
+    <div class="t g-n"><span class="edge"></span><span style="color:var(--color-text-secondary)"><span class="art">das</span> Gebäude</span></div>
+    <div class="t g-f"><span class="edge"></span><span style="color:var(--color-text-secondary)"><span class="art">die</span> Wohnung</span></div></div></div>
+  <div class="rule"></div>
+  <div class="senses">
+    <div class="s rev"><span class="n" style="text-align:right">1</span><span class="l">building</span><span class="t"><span class="art g-n">das</span> Haus, <span class="art g-n">das</span> Gebäude</span></div>
+    <div class="s rev"><span class="n" style="text-align:right">2</span><span class="l">home</span><span class="t"><span class="art g-n">das</span> Zuhause, <span class="art g-f">die</span> Wohnung</span></div>
+    <div class="s rev"><span class="n" style="text-align:right">3</span><span class="l">dynasty</span><span class="t"><span class="art g-n">das</span> Haus, <span class="art g-n">das</span> Geschlecht</span></div>
+    <div class="s rev"><span class="n" style="text-align:right">4</span><span class="l">parliament</span><span class="t"><span class="art g-f">die</span> Kammer, <span class="art g-n">das</span> Parlament</span></div>
+  </div>
+  <div class="fill"></div>
+  <div class="dock"><span class="ib ms">arrow_back</span><div class="pill"><span class="ms">search</span></div><span class="ib ms">table_rows</span><span class="ib ms">star</span></div>
+  <div class="navpill"></div>
+</section>
+<script src="../mock.js"></script>
+</body></html>

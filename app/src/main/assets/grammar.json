@@ -3,7 +3,7 @@
   "topics": [
     {
       "id": "pronouns",
-      "icon": "group",
+      "icon": "person",
       "title": "Pronomen",
       "hint": "ich · mich · mir · mein",
       "sections": [
@@ -139,7 +139,7 @@
     },
     {
       "id": "adjectives",
-      "icon": "format_color_text",
+      "icon": "text_format",
       "title": "Adjektive",
       "hint": "guter · gute · gutes · guten",
       "sections": [
@@ -208,7 +208,7 @@
     },
     {
       "id": "prepositions",
-      "icon": "pin_drop",
+      "icon": "explore",
       "title": "Präpositionen",
       "hint": "mit + Dat · für + Akk · in + ?",
       "sections": [
@@ -303,7 +303,7 @@
     },
     {
       "id": "verbs",
-      "icon": "directions_run",
+      "icon": "autorenew",
       "title": "Verben",
       "hint": "mache · machte · gemacht",
       "sections": [

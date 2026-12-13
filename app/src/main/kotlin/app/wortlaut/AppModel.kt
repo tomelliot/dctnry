@@ -1,6 +1,8 @@
 package app.wortlaut
 
+import android.os.Trace
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.runtime.Immutable
@@ -46,13 +48,18 @@ fun Saved.seed() = Seed(lang, lemma, pos, gender, summary)
 fun Seed.saved() = Saved(lang, lemma, pos, gender, summary)
 
 @Immutable
-class Results(val query: String, val hits: List<Hit>)
+class Results(val query: String, val hits: List<Hit>, /** Entry of the top hit when it is an exact match. */ val best: Entry?)
+
+fun Entry.saved() = Saved(lang, lemma, pos, gender, summary)
+fun Entry.seed() = Seed(lang, lemma, pos, gender, summary)
 
 @Immutable
 class AboutInfo(val buildDate: String, val buildId: String, val sources: List<Source>, val gpl: String, val ccBySa: String) {
     @Immutable
     class Source(val name: String, val url: String, val version: String, val license: String)
 }
+
+fun sharedKey(hit: Hit) = "h${hit.entryId}"
 
 /** All UI state. One instance per process; the activity never recreates (it handles config changes). */
 @Stable
@@ -84,19 +91,27 @@ class AppModel(private val app: WortlautApp) {
                 if (text.isBlank()) {
                     results = null
                 } else {
-                    val hits = withContext(io) { app.dictionary.await().search(text) }
-                    results = Results(text, hits)
+                    results = withContext(io) {
+                        Trace.beginSection("wortlaut.search")
+                        try {
+                            val d = app.dictionary.await()
+                            val hits = d.search(text)
+                            Results(text, hits, hits.firstOrNull()?.takeIf { it.exact }?.let { d.entry(it.entryId) })
+                        } finally {
+                            Trace.endSection()
+                        }
+                    }
                 }
             }
         }
         scope.launch {
             val (r, f) = withContext(io) { app.userStore.recents() to app.userStore.favourites() }
             recents = r
-            setFavourites(f)
+            applyFavourites(f)
         }
     }
 
-    private fun setFavourites(f: List<Saved>) {
+    private fun applyFavourites(f: List<Saved>) {
         favourites = f
         favouriteKeys = f.mapTo(HashSet(f.size * 2)) { it.key }
     }
@@ -121,7 +136,7 @@ class AppModel(private val app: WortlautApp) {
         if (stack.last() != screen) stack.add(screen)
     }
 
-    fun open(hit: Hit) = openEntry(hit.entryId, hit.seed(), "h${hit.entryId}")
+    fun open(hit: Hit) = openEntry(hit.entryId, hit.seed(), sharedKey(hit))
 
     fun open(saved: Saved, sharedKey: String) {
         scope.launch {
@@ -138,15 +153,22 @@ class AppModel(private val app: WortlautApp) {
 
     private fun openEntry(id: Long, seed: Seed, sharedKey: String) {
         push(Screen.Entry(id, seed, sharedKey))
+        scope.launch {
+            val e = entries[id] ?: withContext(io) { app.dictionary.await().entry(id) }?.also {
+                if (entries.size > 64) entries.clear()
+                entries[id] = it
+            }
+            if (e != null) recordRecent(e)   // on screen = looked up
+        }
     }
+
+    /** Entries that have been opened; the entry screen and the dock read from here. */
+    val entries = mutableStateMapOf<Long, Entry>()
 
     // ── data ──────────────────────────────────────────────────────────────────────────────────
 
-    suspend fun entry(id: Long): Entry? = withContext(io) { app.dictionary.await().entry(id) }
-
-    /** Called once an entry is on screen: that is what "looked up" means. */
-    fun recordRecent(e: Entry) {
-        val s = Saved(e.lang, e.lemma, e.pos, e.gender, e.senses.take(3).mapNotNull { it.translations.firstOrNull()?.text }.distinct().joinToString(", "))
+    private fun recordRecent(e: Entry) {
+        val s = e.saved()
         scope.launch {
             recents = withContext(io) {
                 app.userStore.addRecent(s)
@@ -166,12 +188,12 @@ class AppModel(private val app: WortlautApp) {
 
     fun toggleFavourite(s: Saved) {
         val on = s.key !in favouriteKeys
-        setFavourites(if (on) listOf(s) + favourites else favourites.filter { it.key != s.key })
+        applyFavourites(if (on) listOf(s) + favourites else favourites.filter { it.key != s.key })
         scope.launch { withContext(io) { app.userStore.setFavourite(s, on) } }
     }
 
     private fun refreshWidget() {
-        app.appScope.launch(Dispatchers.Default) { runCatching { SearchWidget().updateAll(app) } }
+        app.appScope.launch(Dispatchers.Default) { runCatching { SearchWidget().updateAll(app) }.isSuccess }
     }
 
     suspend fun grammar(): Grammar = withContext(Dispatchers.Default) { Grammar.load(app) }

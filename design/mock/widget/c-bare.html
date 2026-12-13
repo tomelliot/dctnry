@@ -1,0 +1,19 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><title>Widget C: bare</title>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="_home.css">
+<!-- Direction C, "Bare line": no container at all. A search glyph and a rule drawn straight on the wallpaper,
+     recents as plain words beneath; the widget disappears into the home screen. -->
+<style>
+.line { height: 48px; display: flex; align-items: center; gap: 12px; color: #fff; border-bottom: 2px solid rgb(255 255 255 / .85); padding: 0 4px; }
+.words { display: flex; gap: 18px; padding: 12px 4px 0; color: #fff; font-weight: 600; font-size: 15px; }
+.words span { display: flex; align-items: center; gap: 6px; height: 44px; }
+.words i { width: 3px; height: 16px; border-radius: 2px; background: var(--g, rgb(255 255 255 / .6)); }
+</style><body>
+<section class="screen" id="widget"><div class="status"></div><div class="home fill">
+  <div class="cap">4 × 1</div>
+  <div class="w line"><span class="ms">search</span></div>
+  <div class="cap">4 × 2</div>
+  <div class="w"><div class="line"><span class="ms">search</span></div>
+    <div class="words"><span class="g-n" style="--g:var(--color-gender-n)"><i></i>Fernweh</span><span><i></i>anfangen</span><span>thorough<i></i></span></div></div>
+  <div class="icons"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div><div class="navpill" style="background:none"></div></section>
+<script src="../mock.js"></script></body></html>

@@ -1,0 +1,9 @@
+/* A stand-in launcher: neutral wallpaper, 4-column grid of 92dp cells. Widgets use the system font
+   (Glance/RemoteViews cannot load the bundled font), so they are set in system-ui here on purpose. */
+.screen { background: linear-gradient(160deg, #5d6470, #2b2f36); }
+.status { color: #fff; } .status i { background: #fff; }
+.home { padding: var(--space-s5) 22px; display: flex; flex-direction: column; gap: 44px; font-family: system-ui, Roboto, sans-serif; }
+.cap { font: 600 11px/1 system-ui; color: rgb(255 255 255 / .7); letter-spacing: .06em; text-transform: uppercase; margin-bottom: -34px; }
+.w { width: 100%; color: var(--color-text); }
+.icons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 0; justify-items: center; margin-top: auto; }
+.icons i { width: 52px; height: 52px; border-radius: 16px; background: rgb(255 255 255 / .22); }

@@ -1,0 +1,20 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><title>Grammar C: one scroll</title>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="_common.css">
+<!-- Direction C, "One scroll": no hub at all. Opening grammar lands directly in the tables; an icon rail in the
+     thumb zone jumps between topics, so the first table is zero taps away. -->
+<style>
+.rail { flex: none; display: flex; padding: 0 var(--space-s2); border-top: 1px solid var(--color-line); }
+.rail span { flex: 1; height: var(--size-touch); display: flex; align-items: center; justify-content: center; color: var(--color-text-tertiary); position: relative; }
+.rail span.on { color: var(--color-text); }
+.rail span.on::after { content: ""; position: absolute; top: -1px; left: 8px; right: 8px; height: 2px; background: var(--color-accent); }
+td[class*="g-"] { color: var(--g); } thead th[class*="g-"] { color: var(--g); font-weight: 700; }
+td, th { height: 36px; }
+</style>
+<body>
+<section class="screen" id="hub"><div class="status"></div><div class="hdr">Artikel</div>
+  <div class="body fill"><h4 style="margin-top:0">Bestimmt</h4><table><thead><tr><th></th><th class="g-m">m</th><th class="g-f">f</th><th class="g-n">n</th><th class="g-pl">pl</th></tr></thead><tbody><tr><th>Nom</th><td class="g-m">d<em>er</em></td><td class="g-f">d<em>ie</em></td><td class="g-n">d<em>as</em></td><td class="g-pl">d<em>ie</em></td></tr><tr><th>Akk</th><td class="g-m">d<em>en</em></td><td class="g-f">d<em>ie</em></td><td class="g-n">d<em>as</em></td><td class="g-pl">d<em>ie</em></td></tr><tr><th>Dat</th><td class="g-m">d<em>em</em></td><td class="g-f">d<em>er</em></td><td class="g-n">d<em>em</em></td><td class="g-pl">d<em>en</em></td></tr><tr><th>Gen</th><td class="g-m">d<em>es</em></td><td class="g-f">d<em>er</em></td><td class="g-n">d<em>es</em></td><td class="g-pl">d<em>er</em></td></tr></tbody></table>
+  <h4>Unbestimmt</h4><table><thead><tr><th></th><th class="g-m">m</th><th class="g-f">f</th><th class="g-n">n</th><th class="g-pl">pl</th></tr></thead><tbody><tr><th>Nom</th><td>ein</td><td>ein<em>e</em></td><td>ein</td><td>–</td></tr><tr><th>Akk</th><td>ein<em>en</em></td><td>ein<em>e</em></td><td>ein</td><td>–</td></tr><tr><th>Dat</th><td>ein<em>em</em></td><td>ein<em>er</em></td><td>ein<em>em</em></td><td>–</td></tr><tr><th>Gen</th><td>ein<em>es</em></td><td>ein<em>er</em></td><td>ein<em>es</em></td><td>–</td></tr></tbody></table>
+  <h4>kein</h4><table><thead><tr><th></th><th class="g-m">m</th><th class="g-f">f</th><th class="g-n">n</th><th class="g-pl">pl</th></tr></thead><tbody><tr><th>Nom</th><td>kein</td><td>kein<em>e</em></td><td>kein</td><td>kein<em>e</em></td></tr><tr><th>Akk</th><td>kein<em>en</em></td><td>kein<em>e</em></td><td>kein</td><td>kein<em>e</em></td></tr><tr><th>Dat</th><td>kein<em>em</em></td><td>kein<em>er</em></td><td>kein<em>em</em></td><td>kein<em>en</em></td></tr><tr><th>Gen</th><td>kein<em>es</em></td><td>kein<em>er</em></td><td>kein<em>es</em></td><td>kein<em>er</em></td></tr></tbody></table>
+  <div class="hdr" style="padding-left:0">Adjektivendungen</div></div>
+  <div class="rail"><span class="ms">person</span><span class="ms on">view_column</span><span class="ms">text_format</span><span class="ms">explore</span><span class="ms">autorenew</span><span class="ms">reorder</span><span class="ms">stacks</span><span class="ms">replay</span></div><div class="dock"><span class="ib ms">arrow_back</span><div class="pill"><span class="ms">search</span></div></div><div class="navpill"></div></section>
+<script src="../mock.js"></script></body></html>

@@ -31,10 +31,15 @@ class SearchWidget : GlanceAppWidget() {
 
         const val EXTRA_FOCUS = "app.wortlaut.FOCUS"
         const val EXTRA_OPEN = "app.wortlaut.OPEN"
+        const val EXTRA_GRAMMAR = "app.wortlaut.GRAMMAR"
 
         fun searchIntent(context: Context): Intent =
             Intent(context, MainActivity::class.java).setAction(Intent.ACTION_MAIN).putExtra(EXTRA_FOCUS, true)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
+
+        fun grammarIntent(context: Context): Intent =
+            Intent(context, MainActivity::class.java).setAction("app.wortlaut.GRAMMAR").putExtra(EXTRA_GRAMMAR, true)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
         fun openIntent(context: Context, s: Saved): Intent =
             Intent(context, MainActivity::class.java).setAction("app.wortlaut.OPEN.${s.key}")

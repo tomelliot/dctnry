@@ -13,6 +13,7 @@ import app.wortlaut.ui.AppRoot
 import app.wortlaut.ui.theme.WortlautTheme
 import app.wortlaut.widget.SearchWidget
 
+
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -41,6 +42,10 @@ class MainActivity : ComponentActivity() {
                 val saved = Saved(Lang.of(open[0]), open[1], open[2], Gender.of(open[3]), open[4])
                 model.newSearch()
                 model.open(saved, "w${saved.key}")
+            }
+            intent.getBooleanExtra(SearchWidget.EXTRA_GRAMMAR, false) -> {
+                model.newSearch()
+                model.push(Screen.Grammar)
             }
             // Widget tap or launcher tap on a process that is already alive: back to an empty, focused field.
             intent.getBooleanExtra(SearchWidget.EXTRA_FOCUS, false) || !fresh -> model.newSearch()

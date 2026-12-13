@@ -1,0 +1,59 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><title>Search A: ledger</title>
+<link rel="stylesheet" href="../base.css">
+<!-- Direction A, "Ledger": the result list is itself the dictionary. One line per word, German always in the
+     left column and English always in the right, best hit nearest the thumb; most lookups end without a tap. -->
+<style>
+.list { display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--space-s3); }
+.row { height: var(--size-row); display: flex; align-items: center; gap: var(--space-s3); padding: 12px 0; }
+.row .hw { font-weight: 600; white-space: nowrap; flex: none; }
+.row .tr { flex: 1; min-width: 0; color: var(--color-text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row.de .tr { text-align: right; } .row.en .tr { text-align: left; }
+.row .via { font: var(--type-label); color: var(--color-text-tertiary); font-weight: 500; }
+.row .pos { margin: 0 2px; }
+.mark { height: 28px; display: flex; align-items: center; color: var(--color-text-tertiary); gap: var(--space-s2); }
+.mark::after { content: ""; flex: 1; height: 1px; background: var(--color-line); }
+.top { position: absolute; top: 28px; right: 4px; }
+.dock { flex: none; display: flex; align-items: center; gap: var(--space-s2); padding: var(--space-s2) var(--space-s3); }
+.field { flex: 1; height: var(--size-field); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: inset 0 0 0 2px var(--color-accent);
+  display: flex; align-items: center; padding: 0 4px 0 var(--space-s4); gap: var(--space-s3); font: var(--type-title); }
+.field .q { flex: 1; }
+.field .ms { color: var(--color-text-secondary); }
+</style>
+<body>
+<section class="screen" id="typing">
+  <div class="status"></div>
+  <div class="list fill">
+    <div class="row en"><span class="tr">hart, schwer, schwierig</span><span class="hw">hard</span><span class="edge"></span></div>
+    <div class="row de g-m"><span class="edge"></span><span class="hw"><span class="art">der</span> Hals</span><span class="tr">neck, throat</span></div>
+    <div class="row en"><span class="tr">glücklich, froh</span><span class="hw">happy</span><span class="edge"></span></div>
+    <div class="row de"><span class="edge"></span><span class="hw">helfen <span class="via">‹ half</span></span><span class="tr">to help</span></div>
+    <div class="row en"><span class="tr">halb, Hälfte</span><span class="hw">half</span><span class="edge"></span></div>
+    <div class="row de"><span class="edge"></span><span class="hw">halten</span><span class="tr">to hold, to stop, to keep</span></div>
+    <div class="row en"><span class="tr">Hand</span><span class="hw">hand</span><span class="edge"></span></div>
+    <div class="row de g-f"><span class="edge"></span><span class="hw"><span class="art">die</span> Hand</span><span class="tr">hand</span></div>
+    <div class="row de g-n"><span class="edge"></span><span class="hw"><span class="art">das</span> Haus</span><span class="tr">house, home, building</span></div>
+    <div class="row de"><span class="edge"></span><span class="hw">haben</span><span class="tr">to have</span></div>
+  </div>
+  <div class="dock"><div class="field"><span class="ms">search</span><span class="q">ha<span class="caret"></span></span><span class="ib ms">close</span></div><span class="ib ms">menu_book</span></div>
+  <div class="kbd"></div><div class="navpill"></div>
+</section>
+<section class="screen" id="empty">
+  <div class="status"></div>
+  <span class="ib ms top" style="color:var(--color-text-secondary)">info</span>
+  <div class="list fill">
+    <div class="mark"><span class="ms sm fill">star</span></div>
+    <div class="row en"><span class="tr">trotzdem, dennoch</span><span class="hw">nevertheless</span><span class="edge"></span></div>
+    <div class="row de g-f"><span class="edge"></span><span class="hw"><span class="art">die</span> Sehnsucht</span><span class="tr">longing, yearning</span></div>
+    <div class="row de g-m"><span class="edge"></span><span class="hw"><span class="art">der</span> Feierabend</span><span class="tr">end of the working day</span></div>
+    <div class="mark"><span class="ms sm">history</span></div>
+    <div class="row en"><span class="tr">gründlich, sorgfältig</span><span class="hw">thorough</span><span class="edge"></span></div>
+    <div class="row de"><span class="edge"></span><span class="hw">schließlich</span><span class="tr">finally, after all</span></div>
+    <div class="row de g-f"><span class="edge"></span><span class="hw"><span class="art">die</span> Gelegenheit</span><span class="tr">opportunity, occasion</span></div>
+    <div class="row de"><span class="edge"></span><span class="hw">anfangen</span><span class="tr">to begin, to start</span></div>
+    <div class="row de g-n"><span class="edge"></span><span class="hw"><span class="art">das</span> Fernweh</span><span class="tr">wanderlust</span></div>
+  </div>
+  <div class="dock"><div class="field"><span class="ms">search</span><span class="q"><span class="caret"></span></span></div><span class="ib ms">menu_book</span></div>
+  <div class="kbd" data-sug="Ich|Das|Wir"></div><div class="navpill"></div>
+</section>
+<script src="../mock.js"></script>
+</body></html>
