@@ -71,10 +71,14 @@ class ScreenshotTest {
         aboutForTest = AboutInfo(
             "2026-10-30", "edb3b2533ca8c70a",
             listOf(
-                AboutInfo.Source("Wiktionary (en)", "https://kaikki.org/dictionary/German/", "2026-10-30", "CC BY-SA 4.0"),
-                AboutInfo.Source("Wiktionary (de)", "https://kaikki.org/dewiktionary/", "2026-10-30", "CC BY-SA 4.0"),
-                AboutInfo.Source("FreeDict deu-eng", "https://freedict.org/", "1.9-fd1", "GPL 3"),
-                AboutInfo.Source("FreeDict eng-deu", "https://freedict.org/", "1.9-fd1", "GPL 3"),
+                // As written by the pipeline: long names are what breaks this layout.
+                AboutInfo.Source("Wiktionary (English edition), German entries, via kaikki.org / wiktextract", "https://kaikki.org/dictionary/German/", "2026-10-30 (enwiktionary dump 2026-10-01)", "CC BY-SA 4.0 (and GFDL)"),
+                AboutInfo.Source("Wiktionary (English edition), English entries, via kaikki.org / wiktextract", "https://kaikki.org/dictionary/English/", "2026-10-30 (enwiktionary dump 2026-10-01)", "CC BY-SA 4.0 (and GFDL)"),
+                AboutInfo.Source("Wiktionary (German edition), via kaikki.org / wiktextract", "https://kaikki.org/dewiktionary/", "2026-10-30", "CC BY-SA 4.0 (and GFDL)"),
+                AboutInfo.Source("FreeDict German-English (Ding, TU Chemnitz)", "https://freedict.org/", "1.9-fd1 (2022-04-15)", "GPL-3.0-or-later and AGPL-3.0-or-later (Ding source: GPL-2.0-or-later)"),
+                AboutInfo.Source("FreeDict English-German (Ding, TU Chemnitz)", "https://freedict.org/", "1.9-fd1 (2022-04-15)", "GPL-3.0-or-later and AGPL-3.0-or-later (Ding source: GPL-2.0-or-later)"),
+                AboutInfo.Source("FrequencyWords 2018 (OpenSubtitles), German", "https://github.com/hermitdave/FrequencyWords", "2018", "CC BY-SA 4.0 (content)"),
+                AboutInfo.Source("FrequencyWords 2018 (OpenSubtitles), English", "https://github.com/hermitdave/FrequencyWords", "2018", "CC BY-SA 4.0 (content)"),
             ),
             "GNU GENERAL PUBLIC LICENSE\n\nVersion 3", "Creative Commons Attribution-ShareAlike 4.0",
         )

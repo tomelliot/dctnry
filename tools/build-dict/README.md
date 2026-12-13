@@ -1,6 +1,6 @@
 # build-dict
 
-Builds `dict.db`, the read-only SQLite dictionary that ships in the Wortlaut APK
+Builds `dict.db`, the read-only SQLite dictionary that ships in the dctnry APK
 (`data/src/main/assets/dict.db`, git-ignored). Schema, normalisation and ranking are specified in
 [`docs/CONTRACTS.md`](../../docs/CONTRACTS.md); the numbers of the current build are in [`REPORT.md`](REPORT.md).
 

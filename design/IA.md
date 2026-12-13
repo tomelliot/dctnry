@@ -1,4 +1,4 @@
-# Wortlaut: information architecture
+# dctnry: information architecture
 
 Method: Impeccable `shape` (job → boundaries → direction → brief), done by hand from the public command
 documentation at impeccable.style/docs because the skill text itself could not be installed here

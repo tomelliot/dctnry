@@ -1,4 +1,4 @@
-/* Wortlaut component styles: the canonical HTML reference for the Compose implementation.
+/* dctnry component styles: the canonical HTML reference for the Compose implementation.
    Every value is a token from ../tokens.css; component specs are written up in ../DESIGN.md. */
 @import "../mock/base.css";
 

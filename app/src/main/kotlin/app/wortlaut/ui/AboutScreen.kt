@@ -6,13 +6,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
@@ -26,7 +24,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.wortlaut.AboutInfo
 import app.wortlaut.AppModel
@@ -61,7 +58,7 @@ fun AboutScreen(model: AppModel) {
     val licences = listOf("gpl" to "GNU General Public License 3", "cc" to "Creative Commons BY-SA 4.0", "ofl" to "SIL Open Font License 1.1", "apache" to "Apache License 2.0")
 
     Column(Modifier.fillMaxSize().testTag("about_screen")) {
-        Hdr("Wortlaut")
+        Hdr("dctnry")
         T(
             listOfNotNull(info?.buildDate?.ifEmpty { null }, info?.buildId?.take(12)?.ifEmpty { null }, "GPL-3.0-or-later").joinToString(" · "),
             Wort.type.label, Wort.colors.textSecondary, Modifier.padding(horizontal = BodyInset).padding(bottom = Wort.space.s3),
@@ -87,13 +84,13 @@ fun AboutScreen(model: AppModel) {
 @Composable
 private fun SourceRow(s: AboutInfo.Source) {
     SrcRow {
+        // Stacked, not side by side: real source and licence names are both long.
         Column(Modifier.weight(1f)) {
             T(s.name, Wort.type.body.copy(fontWeight = FontWeight.SemiBold))
             val sub = listOf(s.url.removePrefix("https://").removePrefix("http://").substringBefore('/'), s.version).filter { it.isNotEmpty() }.joinToString(" · ")
             if (sub.isNotEmpty()) T(sub, Wort.type.label, Wort.colors.textSecondary)
+            T(s.license, Wort.type.label, Wort.colors.textSecondary)
         }
-        Spacer(Modifier.width(Wort.space.s3))
-        T(s.license, Wort.type.label, Wort.colors.textSecondary, align = TextAlign.End)
     }
 }
 

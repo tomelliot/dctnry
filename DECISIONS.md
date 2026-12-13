@@ -37,7 +37,7 @@ data are in `tools/build-dict/REPORT.md`; measurements are in `PERF.md`; design 
 
 ## Naming
 
-- Kept the name **Wortlaut**. Application id and root package `app.wortlaut`.
+- The app is named **dctnry** (first built as Wortlaut). Application id, root package and class names stay `app.wortlaut`: the user never sees them, and a new id would install as a second app without the existing favourites and recents.
 
 ## Architecture
 
@@ -132,7 +132,7 @@ data are in `tools/build-dict/REPORT.md`; measurements are in `PERF.md`; design 
   translations are the first translation of the next senses rather than more from the first sense.
 - **Grammar tile icons** follow the design's icon set (`person`, `view_column`, `text_format`, `explore`,
   `autorenew`, `reorder`, `stacks`, `replay`) and hints were shortened to fit one line.
-- **Launcher icon:** the `translate` Material Symbol on a neutral background (no custom artwork).
+- **Launcher icon:** a lowercase d with an umlaut, ink `#1A1D21` on yellow `#FFCB2E`. The d is for dctnry, the umlaut is for German, and yellow is the familiar colour of German dictionaries. It replaces the `translate` symbol, which contains a CJK character. The yellow is used only on the launcher, so gender stays the only hue inside the app. The same one-colour drawable is the themed icon.
 - **Window-level colours** (`res/values/colors.xml`: splash and window background) are copied from the
   tokens by hand; they are the only two colour values not generated.
 

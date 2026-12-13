@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<inset xmlns:android="http://schemas.android.com/apk/res/android"
-    android:drawable="@drawable/ic_translate"
-    android:inset="30%" />
+<!-- The dctnry mark: a lowercase d with an umlaut over the bowl. One colour, so it doubles as the themed icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.94" android:scaleY="0.94">
+        <!-- bowl -->
+        <path android:fillColor="@color/wort_launcher_mark" android:fillType="evenOdd"
+            android:pathData="M54,42a18.5,18.5 0,1 1,0 37a18.5,18.5 0,1 1,0 -37zM54,51.6a8.9,8.9 0,1 0,0 17.8a8.9,8.9 0,1 0,0 -17.8z" />
+        <!-- stem -->
+        <path android:fillColor="@color/wort_launcher_mark" android:pathData="M62.9,29h9.6v50h-9.6z" />
+        <!-- umlaut -->
+        <path android:fillColor="@color/wort_launcher_mark"
+            android:pathData="M37.7,33.4a4.4,4.4 0,1 1,8.8 0a4.4,4.4 0,1 1,-8.8 0zM49.9,33.4a4.4,4.4 0,1 1,8.8 0a4.4,4.4 0,1 1,-8.8 0z" />
+    </group>
+</vector>

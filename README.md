@@ -1,4 +1,4 @@
-# Wortlaut
+# dctnry
 
 A personal, fully offline German ⇄ English dictionary for Android. Type a word, see the answer.
 No network permission, no accounts, no settings.
@@ -45,7 +45,7 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 
 ## Rebuild the dictionary
 
-Needs [uv](https://docs.astral.sh/uv/), about 6 GB of disk for downloads and roughly 15 minutes.
+Needs [uv](https://docs.astral.sh/uv/), a 1 GB download and a few minutes of processing.
 
 ```bash
 cd tools/build-dict && uv run build-dict all
@@ -56,7 +56,7 @@ That downloads the sources (pinned by checksum in `sources.lock.json`), parses, 
 `uv run build-dict download --update` moves the pins to the newest dumps. Details, stages and
 licences are in `tools/build-dict/README.md`.
 
-The build is deterministic: the same pinned inputs give a byte-identical `dict.db`.
+The build is deterministic: the same pinned inputs give the same `dict.db`. Between machines, only the SQLite version number in the file header (bytes 96–99) can differ, and the file's hash with it.
 
 ## Tests
 

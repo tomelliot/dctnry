@@ -1,4 +1,4 @@
-# Wortlaut design system
+# dctnry design system
 
 Single source of tokens: [`tokens.json`](tokens.json) → `uv run design/build_tokens.py` →
 [`tokens.css`](tokens.css) (mock-ups) and `app/src/main/kotlin/app/wortlaut/ui/theme/Theme.kt` (app).
@@ -199,7 +199,7 @@ Tile height 116: icon `lg` 32 at the top, title `body` w600 single line, hint `l
 single line. No screen title. Topic page: title in `title` at `s5` from the top, then sections.
 
 ### About
-Title `title` "Wortlaut"; subtitle `label` `textSecondary`: build date · entry count · DB size. Source row:
+Title `title` "dctnry"; subtitle `label` `textSecondary`: build date · entry count · DB size. Source row:
 min 60, hairline above: name `body` w600 with version in `label` beneath; licence short name end-aligned in
 `label` `textSecondary`. "Lizenztexte" section: one 60dp row per licence with `expand_more`; expanded text
 is `label` w400 `textSecondary` with bold headings, in place.
