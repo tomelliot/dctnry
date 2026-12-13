@@ -63,15 +63,15 @@ fun sharedKey(hit: Hit) = "h${hit.entryId}"
 
 /** All UI state. One instance per process; the activity never recreates (it handles config changes). */
 @Stable
-class AppModel(private val app: WortlautApp) {
+class AppModel(private val app: WortlautApp, autoLoad: Boolean = true) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val io get() = app.dictDispatcher
 
     val query = TextFieldState()
     var results by mutableStateOf<Results?>(null)
-        private set
+        internal set
     var recents by mutableStateOf<List<Saved>>(emptyList())
-        private set
+        internal set
     var favourites by mutableStateOf<List<Saved>>(emptyList())
         private set
     var favouriteKeys by mutableStateOf<Set<String>>(emptySet())
@@ -85,6 +85,10 @@ class AppModel(private val app: WortlautApp) {
     val current: Screen get() = stack.last()
 
     init {
+        if (autoLoad) start()
+    }
+
+    private fun start() {
         scope.launch {
             // Every keystroke starts a query at once; a newer keystroke cancels the one in flight.
             snapshotFlow { query.text.toString() }.collectLatest { text ->
@@ -111,7 +115,7 @@ class AppModel(private val app: WortlautApp) {
         }
     }
 
-    private fun applyFavourites(f: List<Saved>) {
+    internal fun applyFavourites(f: List<Saved>) {
         favourites = f
         favouriteKeys = f.mapTo(HashSet(f.size * 2)) { it.key }
     }

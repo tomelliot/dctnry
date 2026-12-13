@@ -16,6 +16,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -84,7 +86,7 @@ fun Pairs(items: List<Pair<String, String>>) {
 fun Slots(b: Grammar.Slots) {
     val c = Wort.colors
     Column(Modifier.fillMaxWidth().padding(top = Wort.space.s2)) {
-        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
+        SlotRow {
             b.items.forEachIndexed { i, slot ->
                 val verb = slot.role == "V"
                 val r = Wort.radius.sm
@@ -92,10 +94,8 @@ fun Slots(b: Grammar.Slots) {
                     topStart = if (i == 0) r else 0.dp, bottomStart = if (i == 0) r else 0.dp,
                     topEnd = if (i == b.items.lastIndex) r else 0.dp, bottomEnd = if (i == b.items.lastIndex) r else 0.dp,
                 )
-                if (i > 0) Spacer(Modifier.width(2.dp))
                 Column(
-                    Modifier.weight(maxOf(slot.text.length, slot.role.length, 3).toFloat() + 3f).fillMaxHeight()
-                        .background(if (verb) c.accentSoft else c.surface, shape)
+                    Modifier.background(if (verb) c.accentSoft else c.surface, shape)
                         .padding(horizontal = Wort.space.s3, vertical = Wort.space.s2),
                 ) {
                     T(slot.role, Wort.type.micro, c.textTertiary, Modifier.padding(bottom = 2.dp), maxLines = 1)
@@ -122,5 +122,24 @@ fun Blocks(blocks: List<Grammar.Block>) {
         is Grammar.Pairs -> Pairs(b.items)
         is Grammar.Slots -> Slots(b)
         is Grammar.Note -> Note(b.text)
+    }
+}
+
+/** Like CSS `flex: 1 1 auto`: every slot gets its natural width plus an equal share of what is left. */
+@Composable
+private fun SlotRow(content: @Composable () -> Unit) {
+    Layout(content, Modifier.fillMaxWidth()) { measurables, constraints ->
+        val gap = 2.dp.roundToPx()
+        val width = constraints.maxWidth
+        val natural = measurables.map { it.maxIntrinsicWidth(Constraints.Infinity) }
+        val free = width - gap * (measurables.size - 1)
+        val sum = natural.sum().coerceAtLeast(1)
+        val widths = if (sum <= free) natural.map { it + (free - sum) / measurables.size } else natural.map { it * free / sum }
+        val height = measurables.indices.maxOf { measurables[it].minIntrinsicHeight(widths[it]) }
+        val placeables = measurables.mapIndexed { i, m -> m.measure(Constraints.fixed(widths[i], height)) }
+        layout(width, height) {
+            var x = 0
+            for (p in placeables) { p.place(x, 0); x += p.width + gap }
+        }
     }
 }

@@ -26,6 +26,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
@@ -96,6 +97,9 @@ fun markup(text: String): AnnotatedString {
     }
 }
 
+/** Extra line height is split evenly above and below the glyphs, as CSS does, so the mock-ups' metrics carry over. */
+val CenteredLines = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
+
 // ── Text and icons ─────────────────────────────────────────────────────────────────────────────
 
 @Composable
@@ -107,7 +111,7 @@ fun T(
     align: TextAlign = TextAlign.Start,
     maxLines: Int = Int.MAX_VALUE,
 ) {
-    BasicText(text, modifier, style.copy(color = color, textAlign = align), overflow = TextOverflow.Ellipsis, maxLines = maxLines)
+    BasicText(text, modifier, style.copy(color = color, textAlign = align, lineHeightStyle = CenteredLines), overflow = TextOverflow.Ellipsis, maxLines = maxLines)
 }
 
 @Composable
@@ -119,7 +123,7 @@ fun T(
     align: TextAlign = TextAlign.Start,
     maxLines: Int = Int.MAX_VALUE,
 ) {
-    BasicText(text, modifier, style.copy(color = color, textAlign = align), overflow = TextOverflow.Ellipsis, maxLines = maxLines)
+    BasicText(text, modifier, style.copy(color = color, textAlign = align, lineHeightStyle = CenteredLines), overflow = TextOverflow.Ellipsis, maxLines = maxLines)
 }
 
 @Composable

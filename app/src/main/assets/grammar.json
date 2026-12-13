@@ -5,7 +5,7 @@
       "id": "pronouns",
       "icon": "person",
       "title": "Pronomen",
-      "hint": "ich · mich · mir · mein",
+      "hint": "ich · mich · mir",
       "sections": [
         {
           "title": "Personalpronomen",
@@ -72,7 +72,7 @@
       "id": "articles",
       "icon": "view_column",
       "title": "Artikel",
-      "hint": "der · die · das · ein · kein",
+      "hint": "der · die · das",
       "sections": [
         {
           "title": "Bestimmt",
@@ -141,7 +141,7 @@
       "id": "adjectives",
       "icon": "text_format",
       "title": "Adjektive",
-      "hint": "guter · gute · gutes · guten",
+      "hint": "guter · gute · gutes",
       "sections": [
         {
           "title": "Stark · ohne Artikel",
@@ -210,7 +210,7 @@
       "id": "prepositions",
       "icon": "explore",
       "title": "Präpositionen",
-      "hint": "mit + Dat · für + Akk · in + ?",
+      "hint": "mit + Dat · für + Akk",
       "sections": [
         {
           "title": "Akkusativ",
@@ -305,7 +305,7 @@
       "id": "verbs",
       "icon": "autorenew",
       "title": "Verben",
-      "hint": "mache · machte · gemacht",
+      "hint": "mache · machte",
       "sections": [
         {
           "title": "Regelmäßig · machen",
@@ -693,7 +693,7 @@
       "id": "reflexive",
       "icon": "replay",
       "title": "Reflexiv",
-      "hint": "sich freuen · sich etwas merken",
+      "hint": "sich freuen",
       "sections": [
         {
           "title": "Reflexivpronomen",

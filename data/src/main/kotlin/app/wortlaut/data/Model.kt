@@ -27,6 +27,8 @@ class Hit(
     val summary: String,
     /** Matched text when the match was an inflected form or phrase key ("ging" → gehen), else null. */
     val form: String? = null,
+    /** The whole query matched this key (lemma or form), not just a prefix of it. */
+    val exact: Boolean = false,
 )
 
 class Translation(val text: String, val targetId: Long, val gender: Gender?)
@@ -48,6 +50,7 @@ class Entry(
     val genders: List<Gender>,
     val plural: String?,
     val genitive: String?,
+    val summary: String,
     val senses: List<Sense>,
     val verb: VerbParts?,
     val conj: Conjugation?,

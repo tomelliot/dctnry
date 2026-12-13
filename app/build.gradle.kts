@@ -75,6 +75,10 @@ composeCompiler {
     }
 }
 
+roborazzi {
+    outputDir.set(layout.projectDirectory.dir("src/test/screenshots"))
+}
+
 baselineProfile {
     // Profiles are generated on a device with `./gradlew :app:generateReleaseBaselineProfile`
     // and committed under src/release/generated/baselineProfiles.

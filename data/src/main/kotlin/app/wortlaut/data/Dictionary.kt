@@ -31,7 +31,7 @@ class Dictionary(file: File, private val fallbacks: List<FallbackStage> = emptyL
 
         // A: exact key, lemma matches before form matches (weight order comes straight off the index).
         db.rawQuery("$HIT_SELECT WHERE s.key = ? ORDER BY s.weight LIMIT $limit", arrayOf(q)).use { c ->
-            while (c.moveToNext() && out.size < limit) addHit(c, out, seen)
+            while (c.moveToNext() && out.size < limit) addHit(c, out, seen, exact = true)
         }
         if (out.size >= limit) return out
 
@@ -65,7 +65,7 @@ class Dictionary(file: File, private val fallbacks: List<FallbackStage> = emptyL
                 "$HIT_SELECT WHERE s.key > ?1 AND s.key < ?1 || char(1114111) ORDER BY s.weight LIMIT 200",
                 arrayOf(q),
             ).use { c ->
-                while (c.moveToNext() && out.size < limit) addHit(c, out, seen)
+                while (c.moveToNext() && out.size < limit) addHit(c, out, seen, exact = false)
             }
         }
 
@@ -87,11 +87,11 @@ class Dictionary(file: File, private val fallbacks: List<FallbackStage> = emptyL
         }
     }
 
-    private fun addHit(c: Cursor, out: MutableList<Hit>, seen: MutableSet<Long>) {
-        if (seen.add(c.getLong(1))) out.add(readHit(c))
+    private fun addHit(c: Cursor, out: MutableList<Hit>, seen: MutableSet<Long>, exact: Boolean) {
+        if (seen.add(c.getLong(1))) out.add(readHit(c, exact))
     }
 
-    private fun readHit(c: Cursor): Hit {
+    private fun readHit(c: Cursor, exact: Boolean = false): Hit {
         val lemma = c.getString(5)
         val form = if (c.getInt(2) == Kind.LEMMA || c.isNull(3)) null else c.getString(3).takeIf { it != lemma }
         return Hit(
@@ -102,6 +102,7 @@ class Dictionary(file: File, private val fallbacks: List<FallbackStage> = emptyL
             gender = Gender.of(if (c.isNull(7)) null else c.getString(7)),
             summary = c.getString(8),
             form = form,
+            exact = exact,
         )
     }
 
@@ -112,7 +113,7 @@ class Dictionary(file: File, private val fallbacks: List<FallbackStage> = emptyL
                 senses.add(Sense(if (c.isNull(0)) null else c.getString(0).ifEmpty { null }, parseTranslations(c.getString(1))))
             }
         }
-        db.rawQuery("SELECT lang, lemma, pos, gender, plural, genitive, data FROM entry WHERE id = ?", arrayOf(id.toString())).use { c ->
+        db.rawQuery("SELECT lang, lemma, pos, gender, plural, genitive, data, summary FROM entry WHERE id = ?", arrayOf(id.toString())).use { c ->
             if (!c.moveToFirst()) return null
             val gender = Gender.of(if (c.isNull(3)) null else c.getString(3))
             val d = if (c.isNull(6)) JSONObject() else JSONObject(c.getString(6))
@@ -144,6 +145,7 @@ class Dictionary(file: File, private val fallbacks: List<FallbackStage> = emptyL
                 genders = if (genders.isEmpty()) listOfNotNull(gender) else genders,
                 plural = if (c.isNull(4)) null else c.getString(4).ifEmpty { null },
                 genitive = if (c.isNull(5)) null else c.getString(5).ifEmpty { null },
+                summary = c.getString(7),
                 senses = senses,
                 verb = verb, conj = conj, decl = decl,
                 comp = d.optJSONArray("comp").strings(),

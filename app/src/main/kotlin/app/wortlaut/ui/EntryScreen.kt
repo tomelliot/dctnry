@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -178,7 +179,7 @@ private fun SenseRow(label: String?, translations: List<Translation>, lang: Lang
         verticalAlignment = Alignment.CenterVertically,
     ) {
         val lab: @Composable () -> Unit = {
-            if (label != null) T(label, Wort.type.label, Wort.colors.textTertiary, Modifier.weight(0.7f, fill = false), if (german) TextAlign.Start else TextAlign.End)
+            if (label != null) T(label, Wort.type.label, Wort.colors.textTertiary, Modifier.widthIn(max = 150.dp), if (german) TextAlign.Start else TextAlign.End)
         }
         val trs: @Composable () -> Unit = {
             FlowRow(Modifier.weight(1f), horizontalArrangement = if (german) Arrangement.End else Arrangement.Start) {

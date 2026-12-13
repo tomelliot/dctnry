@@ -17,7 +17,7 @@ import java.util.concurrent.Executors
  * Manual dependency container. The only startup work is kicking off the dictionary open on its own
  * thread; nothing here touches the main thread beyond object allocation.
  */
-class WortlautApp : Application(), Configuration.Provider {
+open class WortlautApp : Application(), Configuration.Provider {
 
     /** Single thread that owns both SQLite files; queries are short and strictly ordered. */
     val dictDispatcher: ExecutorCoroutineDispatcher =
@@ -35,9 +35,12 @@ class WortlautApp : Application(), Configuration.Provider {
 
     override fun onCreate() {
         super.onCreate()
-        dictionary = appScope.async(dictDispatcher) {
-            Dictionary(DictInstaller.ensureInstalled(this@WortlautApp)).also { it.warmUp() }
-        }
+        dictionary = openDictionary()
+    }
+
+    /** Opened lazily but early: starts before the first frame, never on the main thread. */
+    protected open fun openDictionary(): Deferred<Dictionary> = appScope.async(dictDispatcher) {
+        Dictionary(DictInstaller.ensureInstalled(this@WortlautApp)).also { it.warmUp() }
     }
 
     // WorkManager exists only because Glance depends on it; initialise on demand, never at startup.

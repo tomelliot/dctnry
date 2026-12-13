@@ -125,7 +125,7 @@ private fun SearchField(model: AppModel, modifier: Modifier) {
         BasicTextField(
             state = model.query,
             modifier = Modifier.weight(1f).focusRequester(focus).testTag("search_field"),
-            textStyle = Wort.type.title.copy(color = Wort.colors.text),
+            textStyle = Wort.type.title.copy(color = Wort.colors.text, lineHeightStyle = CenteredLines),
             lineLimits = TextFieldLineLimits.SingleLine,
             cursorBrush = SolidColor(Wort.colors.accent),
             keyboardOptions = KeyboardOptions(

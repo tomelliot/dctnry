@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -76,8 +77,8 @@ fun ReferenceScreen(model: AppModel, screen: Screen.Reference) {
                     }
                     val rows = CASES.mapIndexed { i, case ->
                         Grammar.Row(case, null, buildList {
-                            if (hasSg) add(form(ARTICLES[g]?.get(i), d.sg[i]))
-                            if (hasPl) add(form(ARTICLES[Gender.PL]!![i], d.pl[i]))
+                            if (hasSg) add(form(ARTICLES[g]?.get(i), d.sg[i], d.sg[0]))
+                            if (hasPl) add(form(ARTICLES[Gender.PL]!![i], d.pl[i], d.pl[0]))
                         })
                     }
                     if (cols.isNotEmpty()) WTable(cols, rows)
@@ -93,10 +94,12 @@ fun ReferenceScreen(model: AppModel, screen: Screen.Reference) {
     }
 }
 
-private fun form(article: String?, word: String): String = when {
-    word.isEmpty() || word == "-" || word == "—" -> "–"
-    article == null -> word
-    else -> "$article $word"
+/** Article + form; an ending added to the nominative is marked as the part that changes. */
+private fun form(article: String?, word: String, nominative: String): String {
+    if (word.isEmpty() || word == "-" || word == "—") return "–"
+    val marked = if (word.length > nominative.length && nominative.isNotEmpty() && word.startsWith(nominative) && ' ' !in word && '[' !in word)
+        nominative + "[" + word.substring(nominative.length) + "]" else word
+    return if (article == null) marked else "$article $marked"
 }
 
 private fun personRows(a: List<String>, b: List<String>): List<Grammar.Row> =
@@ -120,12 +123,13 @@ private fun ExampleBlock(text: String, translation: String?, lang: Lang) {
     val out = Wort.space.s3 + Wort.size.edgeWidth
     val (de, en) = if (lang == Lang.DE) text to translation else translation to text
     Column(Modifier.padding(top = Wort.space.s3)) {
-        if (de != null) Row(Modifier.fillMaxWidth().padding(end = out), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.padding(start = 0.dp)) { Edge(20.dp, modifier = Modifier.padding(start = 0.dp)) }
+        // The edges hang in the 15dp gutter so sentence text stays on the page's text column.
+        if (de != null) Row(Modifier.fillMaxWidth().offset(x = -out), verticalAlignment = Alignment.CenterVertically) {
+            Edge(20.dp)
             Spacer(Modifier.width(Wort.space.s3))
             T(de, Wort.type.body, modifier = Modifier.weight(1f))
         }
-        if (en != null) Row(Modifier.fillMaxWidth().padding(top = Wort.space.s1, start = out), verticalAlignment = Alignment.CenterVertically) {
+        if (en != null) Row(Modifier.fillMaxWidth().padding(top = Wort.space.s1).offset(x = out), verticalAlignment = Alignment.CenterVertically) {
             T(en, Wort.type.body, Wort.colors.textSecondary, Modifier.weight(1f), TextAlign.End)
             Spacer(Modifier.width(Wort.space.s3))
             Edge(20.dp)

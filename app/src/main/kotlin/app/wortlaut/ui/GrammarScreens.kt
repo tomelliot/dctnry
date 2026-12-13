@@ -33,7 +33,6 @@ fun GrammarHub(model: AppModel) {
     val grammar by produceState<Grammar?>(null) { value = model.grammar() }
     val line = Wort.colors.line
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.Bottom) {
-        Hdr("Grammatik")
         val topics = grammar?.topics ?: return@Column
         Column(Modifier.padding(horizontal = BodyInset)) {
             Box(Modifier.fillMaxWidth().height(Wort.size.hairline).background(line))
