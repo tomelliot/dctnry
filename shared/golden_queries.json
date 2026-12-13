@@ -1,0 +1,939 @@
+[
+ {
+  "q": "Mädchen",
+  "top": [
+   "de:Mädchen:noun"
+  ],
+  "contains": [],
+  "note": "umlaut / base vowel / ae spelling"
+ },
+ {
+  "q": "madchen",
+  "top": [
+   "de:Mädchen:noun"
+  ],
+  "contains": [],
+  "note": "umlaut / base vowel / ae spelling"
+ },
+ {
+  "q": "maedchen",
+  "top": [
+   "de:Mädchen:noun"
+  ],
+  "contains": [],
+  "note": "umlaut / base vowel / ae spelling"
+ },
+ {
+  "q": "MÄDCHEN",
+  "top": [
+   "de:Mädchen:noun"
+  ],
+  "contains": [],
+  "note": "umlaut / base vowel / ae spelling"
+ },
+ {
+  "q": "Müller",
+  "top": [
+   "de:Müller:noun"
+  ],
+  "contains": [],
+  "note": "brief: Mueller, Muller and Müller all match"
+ },
+ {
+  "q": "Mueller",
+  "top": [
+   "de:Müller:noun"
+  ],
+  "contains": [],
+  "note": "brief: Mueller, Muller and Müller all match"
+ },
+ {
+  "q": "Muller",
+  "top": [],
+  "contains": [
+   "de:Müller:noun"
+  ],
+  "note": "... but typed without umlaut, the English lemma muller is the literal match"
+ },
+ {
+  "q": "schoen",
+  "top": [
+   "de:schön:adj"
+  ],
+  "contains": [],
+  "note": "oe spelling only matches the umlaut word"
+ },
+ {
+  "q": "schön",
+  "top": [],
+  "contains": [
+   "de:schön:adj",
+   "de:schon:adv"
+  ],
+  "note": "ö folds to o, so schon and schön are both exact lemmas; frequency decides"
+ },
+ {
+  "q": "schon",
+  "top": [
+   "de:schon:adv"
+  ],
+  "contains": [
+   "de:schön:adj"
+  ],
+  "note": ""
+ },
+ {
+  "q": "ueber",
+  "top": [
+   "de:über:prep"
+  ],
+  "contains": [],
+  "note": "ue spelling"
+ },
+ {
+  "q": "uber",
+  "top": [],
+  "contains": [
+   "de:über:prep"
+  ],
+  "note": "base-vowel spelling"
+ },
+ {
+  "q": "Häuser",
+  "top": [
+   "de:Haus:noun"
+  ],
+  "contains": [],
+  "note": "umlauted plural, three spellings; beats the rare lemma Hauser"
+ },
+ {
+  "q": "hauser",
+  "top": [
+   "de:Haus:noun"
+  ],
+  "contains": [],
+  "note": "umlauted plural, three spellings; beats the rare lemma Hauser"
+ },
+ {
+  "q": "haeuser",
+  "top": [
+   "de:Haus:noun"
+  ],
+  "contains": [],
+  "note": "umlauted plural, three spellings; beats the rare lemma Hauser"
+ },
+ {
+  "q": "Tuer",
+  "top": [
+   "de:Tür:noun"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "tur",
+  "top": [],
+  "contains": [
+   "de:Tür:noun"
+  ],
+  "note": ""
+ },
+ {
+  "q": "gruen",
+  "top": [
+   "de:grün:adj"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "grun",
+  "top": [],
+  "contains": [
+   "de:grün:adj"
+  ],
+  "note": ""
+ },
+ {
+  "q": "aepfel",
+  "top": [
+   "de:Apfel:noun"
+  ],
+  "contains": [],
+  "note": "ae spelling of an inflected form"
+ },
+ {
+  "q": "fuenf",
+  "top": [
+   "de:fünf:num"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "Straße",
+  "top": [
+   "de:Straße:noun"
+  ],
+  "contains": [],
+  "note": "ß = ss"
+ },
+ {
+  "q": "strasse",
+  "top": [
+   "de:Straße:noun"
+  ],
+  "contains": [],
+  "note": "ß = ss"
+ },
+ {
+  "q": "STRASSE",
+  "top": [
+   "de:Straße:noun"
+  ],
+  "contains": [],
+  "note": "ß = ss"
+ },
+ {
+  "q": "groß",
+  "top": [
+   "de:groß:adj"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "gross",
+  "top": [
+   "de:groß:adj"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "Fuss",
+  "top": [
+   "de:Fuß:noun"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "heissen",
+  "top": [
+   "de:heißen:verb"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "dass",
+  "top": [
+   "de:dass:conj"
+  ],
+  "contains": [],
+  "note": "old and new spelling"
+ },
+ {
+  "q": "daß",
+  "top": [
+   "de:dass:conj"
+  ],
+  "contains": [],
+  "note": "old and new spelling"
+ },
+ {
+  "q": "weiss",
+  "top": [],
+  "contains": [
+   "de:weiß:adj",
+   "de:wissen:verb"
+  ],
+  "note": "weiß is both the colour and a form of wissen"
+ },
+ {
+  "q": "ging",
+  "top": [
+   "de:gehen:verb"
+  ],
+  "contains": [],
+  "note": "brief example; the form of a frequent verb beats the rare English lemma 'ging'"
+ },
+ {
+  "q": "gegangen",
+  "top": [
+   "de:gehen:verb"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "gehst",
+  "top": [
+   "de:gehen:verb"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "war",
+  "top": [],
+  "contains": [
+   "de:sein:verb",
+   "en:war:noun"
+  ],
+  "note": "exact lemma (en war) outranks exact form (de sein)"
+ },
+ {
+  "q": "gewesen",
+  "top": [],
+  "contains": [
+   "de:sein:verb"
+  ],
+  "note": "also an adjective lemma (former)"
+ },
+ {
+  "q": "Hausmeister",
+  "top": [
+   "de:Hausmeister:noun"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "bin",
+  "top": [],
+  "contains": [
+   "de:sein:verb"
+  ],
+  "note": ""
+ },
+ {
+  "q": "sind",
+  "top": [
+   "de:sein:verb"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "hatte",
+  "top": [
+   "de:haben:verb"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "wurde",
+  "top": [],
+  "contains": [
+   "de:werden:verb"
+  ],
+  "note": "ü folds to u, so the frequent lemma Würde is exact too"
+ },
+ {
+  "q": "kann",
+  "top": [],
+  "contains": [
+   "de:können:verb"
+  ],
+  "note": ""
+ },
+ {
+  "q": "Hauses",
+  "top": [
+   "de:Haus:noun"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "Bücher",
+  "top": [
+   "de:Buch:noun"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "Kindern",
+  "top": [
+   "de:Kind:noun"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "schönes",
+  "top": [],
+  "contains": [
+   "de:schön:adj"
+  ],
+  "note": "also the noun lemma Schönes"
+ },
+ {
+  "q": "größer",
+  "top": [],
+  "contains": [
+   "de:groß:adj"
+  ],
+  "note": ""
+ },
+ {
+  "q": "besser",
+  "top": [],
+  "contains": [
+   "de:gut:adj"
+  ],
+  "note": "comparative -> positive"
+ },
+ {
+  "q": "am besten",
+  "top": [],
+  "contains": [
+   "de:gut:adj"
+  ],
+  "note": ""
+ },
+ {
+  "q": "nahm",
+  "top": [
+   "de:nehmen:verb"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "gesehen",
+  "top": [],
+  "contains": [
+   "de:sehen:verb"
+  ],
+  "note": ""
+ },
+ {
+  "q": "went",
+  "top": [
+   "en:go:verb"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "ran",
+  "top": [],
+  "contains": [
+   "en:run:verb"
+  ],
+  "note": ""
+ },
+ {
+  "q": "bought",
+  "top": [
+   "en:buy:verb"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "mice",
+  "top": [
+   "en:mouse:noun"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "better",
+  "top": [],
+  "contains": [
+   "en:good:adj"
+  ],
+  "note": "brief example: better -> good; 'better' is also a lemma"
+ },
+ {
+  "q": "children",
+  "top": [],
+  "contains": [
+   "en:child:noun"
+  ],
+  "note": ""
+ },
+ {
+  "q": "houses",
+  "top": [],
+  "contains": [
+   "en:house:noun"
+  ],
+  "note": ""
+ },
+ {
+  "q": "taken",
+  "top": [],
+  "contains": [
+   "en:take:verb"
+  ],
+  "note": ""
+ },
+ {
+  "q": "der Hund",
+  "top": [
+   "de:Hund:noun"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "die Katze",
+  "top": [
+   "de:Katze:noun"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "das Haus",
+  "top": [
+   "de:Haus:noun"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "ein Apfel",
+  "top": [
+   "de:Apfel:noun"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "eine Frau",
+  "top": [
+   "de:Frau:noun"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "dem Kind",
+  "top": [
+   "de:Kind:noun"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "the house",
+  "top": [],
+  "contains": [
+   "en:house:noun"
+  ],
+  "note": ""
+ },
+ {
+  "q": "a dog",
+  "top": [
+   "en:dog:noun"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "an apple",
+  "top": [
+   "en:apple:noun"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "to go",
+  "top": [
+   "en:go:verb"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "to run",
+  "top": [
+   "en:run:verb"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "der",
+  "top": [
+   "de:der:det"
+  ],
+  "contains": [],
+  "note": "a lone article is a query, not something to strip"
+ },
+ {
+  "q": "die",
+  "top": [],
+  "contains": [
+   "de:der:det",
+   "en:die:verb"
+  ],
+  "note": "Wiktionary files die under der; English die is a lemma"
+ },
+ {
+  "q": "das",
+  "top": [],
+  "contains": [
+   "de:das:pron",
+   "de:der:det"
+  ],
+  "note": ""
+ },
+ {
+  "q": "aufstehen",
+  "top": [
+   "de:aufstehen:verb"
+  ],
+  "contains": [],
+  "note": "separable verb reachable from every form"
+ },
+ {
+  "q": "steht auf",
+  "top": [
+   "de:aufstehen:verb"
+  ],
+  "contains": [],
+  "note": "separable verb reachable from every form"
+ },
+ {
+  "q": "stand auf",
+  "top": [
+   "de:aufstehen:verb"
+  ],
+  "contains": [],
+  "note": "separable verb reachable from every form"
+ },
+ {
+  "q": "stehe auf",
+  "top": [
+   "de:aufstehen:verb"
+  ],
+  "contains": [],
+  "note": "separable verb reachable from every form"
+ },
+ {
+  "q": "aufgestanden",
+  "top": [
+   "de:aufstehen:verb"
+  ],
+  "contains": [],
+  "note": "separable verb reachable from every form"
+ },
+ {
+  "q": "aufzustehen",
+  "top": [
+   "de:aufstehen:verb"
+  ],
+  "contains": [],
+  "note": "separable verb reachable from every form"
+ },
+ {
+  "q": "ankommen",
+  "top": [
+   "de:ankommen:verb"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "kommt an",
+  "top": [
+   "de:ankommen:verb"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "kam an",
+  "top": [
+   "de:ankommen:verb"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "anrufen",
+  "top": [
+   "de:anrufen:verb"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "rufe an",
+  "top": [
+   "de:anrufen:verb"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "angerufen",
+  "top": [
+   "de:anrufen:verb"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "fängt an",
+  "top": [
+   "de:anfangen:verb"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "macht auf",
+  "top": [
+   "de:aufmachen:verb"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "kauft ein",
+  "top": [
+   "de:einkaufen:verb"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "house",
+  "top": [],
+  "contains": [
+   "en:house:noun",
+   "en:house:verb"
+  ],
+  "note": ""
+ },
+ {
+  "q": "dog",
+  "top": [
+   "en:dog:noun"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "go",
+  "top": [
+   "en:go:verb"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "water",
+  "top": [
+   "en:water:noun"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "beautiful",
+  "top": [
+   "en:beautiful:adj"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "girl",
+  "top": [
+   "en:girl:noun"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "tomorrow",
+  "top": [],
+  "contains": [
+   "en:tomorrow:adv"
+  ],
+  "note": ""
+ },
+ {
+  "q": "butterfly",
+  "top": [
+   "en:butterfly:noun"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "get up",
+  "top": [],
+  "contains": [
+   "en:get up:verb"
+  ],
+  "note": "spaces fold away, so the noun getup is exact too"
+ },
+ {
+  "q": "HAUS",
+  "top": [
+   "de:Haus:noun"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "hAuS",
+  "top": [
+   "de:Haus:noun"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "GEHEN",
+  "top": [
+   "de:gehen:verb"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "GOOD",
+  "top": [],
+  "contains": [
+   "en:good:adj"
+  ],
+  "note": ""
+ },
+ {
+  "q": "Gehen",
+  "top": [
+   "de:gehen:verb"
+  ],
+  "contains": [],
+  "note": "case is ignored"
+ },
+ {
+  "q": "Essen",
+  "top": [
+   "de:essen:verb",
+   "de:Essen:noun"
+  ],
+  "contains": [],
+  "note": "homographs: verb and noun both up front"
+ },
+ {
+  "q": "E-Mail",
+  "top": [],
+  "contains": [
+   "de:E-Mail:noun"
+  ],
+  "note": "hyphen / space / nothing"
+ },
+ {
+  "q": "email",
+  "top": [],
+  "contains": [
+   "de:E-Mail:noun"
+  ],
+  "note": "hyphen / space / nothing"
+ },
+ {
+  "q": "e mail",
+  "top": [],
+  "contains": [
+   "de:E-Mail:noun"
+  ],
+  "note": "hyphen / space / nothing"
+ },
+ {
+  "q": "guten morgen",
+  "top": [],
+  "contains": [
+   "de:guten Morgen:intj"
+  ],
+  "note": ""
+ },
+ {
+  "q": "Guten Morgen!",
+  "top": [],
+  "contains": [
+   "de:guten Morgen:intj"
+  ],
+  "note": ""
+ },
+ {
+  "q": "kennenlernen",
+  "top": [
+   "de:kennenlernen:verb"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "kennen lernen",
+  "top": [
+   "de:kennenlernen:verb"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "Hau",
+  "top": [],
+  "contains": [
+   "de:Haus:noun"
+  ],
+  "note": ""
+ },
+ {
+  "q": "Krankenh",
+  "top": [
+   "de:Krankenhaus:noun"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "schmetterl",
+  "top": [
+   "de:Schmetterling:noun"
+  ],
+  "contains": [],
+  "note": ""
+ },
+ {
+  "q": "wass",
+  "top": [],
+  "contains": [
+   "de:Wasser:noun"
+  ],
+  "note": ""
+ },
+ {
+  "q": "hou",
+  "top": [],
+  "contains": [
+   "en:house:noun"
+  ],
+  "note": ""
+ },
+ {
+  "q": "geh",
+  "top": [
+   "de:gehen:verb"
+  ],
+  "contains": [],
+  "note": "imperative is an exact form"
+ }
+]

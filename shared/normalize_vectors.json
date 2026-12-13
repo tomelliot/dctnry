@@ -1,0 +1,755 @@
+{
+ "_comment": "Shared test vectors for the search normaliser (docs/CONTRACTS.md section 1). The Python (tools/build-dict) and Kotlin (:data) implementations must both satisfy every case.",
+ "normalize": [
+  {
+   "in": "Haus",
+   "out": "haus"
+  },
+  {
+   "in": "HAUS",
+   "out": "haus"
+  },
+  {
+   "in": "haus",
+   "out": "haus"
+  },
+  {
+   "in": "gehen",
+   "out": "gehen"
+  },
+  {
+   "in": "GeHeN",
+   "out": "gehen"
+  },
+  {
+   "in": "Mädchen",
+   "out": "madchen"
+  },
+  {
+   "in": "schön",
+   "out": "schon"
+  },
+  {
+   "in": "über",
+   "out": "uber"
+  },
+  {
+   "in": "Äpfel",
+   "out": "apfel"
+  },
+  {
+   "in": "Öl",
+   "out": "ol"
+  },
+  {
+   "in": "Übung",
+   "out": "ubung"
+  },
+  {
+   "in": "Müller",
+   "out": "muller"
+  },
+  {
+   "in": "Mueller",
+   "out": "mueller"
+  },
+  {
+   "in": "Muller",
+   "out": "muller"
+  },
+  {
+   "in": "Häuser",
+   "out": "hauser"
+  },
+  {
+   "in": "Mu\u0308ller",
+   "out": "muller"
+  },
+  {
+   "in": "scho\u0308n",
+   "out": "schon"
+  },
+  {
+   "in": "A\u0308pfel",
+   "out": "apfel"
+  },
+  {
+   "in": "Straße",
+   "out": "strasse"
+  },
+  {
+   "in": "strasse",
+   "out": "strasse"
+  },
+  {
+   "in": "STRASSE",
+   "out": "strasse"
+  },
+  {
+   "in": "STRAẞE",
+   "out": "strasse"
+  },
+  {
+   "in": "ẞ",
+   "out": "ss"
+  },
+  {
+   "in": "groß",
+   "out": "gross"
+  },
+  {
+   "in": "Fuß",
+   "out": "fuss"
+  },
+  {
+   "in": "daß",
+   "out": "dass"
+  },
+  {
+   "in": "Æther",
+   "out": "aether"
+  },
+  {
+   "in": "æon",
+   "out": "aeon"
+  },
+  {
+   "in": "Œuvre",
+   "out": "oeuvre"
+  },
+  {
+   "in": "cœur",
+   "out": "coeur"
+  },
+  {
+   "in": "Søren",
+   "out": "soren"
+  },
+  {
+   "in": "Øre",
+   "out": "ore"
+  },
+  {
+   "in": "Łódź",
+   "out": "lodz"
+  },
+  {
+   "in": "złoty",
+   "out": "zloty"
+  },
+  {
+   "in": "Đorđe",
+   "out": "dorde"
+  },
+  {
+   "in": "Ðað",
+   "out": "dad"
+  },
+  {
+   "in": "Þór",
+   "out": "thor"
+  },
+  {
+   "in": "þing",
+   "out": "thing"
+  },
+  {
+   "in": "ırmak",
+   "out": "irmak"
+  },
+  {
+   "in": "Café",
+   "out": "cafe"
+  },
+  {
+   "in": "café",
+   "out": "cafe"
+  },
+  {
+   "in": "naïve",
+   "out": "naive"
+  },
+  {
+   "in": "señor",
+   "out": "senor"
+  },
+  {
+   "in": "façade",
+   "out": "facade"
+  },
+  {
+   "in": "Citroën",
+   "out": "citroen"
+  },
+  {
+   "in": "İstanbul",
+   "out": "istanbul"
+  },
+  {
+   "in": "crème brûlée",
+   "out": "cremebrulee"
+  },
+  {
+   "in": "der Hund",
+   "out": "hund"
+  },
+  {
+   "in": "die Katze",
+   "out": "katze"
+  },
+  {
+   "in": "das Haus",
+   "out": "haus"
+  },
+  {
+   "in": "den Mann",
+   "out": "mann"
+  },
+  {
+   "in": "dem Kind",
+   "out": "kind"
+  },
+  {
+   "in": "des Hauses",
+   "out": "hauses"
+  },
+  {
+   "in": "ein Tisch",
+   "out": "tisch"
+  },
+  {
+   "in": "eine Frau",
+   "out": "frau"
+  },
+  {
+   "in": "einen Apfel",
+   "out": "apfel"
+  },
+  {
+   "in": "einem Freund",
+   "out": "freund"
+  },
+  {
+   "in": "einer Stadt",
+   "out": "stadt"
+  },
+  {
+   "in": "eines Tages",
+   "out": "tages"
+  },
+  {
+   "in": "the house",
+   "out": "house"
+  },
+  {
+   "in": "a dog",
+   "out": "dog"
+  },
+  {
+   "in": "an apple",
+   "out": "apple"
+  },
+  {
+   "in": "to go",
+   "out": "go"
+  },
+  {
+   "in": "To Run",
+   "out": "run"
+  },
+  {
+   "in": "DER HUND",
+   "out": "hund"
+  },
+  {
+   "in": "Das Mädchen",
+   "out": "madchen"
+  },
+  {
+   "in": "der",
+   "out": "der"
+  },
+  {
+   "in": "die",
+   "out": "die"
+  },
+  {
+   "in": "das",
+   "out": "das"
+  },
+  {
+   "in": "ein",
+   "out": "ein"
+  },
+  {
+   "in": "eine",
+   "out": "eine"
+  },
+  {
+   "in": "the",
+   "out": "the"
+  },
+  {
+   "in": "a",
+   "out": "a"
+  },
+  {
+   "in": "an",
+   "out": "an"
+  },
+  {
+   "in": "to",
+   "out": "to"
+  },
+  {
+   "in": "der ",
+   "out": "der"
+  },
+  {
+   "in": "  die  ",
+   "out": "die"
+  },
+  {
+   "in": "to-",
+   "out": "to"
+  },
+  {
+   "in": "der die das",
+   "out": "diedas"
+  },
+  {
+   "in": "to the moon",
+   "out": "themoon"
+  },
+  {
+   "in": "the a",
+   "out": "a"
+  },
+  {
+   "in": "a the",
+   "out": "the"
+  },
+  {
+   "in": "an der Wand",
+   "out": "derwand"
+  },
+  {
+   "in": "to a T",
+   "out": "at"
+  },
+  {
+   "in": "in der Stadt",
+   "out": "inderstadt"
+  },
+  {
+   "in": "Haus der Kunst",
+   "out": "hausderkunst"
+  },
+  {
+   "in": "go to",
+   "out": "goto"
+  },
+  {
+   "in": "derselbe",
+   "out": "derselbe"
+  },
+  {
+   "in": "today",
+   "out": "today"
+  },
+  {
+   "in": "another",
+   "out": "another"
+  },
+  {
+   "in": "einmal",
+   "out": "einmal"
+  },
+  {
+   "in": "E-Mail",
+   "out": "email"
+  },
+  {
+   "in": "e mail",
+   "out": "email"
+  },
+  {
+   "in": "email",
+   "out": "email"
+  },
+  {
+   "in": "E\u2011Mail",
+   "out": "email"
+  },
+  {
+   "in": "E\u2013Mail",
+   "out": "email"
+  },
+  {
+   "in": "E\u2014Mail",
+   "out": "email"
+  },
+  {
+   "in": "E\u2010Mail",
+   "out": "email"
+  },
+  {
+   "in": "guten Morgen",
+   "out": "gutenmorgen"
+  },
+  {
+   "in": "guten  Morgen",
+   "out": "gutenmorgen"
+  },
+  {
+   "in": "  Haus  ",
+   "out": "haus"
+  },
+  {
+   "in": "Haus\t\nTür",
+   "out": "haustur"
+  },
+  {
+   "in": "ice cream",
+   "out": "icecream"
+  },
+  {
+   "in": "ice-cream",
+   "out": "icecream"
+  },
+  {
+   "in": "kennen lernen",
+   "out": "kennenlernen"
+  },
+  {
+   "in": "steht auf",
+   "out": "stehtauf"
+  },
+  {
+   "in": "a\u00a0lot",
+   "out": "lot"
+  },
+  {
+   "in": "und/oder",
+   "out": "undoder"
+  },
+  {
+   "in": "snake_case",
+   "out": "snakecase"
+  },
+  {
+   "in": "C++",
+   "out": "c"
+  },
+  {
+   "in": "a+b",
+   "out": "b"
+  },
+  {
+   "in": "der\u00a0Hund",
+   "out": "hund"
+  },
+  {
+   "in": "to\u2003go",
+   "out": "go"
+  },
+  {
+   "in": "well-being",
+   "out": "wellbeing"
+  },
+  {
+   "in": "- Haus -",
+   "out": "haus"
+  },
+  {
+   "in": "don't",
+   "out": "dont"
+  },
+  {
+   "in": "don’t",
+   "out": "dont"
+  },
+  {
+   "in": "geht's",
+   "out": "gehts"
+  },
+  {
+   "in": "z. B.",
+   "out": "zb"
+  },
+  {
+   "in": "z.B.",
+   "out": "zb"
+  },
+  {
+   "in": "U.S.A.",
+   "out": "usa"
+  },
+  {
+   "in": "Guten Morgen!",
+   "out": "gutenmorgen"
+  },
+  {
+   "in": "Was?",
+   "out": "was"
+  },
+  {
+   "in": "(Haus)",
+   "out": "haus"
+  },
+  {
+   "in": "„Haus“",
+   "out": "haus"
+  },
+  {
+   "in": "rock'n'roll",
+   "out": "rocknroll"
+  },
+  {
+   "in": "d'accord",
+   "out": "daccord"
+  },
+  {
+   "in": "Hallo, Welt",
+   "out": "hallowelt"
+  },
+  {
+   "in": "a.m.",
+   "out": "am"
+  },
+  {
+   "in": "the.",
+   "out": "the"
+  },
+  {
+   "in": "to!",
+   "out": "to"
+  },
+  {
+   "in": "der, die, das",
+   "out": "diedas"
+  },
+  {
+   "in": "'s",
+   "out": "s"
+  },
+  {
+   "in": "o'clock",
+   "out": "oclock"
+  },
+  {
+   "in": "2",
+   "out": "2"
+  },
+  {
+   "in": "A4",
+   "out": "a4"
+  },
+  {
+   "in": "3D-Drucker",
+   "out": "3ddrucker"
+  },
+  {
+   "in": "the 1990s",
+   "out": "1990s"
+  },
+  {
+   "in": "24/7",
+   "out": "247"
+  },
+  {
+   "in": "1. Mai",
+   "out": "1mai"
+  },
+  {
+   "in": "Ωmega",
+   "out": "mega"
+  },
+  {
+   "in": "π",
+   "out": ""
+  },
+  {
+   "in": "日本",
+   "out": ""
+  },
+  {
+   "in": "Привет",
+   "out": ""
+  },
+  {
+   "in": "naïve 日本",
+   "out": "naive"
+  },
+  {
+   "in": "€5",
+   "out": "5"
+  },
+  {
+   "in": "§ 5",
+   "out": "5"
+  },
+  {
+   "in": "\uff41\uff42\uff43",
+   "out": ""
+  },
+  {
+   "in": "zero\u200bwidth",
+   "out": "zerowidth"
+  },
+  {
+   "in": "",
+   "out": ""
+  },
+  {
+   "in": " ",
+   "out": ""
+  },
+  {
+   "in": "   \t\n ",
+   "out": ""
+  },
+  {
+   "in": "-",
+   "out": ""
+  },
+  {
+   "in": "---",
+   "out": ""
+  },
+  {
+   "in": "?!",
+   "out": ""
+  },
+  {
+   "in": "...",
+   "out": ""
+  },
+  {
+   "in": "\u00a0",
+   "out": ""
+  }
+ ],
+ "umlaut_variant": [
+  {
+   "in": "Müller",
+   "out": "mueller"
+  },
+  {
+   "in": "Muller",
+   "out": "muller"
+  },
+  {
+   "in": "Mueller",
+   "out": "mueller"
+  },
+  {
+   "in": "Mu\u0308ller",
+   "out": "mueller"
+  },
+  {
+   "in": "Mädchen",
+   "out": "maedchen"
+  },
+  {
+   "in": "schön",
+   "out": "schoen"
+  },
+  {
+   "in": "über",
+   "out": "ueber"
+  },
+  {
+   "in": "Äpfel",
+   "out": "aepfel"
+  },
+  {
+   "in": "Öl",
+   "out": "oel"
+  },
+  {
+   "in": "Übung",
+   "out": "uebung"
+  },
+  {
+   "in": "ÄÖÜ",
+   "out": "aeoeue"
+  },
+  {
+   "in": "Häuser",
+   "out": "haeuser"
+  },
+  {
+   "in": "Straße",
+   "out": "strasse"
+  },
+  {
+   "in": "größer",
+   "out": "groesser"
+  },
+  {
+   "in": "Fuß",
+   "out": "fuss"
+  },
+  {
+   "in": "Haus",
+   "out": "haus"
+  },
+  {
+   "in": "das Mädchen",
+   "out": "maedchen"
+  },
+  {
+   "in": "der Müller",
+   "out": "mueller"
+  },
+  {
+   "in": "grün",
+   "out": "gruen"
+  },
+  {
+   "in": "für",
+   "out": "fuer"
+  },
+  {
+   "in": "Bär",
+   "out": "baer"
+  },
+  {
+   "in": "Citroën",
+   "out": "citroen"
+  },
+  {
+   "in": "naïve",
+   "out": "naive"
+  },
+  {
+   "in": "über-ich",
+   "out": "ueberich"
+  },
+  {
+   "in": "die Übung",
+   "out": "uebung"
+  },
+  {
+   "in": "Ä",
+   "out": "ae"
+  },
+  {
+   "in": "",
+   "out": ""
+  },
+  {
+   "in": "Tür",
+   "out": "tuer"
+  },
+  {
+   "in": "böse Mädchen",
+   "out": "boesemaedchen"
+  },
+  {
+   "in": "Café",
+   "out": "cafe"
+  }
+ ]
+}

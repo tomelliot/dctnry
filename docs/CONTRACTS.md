@@ -17,7 +17,9 @@ and of the Unicode version on either side.
    - `A–Z` → `a–z`; `a–z`, `0–9` kept.
    - explicit map (both cases): `ß ẞ`→`ss`, `æ`→`ae`, `œ`→`oe`, `ø`→`o`, `ł`→`l`,
      `đ ð`→`d`, `þ`→`th`, `ı`→`i`.
-   - separators (end the current token): any Unicode whitespace, `-`, `‐ ‑ ‒ – — ―` (U+2010–2015), `/`, `_`, `+`.
+   - separators (end the current token): whitespace, `-`, `‐ ‑ ‒ – — ―` (U+2010–2015), `/`, `_`, `+`.
+     "Whitespace" is this explicit list, so both implementations agree: U+0009–000D, U+001C–0020, U+0085,
+     U+00A0, U+1680, U+2000–200A, U+2028, U+2029, U+202F, U+205F, U+3000.
    - everything else (combining marks, apostrophes, punctuation, other scripts) is dropped
      without ending the token. So `ä`→`a`, `é`→`e`, `don't`→`dont`, `z. B.`→`z`,`b`.
 3. If there are **two or more** tokens and the first is one of
@@ -46,7 +48,7 @@ CREATE TABLE entry(
   gender  TEXT,              -- m | f | n | pl (primary gender; NULL for non-nouns and for en)
   plural  TEXT,              -- nominative plural, NULL if none/unknown
   genitive TEXT,             -- de nouns: genitive singular
-  freq    INTEGER NOT NULL,  -- UNIQUE total order, 1 = most common. Entries missing from the
+  freq    INTEGER NOT NULL,  -- UNIQUE total order, 1 = most common; equal to id. Entries missing from the
                              -- frequency list come after all known ones, ordered by (length, lemma, id)
   summary TEXT NOT NULL,     -- top <=3 translations joined with ", " (what a result row shows)
   data    TEXT               -- compact JSON, see below; NULL if empty
@@ -64,10 +66,16 @@ CREATE TABLE sense(
 
 CREATE TABLE search_key(         -- ordinary rowid table; rowids are referenced by prefix_top
   key      TEXT NOT NULL,        -- normalize(...) or umlaut_variant(...)
-  weight   INTEGER NOT NULL,     -- kind * 10000000 + entry.freq   (lower = better)
+  weight   INTEGER NOT NULL,     -- band * 10000000 + entry.freq   (lower = better), where
+                                 --   band 0: kind 0 and entry.freq <= 20000   (lemma of a common entry)
+                                 --   band 1: kind 1 and entry.freq <= 20000   (form of a common entry)
+                                 --   band 2: everything else (rare entries, multi-word lemmas)
+                                 -- so "ging" -> gehen outranks a rare exact lemma "ging". Use `kind`,
+                                 -- not the weight, to decide whether a hit is a lemma or a form.
   entry_id INTEGER NOT NULL,
   kind     INTEGER NOT NULL,     -- 0 lemma, 1 inflected form, 2 phrase
-  form     TEXT                  -- display text of the matched form/phrase (kind 1,2); NULL for kind 0
+  form     TEXT                  -- display text of the matched inflected form (kind 1); NULL for kind 0
+                                 -- and kind 2 (the match is the entry's own lemma)
 );
 CREATE INDEX search_key_idx ON search_key(key, weight);
 
@@ -87,7 +95,10 @@ CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT NOT NULL) WITHOUT ROWID;
 -- license_gpl, license_cc_by_sa (full texts), stats (JSON)
 ```
 
-Kinds: a multi-word lemma (idiom, phrase) is its own `entry` with `pos='phrase'` and its key has `kind=2`.
+Kinds: a multi-word lemma (idiom, phrase) is its own `entry` and its key has `kind=2`; its `pos` is `phrase`
+unless the source gives a more specific one (`get up` verb, `guten Morgen` intj). Every sense has at least one
+translation; for a German word that Wiktionary only defines, that is the definition trimmed to 90 characters
+(unresolved, target 0). A noun whose lemma itself starts with an article (`die Alten`) has `gender` NULL.
 Inflected forms and separable-verb split forms (`steht auf`, `aufstehen` ← `stehen … auf`) are `kind=1` keys
 pointing at the lemma, with `form` = the display text.
 
@@ -119,10 +130,10 @@ pointing at the lemma, with `form` = the display text.
 
 ```
 q = normalize(input)
-A = SELECT rowid,* FROM search_key WHERE key = q ORDER BY weight LIMIT 50          -- exact lemma, then exact form
+A = SELECT rowid,* FROM search_key WHERE key = q ORDER BY weight LIMIT 50          -- exact matches, by weight band
 B = prefix_top[q] if present
     else SELECT rowid,* FROM search_key WHERE key > q AND key < q || char(0x10FFFF)
-         ORDER BY weight LIMIT 200                                                  -- prefix lemma, then form/phrase
+         ORDER BY weight LIMIT 200                                                  -- prefix matches, by weight band
 result = A then B, de-duplicated by entry_id (first occurrence wins), cut at 50
 ```
 
