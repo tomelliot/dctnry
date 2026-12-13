@@ -150,6 +150,11 @@ result = A then B, de-duplicated by entry_id (first occurrence wins), cut at 50
      ]}]}]}
 ```
 
+Optional extras: a `table` block may carry `"title"` (a small caption, used where one section stacks
+several tables, e.g. Präsens / Präteritum). `slots[].role` is a short free-form tag shown above the slot;
+the content uses `1` (first position), `V` (finite verb), `S` (subject), `…` (middle field), `E` (clause-final
+part: infinitive, participle, separable prefix), `K` (subordinating conjunction) and `wann`/`wie`/`wo`.
+
 Inline markup inside any cell/text: `[..]` = emphasis (the ending or the part that changes), e.g. `gut[er]`.
 `cols[].gender` / `rows[].gender` (optional) colour that axis with the gender palette.
 

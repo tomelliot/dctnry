@@ -1,0 +1,191 @@
+package app.wortlaut
+
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.glance.appwidget.updateAll
+import app.wortlaut.data.Entry
+import app.wortlaut.data.Gender
+import app.wortlaut.data.Hit
+import app.wortlaut.data.Lang
+import app.wortlaut.data.Saved
+import app.wortlaut.data.Translation
+import app.wortlaut.widget.SearchWidget
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+sealed interface Screen {
+    data object Search : Screen
+
+    /** [seed] lets the header render (and the shared element land) before the entry row is read. */
+    data class Entry(val id: Long, val seed: Seed, val sharedKey: String) : Screen
+    data class Reference(val id: Long, val seed: Seed) : Screen
+    data object Grammar : Screen
+    data class Topic(val id: String) : Screen
+    data object About : Screen
+}
+
+/** What a row knows about a word before its entry is loaded. */
+@Immutable
+data class Seed(val lang: Lang, val lemma: String, val pos: String, val gender: Gender?, val summary: String)
+
+fun Hit.seed() = Seed(lang, lemma, pos, gender, summary)
+fun Saved.seed() = Seed(lang, lemma, pos, gender, summary)
+fun Seed.saved() = Saved(lang, lemma, pos, gender, summary)
+
+@Immutable
+class Results(val query: String, val hits: List<Hit>)
+
+@Immutable
+class AboutInfo(val buildDate: String, val buildId: String, val sources: List<Source>, val gpl: String, val ccBySa: String) {
+    @Immutable
+    class Source(val name: String, val url: String, val version: String, val license: String)
+}
+
+/** All UI state. One instance per process; the activity never recreates (it handles config changes). */
+@Stable
+class AppModel(private val app: WortlautApp) {
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private val io get() = app.dictDispatcher
+
+    val query = TextFieldState()
+    var results by mutableStateOf<Results?>(null)
+        private set
+    var recents by mutableStateOf<List<Saved>>(emptyList())
+        private set
+    var favourites by mutableStateOf<List<Saved>>(emptyList())
+        private set
+    var favouriteKeys by mutableStateOf<Set<String>>(emptySet())
+        private set
+
+    /** Bumped whenever Search should (re)take focus and raise the keyboard. */
+    var focusRequests by mutableIntStateOf(0)
+        private set
+
+    val stack = mutableStateListOf<Screen>(Screen.Search)
+    val current: Screen get() = stack.last()
+
+    init {
+        scope.launch {
+            // Every keystroke starts a query at once; a newer keystroke cancels the one in flight.
+            snapshotFlow { query.text.toString() }.collectLatest { text ->
+                if (text.isBlank()) {
+                    results = null
+                } else {
+                    val hits = withContext(io) { app.dictionary.await().search(text) }
+                    results = Results(text, hits)
+                }
+            }
+        }
+        scope.launch {
+            val (r, f) = withContext(io) { app.userStore.recents() to app.userStore.favourites() }
+            recents = r
+            setFavourites(f)
+        }
+    }
+
+    private fun setFavourites(f: List<Saved>) {
+        favourites = f
+        favouriteKeys = f.mapTo(HashSet(f.size * 2)) { it.key }
+    }
+
+    // ── navigation ────────────────────────────────────────────────────────────────────────────
+
+    fun back(): Boolean {
+        if (stack.size <= 1) return false
+        stack.removeAt(stack.lastIndex)
+        if (stack.size == 1) focusRequests++
+        return true
+    }
+
+    /** The dock's search pill: from any depth, straight to an empty focused field. */
+    fun newSearch(text: String = "") {
+        if (text.isEmpty()) query.clearText() else query.setTextAndPlaceCursorAtEnd(text)
+        while (stack.size > 1) stack.removeAt(stack.lastIndex)
+        focusRequests++
+    }
+
+    fun push(screen: Screen) {
+        if (stack.last() != screen) stack.add(screen)
+    }
+
+    fun open(hit: Hit) = openEntry(hit.entryId, hit.seed(), "h${hit.entryId}")
+
+    fun open(saved: Saved, sharedKey: String) {
+        scope.launch {
+            val id = withContext(io) { app.dictionary.await().resolve(saved.lang, saved.lemma, saved.pos, saved.gender) }
+            if (id != 0L) openEntry(id, saved.seed(), sharedKey) else newSearch(saved.lemma)
+        }
+    }
+
+    fun open(t: Translation, from: Lang) {
+        val lang = if (from == Lang.DE) Lang.EN else Lang.DE
+        if (t.targetId != 0L) openEntry(t.targetId, Seed(lang, t.text, "", t.gender, ""), "t${t.targetId}")
+        else newSearch(t.text)
+    }
+
+    private fun openEntry(id: Long, seed: Seed, sharedKey: String) {
+        push(Screen.Entry(id, seed, sharedKey))
+    }
+
+    // ── data ──────────────────────────────────────────────────────────────────────────────────
+
+    suspend fun entry(id: Long): Entry? = withContext(io) { app.dictionary.await().entry(id) }
+
+    /** Called once an entry is on screen: that is what "looked up" means. */
+    fun recordRecent(e: Entry) {
+        val s = Saved(e.lang, e.lemma, e.pos, e.gender, e.senses.take(3).mapNotNull { it.translations.firstOrNull()?.text }.distinct().joinToString(", "))
+        scope.launch {
+            recents = withContext(io) {
+                app.userStore.addRecent(s)
+                app.userStore.recents()
+            }
+            refreshWidget()
+        }
+    }
+
+    fun removeRecent(s: Saved) {
+        recents = recents.filter { it.key != s.key }
+        scope.launch {
+            withContext(io) { app.userStore.removeRecent(s) }
+            refreshWidget()
+        }
+    }
+
+    fun toggleFavourite(s: Saved) {
+        val on = s.key !in favouriteKeys
+        setFavourites(if (on) listOf(s) + favourites else favourites.filter { it.key != s.key })
+        scope.launch { withContext(io) { app.userStore.setFavourite(s, on) } }
+    }
+
+    private fun refreshWidget() {
+        app.appScope.launch(Dispatchers.Default) { runCatching { SearchWidget().updateAll(app) } }
+    }
+
+    suspend fun grammar(): Grammar = withContext(Dispatchers.Default) { Grammar.load(app) }
+
+    suspend fun about(): AboutInfo = withContext(io) {
+        val d = app.dictionary.await()
+        val arr = org.json.JSONArray(d.meta("sources") ?: "[]")
+        val sources = List(arr.length()) { i ->
+            val o = arr.getJSONObject(i)
+            AboutInfo.Source(o.optString("name"), o.optString("url"), o.optString("version"), o.optString("license"))
+        }
+        AboutInfo(d.meta("build_date").orEmpty(), d.meta("build_id").orEmpty(), sources, d.meta("license_gpl").orEmpty(), d.meta("license_cc_by_sa").orEmpty())
+    }
+
+    /** True once the dictionary is open; used for reportFullyDrawn. */
+    suspend fun awaitReady() { app.dictionary.await() }
+}

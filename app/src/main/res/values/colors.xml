@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Window-level colours only (splash, window background, launcher). Values mirror design/tokens.json. -->
+<resources>
+    <color name="wort_bg">#F3F4F6</color>
+    <color name="wort_launcher_bg">#1A1D21</color>
+</resources>
