@@ -179,7 +179,7 @@ private fun SenseRow(label: String?, translations: List<Translation>, lang: Lang
         verticalAlignment = Alignment.CenterVertically,
     ) {
         val lab: @Composable () -> Unit = {
-            if (label != null) T(label, Wort.type.label, Wort.colors.textTertiary, Modifier.widthIn(max = 150.dp), if (german) TextAlign.Start else TextAlign.End)
+            if (label != null) T(label, Wort.type.label, Wort.colors.textTertiary, Modifier.widthIn(max = 150.dp), if (german) TextAlign.Start else TextAlign.End, maxLines = 2)
         }
         val trs: @Composable () -> Unit = {
             FlowRow(Modifier.weight(1f), horizontalArrangement = if (german) Arrangement.End else Arrangement.Start) {

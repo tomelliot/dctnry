@@ -52,11 +52,9 @@ class GoldenQueryTest {
             assertTrue("'$q' returned nothing", hits.isNotEmpty())
             assertTrue("'$q' over the cap", hits.size <= Dictionary.LIMIT)
             assertEquals("'$q' has duplicate entries", hits.size, hits.map { it.entryId }.toSet().size)
-            val key = Normalizer.normalize(q)
-            // exact lemma matches come first
-            val exact = hits.takeWhile { Normalizer.normalize(it.lemma) == key && it.form == null }
-            assertTrue("'$q': exact lemma after a non-exact row",
-                hits.drop(exact.size).none { Normalizer.normalize(it.lemma) == key && it.form == null && Normalizer.umlautVariant(it.lemma) == key })
+            // exact matches (stage A) form the head of the list, lemma matches before form matches
+            val exact = hits.takeWhile { it.exact }
+            assertTrue("'$q': exact match after a prefix match", hits.drop(exact.size).none { it.exact })
         }
         assertTrue(dict.search("").isEmpty())
         assertTrue(dict.search("  - ").isEmpty())

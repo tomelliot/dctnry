@@ -202,7 +202,9 @@ class AppModel(private val app: WortlautApp, autoLoad: Boolean = true) {
 
     suspend fun grammar(): Grammar = withContext(Dispatchers.Default) { Grammar.load(app) }
 
-    suspend fun about(): AboutInfo = withContext(io) {
+    internal var aboutForTest: AboutInfo? = null
+
+    suspend fun about(): AboutInfo = aboutForTest ?: withContext(io) {
         val d = app.dictionary.await()
         val arr = org.json.JSONArray(d.meta("sources") ?: "[]")
         val sources = List(arr.length()) { i ->

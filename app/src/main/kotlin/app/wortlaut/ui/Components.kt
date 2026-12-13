@@ -72,7 +72,8 @@ fun Edge(height: Dp, gender: Gender? = null, modifier: Modifier = Modifier) {
 @Composable
 @ReadOnlyComposable
 fun headword(lemma: String, gender: Gender?, lang: Lang): AnnotatedString {
-    if (gender == null || lang != Lang.DE) return AnnotatedString(lemma)
+    // Some source lemmas already carry their article ("das Haus" as a set phrase): don't add a second one.
+    if (gender == null || lang != Lang.DE || lemma.startsWith(gender.article + " ")) return AnnotatedString(lemma)
     val hue = Wort.colors.gender(gender)
     return buildAnnotatedString {
         withStyle(SpanStyle(color = hue, fontWeight = FontWeight.SemiBold)) { append(gender.article) }

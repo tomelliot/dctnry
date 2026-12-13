@@ -67,6 +67,23 @@ class ScreenshotTest {
     @Test fun referenceNounLight() = one("reference-noun", false) { show(Fixtures.haus, reference = true) }
     @Test fun referenceNounDark() = one("reference-noun", true) { show(Fixtures.haus, reference = true) }
 
+    private val about: AppModel.() -> Unit = {
+        aboutForTest = AboutInfo(
+            "2026-10-30", "edb3b2533ca8c70a",
+            listOf(
+                AboutInfo.Source("Wiktionary (en)", "https://kaikki.org/dictionary/German/", "2026-10-30", "CC BY-SA 4.0"),
+                AboutInfo.Source("Wiktionary (de)", "https://kaikki.org/dewiktionary/", "2026-10-30", "CC BY-SA 4.0"),
+                AboutInfo.Source("FreeDict deu-eng", "https://freedict.org/", "1.9-fd1", "GPL 3"),
+                AboutInfo.Source("FreeDict eng-deu", "https://freedict.org/", "1.9-fd1", "GPL 3"),
+            ),
+            "GNU GENERAL PUBLIC LICENSE\n\nVersion 3", "Creative Commons Attribution-ShareAlike 4.0",
+        )
+        push(Screen.About)
+    }
+
+    @Test fun aboutLight() = one("about", false, about)
+    @Test fun aboutDark() = one("about", true, about)
+
     @Test fun grammarHubLight() = one("grammar-hub", false) { push(Screen.Grammar) }
     @Test fun grammarHubDark() = one("grammar-hub", true) { push(Screen.Grammar) }
     @Test fun grammarTopicLight() = one("grammar-topic", false) { push(Screen.Topic("articles")) }
