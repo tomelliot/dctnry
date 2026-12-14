@@ -123,18 +123,17 @@ Bottom bar, present on every screen. Padding `s2` all round; children separated 
 ### Ledger row (result, recent, favourite)
 Height `row` 52 (min), horizontal: edge/slot 3 · gap `s3` · content · gap `s3` · slot/edge 3; list inset `s3`.
 
-- German row: `[edge] [headword] ……… [summary, end-aligned] [slot]`
-- English row: `[slot] [summary, start-aligned] ……… [headword] [edge]`
-- Edge bar: 3×28, radius `edge`, colour `gender(g)` for German nouns, else `edge`.
+- German row: `[edge] [headword] ……… [summary, end-aligned] [slot]`, with the type under the headword
+- English row: `[slot] [summary, start-aligned] ……… [headword] [edge]`, with the type under the headword, end-aligned
+- Edge bar: 3×36, radius `edge`, colour `gender(g)` for German nouns, else `edge`.
 - Headword: `body` w600 `text`, single line, max 62% of the row, ellipsis. German nouns are preceded by the
   article in `gender(g)` w600 (`der Hals`).
 - Summary: `body` w400 `textSecondary`, single line, ellipsis, takes the remaining width.
 - Form match: before the headword, the matched form in `label` `textTertiary` followed by `arrow_forward`
   (18): `ging → gehen`. Gap 6.
-- Part of speech is not shown; if two visible rows share language and lemma, append the pos in `label`
-  `textTertiary` after the headword.
+- Type: every row has a second line under the headword, on the headword's side, 16 high. It holds the short part of speech (`noun` `verb` `adj` `adv` `name` `interj` …) in `micro` at w400 without tracking, `textTertiary`: the quietest text on the row. The line stays empty for a German noun with an article, because der, die or das already says noun. The empty line keeps all headwords at one height. The two lines together are centred in the row.
 - **Best row, exact match only** (the first result when its key equals the query): min height 76; line 1
-  as above but headword in `title` and summary in `text`; line 2 in `label` `textSecondary`: nouns
+  as above but headword in `title` and summary in `text`; line 2 starts with the type, styled as above, then the grammar facts in `label` `textSecondary`: nouns
   `die Häuser · des Hauses` (plural article in `genderPl`), verbs `geht · ging · ist gegangen`, adjectives
   `besser · am besten`; edge bar 3×52. English best rows mirror, line 2 end-aligned.
 - Pressed state: fill `sunken` across the row (radius `sm`).

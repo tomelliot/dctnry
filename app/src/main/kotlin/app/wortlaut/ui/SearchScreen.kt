@@ -83,7 +83,7 @@ private fun ResultList(model: AppModel) {
             itemsIndexed(results.hits, key = { _, h -> h.entryId }, contentType = { i, _ -> if (i == 0 && results.best != null) 1 else 0 }) { i, hit ->
                 val best = if (i == 0) results.best else null
                 if (best != null) BestRow(hit, best) { model.open(hit) }
-                else WordRow(hit.lang, hit.lemma, hit.gender, hit.summary, hit.form, sharedKey(hit), "result_row") { model.open(hit) }
+                else WordRow(hit.lang, hit.lemma, hit.pos, hit.gender, hit.summary, hit.form, sharedKey(hit), "result_row") { model.open(hit) }
             }
         }
     }
@@ -92,17 +92,19 @@ private fun ResultList(model: AppModel) {
 /** A plain ledger row: also used for recents and favourites. */
 @Composable
 fun WordRow(
-    lang: Lang, lemma: String, gender: Gender?, summary: String, form: String?,
+    lang: Lang, lemma: String, pos: String, gender: Gender?, summary: String, form: String?,
     sharedKey: String, tag: String, modifier: Modifier = Modifier, onClick: () -> Unit,
 ) {
     val german = lang == Lang.DE
     Ledger(german, Wort.size.row, modifier.fillMaxWidth().clickable(onClick = onClick).testTag(tag)) {
-        Edge(28.dp, gender.takeIf { german })
+        Edge(36.dp, gender.takeIf { german })
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (form != null) Via(form)
             T(headword(lemma, gender, lang), Wort.type.body.copy(fontWeight = FontWeight.SemiBold), maxLines = 1, modifier = Modifier.sharedHeadword(sharedKey))
         }
         T(summary, Wort.type.body, Wort.colors.textSecondary, align = if (german) TextAlign.End else TextAlign.Start, maxLines = 1)
+        val type = typeLabel(lang, pos, gender)
+        if (type.isNotEmpty()) T(type, TypeStyle, Wort.colors.textTertiary, maxLines = 1)
     }
 }
 
@@ -138,7 +140,7 @@ private fun BestRow(hit: Hit, entry: Entry, onClick: () -> Unit) {
                 if (german) { hw(); Spacer(Modifier.width(Wort.space.s3)); tr(Modifier.weight(1f)) }
                 else { tr(Modifier.weight(1f)); Spacer(Modifier.width(Wort.space.s3)); hw() }
             }
-            T(facts(entry), Wort.type.label, Wort.colors.textSecondary, Modifier.fillMaxWidth(), if (german) TextAlign.Start else TextAlign.End, maxLines = 1)
+            T(typedFacts(entry), Wort.type.label, Wort.colors.textSecondary, Modifier.fillMaxWidth(), if (german) TextAlign.Start else TextAlign.End, maxLines = 1)
         }
         if (german) Spacer(Modifier.width(Wort.size.edgeWidth + Wort.space.s3))
         else { Spacer(Modifier.width(Wort.space.s3)); Edge(52.dp) }
@@ -176,7 +178,7 @@ private fun EmptyState(model: AppModel) {
             }
             if (recents.isNotEmpty()) item(key = "mr", contentType = 2) { Mark(R.drawable.ic_history) }
             items(favourites, key = { "f" + it.key }, contentType = { 1 }) { s ->
-                WordRow(s.lang, s.lemma, s.gender, s.summary, null, "f" + s.key, "saved_row", Modifier.animateItem()) { model.open(s, "f" + s.key) }
+                WordRow(s.lang, s.lemma, s.pos, s.gender, s.summary, null, "f" + s.key, "saved_row", Modifier.animateItem()) { model.open(s, "f" + s.key) }
             }
             if (favourites.isNotEmpty()) item(key = "mf", contentType = 2) { Mark(R.drawable.ic_star_fill) }
         }
@@ -200,7 +202,7 @@ private fun RecentRow(s: Saved, onOpen: () -> Unit, onRemove: () -> Unit, modifi
             ) { Sym(R.drawable.ic_delete, tint = Wort.colors.textSecondary) }
         },
     ) {
-        WordRow(s.lang, s.lemma, s.gender, s.summary, null, "r" + s.key, "saved_row", Modifier.background(Wort.colors.bg), onOpen)
+        WordRow(s.lang, s.lemma, s.pos, s.gender, s.summary, null, "r" + s.key, "saved_row", Modifier.background(Wort.colors.bg), onOpen)
     }
 }
 

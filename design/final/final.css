@@ -14,7 +14,7 @@
 /* ── Ledger row: German column left, English column right, edge marks the headword ── */
 .list { display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--space-s3); min-height: 0; overflow: hidden; }
 .row { flex: none; min-height: var(--size-row); display: flex; align-items: center; gap: var(--space-s3); }
-.row > .edge { height: 28px; align-self: center; }
+.row > .edge { height: 36px; align-self: center; }
 .row > .slot { flex: none; width: var(--size-edge-width); }
 .row .hw { flex: none; font-weight: 600; white-space: nowrap; max-width: 62%; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 6px; }
 .row .hw .art { margin-right: -1px; }
@@ -22,7 +22,10 @@
 .row.de .tr { text-align: right; } .row.en .tr { text-align: left; }
 .row .via { font: var(--type-label); color: var(--color-text-tertiary); display: inline-flex; align-items: center; gap: 2px; }
 .row .via .ms { font-size: var(--icon-sm); }
-.row .pos { font: var(--type-label); color: var(--color-text-tertiary); }
+/* Under the headword: the type. Empty for a German noun with an article, but the line is always there. */
+.row > .c { flex: 1; min-width: 0; } .row .l1 { display: flex; align-items: center; gap: var(--space-s3); }
+.row .type { min-height: 16px; font: 400 12px/16px var(--font); color: var(--color-text-tertiary); } .row.en .type { text-align: right; }
+.row .l2 .t { font: 400 12px/16px var(--font); color: var(--color-text-tertiary); }
 /* Best row when it is an exact match: second line carries the grammar facts. */
 .row.best { min-height: 76px; flex-wrap: wrap; align-content: center; row-gap: 0; padding: var(--space-s2) 0; }
 .row.best > .edge { height: 52px; }

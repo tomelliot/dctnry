@@ -130,6 +130,8 @@ data are in `tools/build-dict/REPORT.md`; measurements are in `PERF.md`; design 
   translations are the first translation of the next senses rather than more from the first sense.
 - **Grammar tile icons** follow the design's icon set (`person`, `view_column`, `text_format`, `explore`,
   `autorenew`, `reorder`, `stacks`, `replay`) and hints were shortened to fit one line.
+- **Type under every word in a list.** Rows for the same word, such as *arm* (adj) and *arm* (adv), looked like duplicates. The short type is under the word on both sides, so it has one place and takes no width from the translations. `design/mock/pos/` compares the sizes.
+- **German and English entries are not joined into one row.** *die Hand* and *hand* are each other's first translation and could share a row. A second line then puts *Ufer* (riverbank) under *die Bank*, and one line hides the other meanings. `design/mock/joined/` has the cases.
 - **Launcher icon:** a lowercase d with an umlaut, ink `#1A1D21` on yellow `#FFCB2E`. The d is for dctnry, the umlaut is for German, and yellow is the familiar colour of German dictionaries. It replaces the `translate` symbol, which contains a CJK character. The yellow is used only on the launcher, so gender stays the only hue inside the app. The same one-colour drawable is the themed icon.
 - **About screen:** name, version and licence are stacked, because the real source names are too long for columns.
 - **Window-level colours** (`res/values/colors.xml`: splash and window background) are copied from the

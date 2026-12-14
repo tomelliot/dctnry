@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "design/mock/widget/c-bare.html"
+        ],
+        "createdAt": "2026-12-13T21:06:19.536Z",
+        "reason": "user confirmed: early mock-up drawn without a container on purpose, not part of the app"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "design/mock/joined/review.html"
+        ],
+        "createdAt": "2026-12-14T13:41:12.151Z",
+        "reason": "Claude, false positive: sizes come from design tokens, display 34px, title 22px, body 17px, so steps are 1.55x and 1.29x"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "design/mock/pos/review.html"
+        ],
+        "createdAt": "2026-12-14T13:50:43.482Z",
+        "reason": "Claude, false positive: sizes come from design tokens the detector does not read; h1 is 34px, body 17px"
+      }
+    ]
+  }
+}

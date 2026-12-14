@@ -164,9 +164,11 @@ fun symbol(name: String): Int = when (name) {
 // ── Ledger row layout ──────────────────────────────────────────────────────────────────────────
 
 /**
- * One line of the ledger: edge · headword · translations · empty slot, mirrored for English.
+ * One row of the ledger: edge · headword · translations · empty slot, mirrored for English.
  * The headword takes what it needs up to 62% of the width; the translations get the rest.
- * Children, in order: edge, headword, translations.
+ * Under the headword is a line for its type. The line is reserved even when there is no type, so the
+ * headwords of all rows sit at one height.
+ * Children, in order: edge, headword, translations, and optionally the type.
  */
 @Composable
 fun Ledger(german: Boolean, minHeight: Dp, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
@@ -180,17 +182,24 @@ fun Ledger(german: Boolean, minHeight: Dp, modifier: Modifier = Modifier, conten
         val hw = measurables[1].measure(Constraints(maxWidth = (inner * 0.62f).toInt()))
         val trW = (inner - hw.width - gap).coerceAtLeast(0)
         val tr = measurables[2].measure(Constraints(minWidth = trW, maxWidth = trW))
-        val height = maxOf(minHeight.roundToPx(), hw.height, tr.height, edge.height)
+        val type = measurables.getOrNull(3)?.measure(Constraints(maxWidth = inner))
+        val line = maxOf(hw.height, tr.height)
+        val block = line + TypeStyle.lineHeight.roundToPx()
+        val height = maxOf(minHeight.roundToPx(), block, edge.height)
         layout(width, height) {
-            fun cy(h: Int) = (height - h) / 2
+            val top = (height - block) / 2
+            fun cy(h: Int) = top + (line - h) / 2
+            val edgeY = (height - edge.height) / 2
             if (german) {
-                edge.place(0, cy(edge.height))
+                edge.place(0, edgeY)
                 hw.place(edgeW + gap, cy(hw.height))
                 tr.place(edgeW + gap + hw.width + gap, cy(tr.height))
+                type?.place(edgeW + gap, top + line)
             } else {
                 tr.place(edgeW + gap, cy(tr.height))
                 hw.place(width - edgeW - gap - hw.width, cy(hw.height))
-                edge.place(width - edgeW, cy(edge.height))
+                type?.place(width - edgeW - gap - type.width, top + line)
+                edge.place(width - edgeW, edgeY)
             }
         }
     }
